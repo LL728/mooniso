@@ -52,3 +52,18 @@ test "record-too-long names the offending file" {
   assert_true(message.has_prefix("iso9660-record-too-long"))
   assert_true(message.contains("LONGNAME"))
 }
+
+///|
+/// 超长名的错误信息要给出可执行的处置方式，而不只是「未实现」。
+test "record-too-long message tells the user what to do" {
+  let builder = IsoBuilder::new()
+  builder.add_file("/" + "LONGNAME".repeat(30) + ".txt", bytes_of([b'x']))
+  let message = try {
+    let _ = builder.build()
+    "built"
+  } catch {
+    UnsupportedLayout(name) => name
+    _ => "other-error"
+  }
+  assert_true(message.contains("请缩短文件名"))
+}

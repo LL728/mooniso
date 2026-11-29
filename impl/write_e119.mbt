@@ -685,7 +685,11 @@ pub fn IsoBuilder::build(self : IsoBuilder) -> Bytes raise IsoError {
         at = parent_of(at)
       }
       if depth > 8 {
-        raise UnsupportedLayout("iso9660-directory-depth")
+        raise UnsupportedLayout(
+          "iso9660-directory-depth: " +
+          path +
+          "（ECMA-119 9.4 允许根为第 1 级、最多 8 级子目录）。请压到 8 层以内，或用 allow_deep_paths(true) 放行（放行后该映像不合规，部分驱动读不了）",
+        )
       }
     }
   }
@@ -1067,9 +1071,14 @@ fn build_dir_records(
       }
       let rec = make_dir_record(extent_of(index), size_of(index), 2, name, susp)
       if rec.length() > 255 {
-        // 记录长度字段只有一个字节；超长说明名字或 SUSP 太长，需要 CE 续接区（未实现）
+        // 记录长度字段只有一个字节；超长说明名字或 SUSP 太长，需要 CE 续接区（未实现）。
+        // 提示里给出可执行的处置方式，避免用户只看到「未实现」而不知下一步。
         raise UnsupportedLayout(
-          "iso9660-record-too-long: 目录 " + dirs[index].name,
+          "iso9660-record-too-long: 目录 " +
+          dirs[index].name +
+          "（记录 " +
+          rec.length().to_string() +
+          " 字节 > 255，名字或 Rock Ridge 属性过长）。请缩短目录名，或不加 --rr 以省去 NM 长名",
         )
       }
       records.push(rec)
@@ -1099,7 +1108,11 @@ fn build_dir_records(
       )
       if rec.length() > 255 {
         raise UnsupportedLayout(
-          "iso9660-record-too-long: 文件 " + files[index].name,
+          "iso9660-record-too-long: 文件 " +
+          files[index].name +
+          "（记录 " +
+          rec.length().to_string() +
+          " 字节 > 255，名字或 Rock Ridge 属性过长）。请缩短文件名，或不加 --rr 以省去 NM 长名",
         )
       }
       records.push(rec)

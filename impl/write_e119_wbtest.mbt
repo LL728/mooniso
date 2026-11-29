@@ -203,7 +203,8 @@ test "writing past the 8 level directory limit is refused" {
     UnsupportedLayout(name) => name
     _ => "other-error"
   }
-  assert_eq(code, "iso9660-directory-depth")
+  // 错误码前缀稳定，后面附路径与处置提示
+  assert_true(code.has_prefix("iso9660-directory-depth"))
 }
 
 ///|
