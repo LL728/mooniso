@@ -1068,7 +1068,9 @@ fn build_dir_records(
       let rec = make_dir_record(extent_of(index), size_of(index), 2, name, susp)
       if rec.length() > 255 {
         // 记录长度字段只有一个字节；超长说明名字或 SUSP 太长，需要 CE 续接区（未实现）
-        raise UnsupportedLayout("iso9660-record-too-long")
+        raise UnsupportedLayout(
+          "iso9660-record-too-long: 目录 " + dirs[index].name,
+        )
       }
       records.push(rec)
     } else {
@@ -1096,7 +1098,9 @@ fn build_dir_records(
         susp,
       )
       if rec.length() > 255 {
-        raise UnsupportedLayout("iso9660-record-too-long")
+        raise UnsupportedLayout(
+          "iso9660-record-too-long: 文件 " + files[index].name,
+        )
       }
       records.push(rec)
     }

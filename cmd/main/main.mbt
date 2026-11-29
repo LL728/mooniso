@@ -240,6 +240,7 @@ fn print_udf_listing(
   path : String,
 ) -> Unit raise @mooniso.IsoError {
   for entry in image.list_dir(path) {
+    // UdfEntry 没有符号链接字段：UDF 1.02 的符号链接经 FID 的 ICB 表达，本版本不解出
     let kind = if entry.is_dir { "dir" } else { "file" }
     println("\{entry.name}\t\{kind}\t\{entry.size}")
   }
@@ -251,7 +252,13 @@ fn print_tree(
   path : String,
 ) -> Unit raise @mooniso.IsoError {
   for entry in image.walk(path) {
-    let kind = if entry.is_dir { "dir" } else { "file" }
+    let kind = if entry.is_dir {
+      "dir"
+    } else if entry.is_symlink {
+      "link"
+    } else {
+      "file"
+    }
     println("\{entry.path}\t\{kind}\t\{entry.size}")
   }
 }

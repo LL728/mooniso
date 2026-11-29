@@ -121,5 +121,7 @@ test "record longer than 255 bytes is refused on write" {
     UnsupportedLayout(name) => name
     _ => "other-error"
   }
-  assert_eq(code, "iso9660-record-too-long")
+  // 错误码前缀保持稳定（便于脚本判别），后面附触发它的文件名
+  assert_true(code.has_prefix("iso9660-record-too-long"))
+  assert_true(code.contains("很长的文件名"))
 }

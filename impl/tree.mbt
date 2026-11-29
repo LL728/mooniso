@@ -146,7 +146,9 @@ fn IsoImage::active_root(self : IsoImage) -> DirectoryRecord {
 }
 
 ///|
-/// 名字匹配：先精确，再退化为 ASCII 大小写不敏感。
+/// 名字是否"忽略 ASCII 大小写地相等"。
+/// 注意：这只是候选匹配，真正的寻址必须由 find_records 先做精确匹配，
+/// 否则同目录下同时存在 lower.txt 与 LOWER.TXT 时会读到另一个文件的内容。
 fn name_matches(a : String, b : String) -> Bool {
   a == b || ascii_eq_ignore_case(a, b)
 }
@@ -308,16 +310,28 @@ pub fn IsoImage::find_records(
     }
     let records = self.read_directory(current)
     let matched : Array[DirectoryRecord] = []
-    let mut started = false
+    // 先做精确匹配：ISO 9660 名字大小写敏感，同目录允许 lower.txt 与 LOWER.TXT 并存。
+    // 只有完全没有精确命中时，才退化为 ASCII 忽略大小写，避免读到另一个文件的内容。
     for r in records {
       if r.is_special() {
         continue
       }
-      if name_matches(r.name, seg) {
+      if r.name == seg {
         matched.push(r)
-        started = true
-      } else if started {
-        break
+      }
+    }
+    if matched.length() == 0 {
+      let mut started = false
+      for r in records {
+        if r.is_special() {
+          continue
+        }
+        if name_matches(r.name, seg) {
+          matched.push(r)
+          started = true
+        } else if started {
+          break
+        }
       }
     }
     if matched.length() == 0 {
@@ -641,7 +655,9 @@ pub fn IsoImage::validate(self : IsoImage) -> ValidationReport {
       }
       let mut number : Int32 = 1
       for entry in table {
-        if entry.level < 1 || entry.level > 8 {
+        // ECMA-119 9.4 的层级上限以根目录为第 1 级、最多 8 级子目录（最深 9）；
+        // builder 允许 8 级子目录，故这里按 ≤ 9 判定，两侧口径必须一致。
+        if entry.level < 1 || entry.level > 9 {
           problems.push("路径表目录层级越界: " + entry.name)
         }
         if number > 1 &&
