@@ -647,6 +647,30 @@ pub fn IsoImage::validate(self : IsoImage) -> ValidationReport {
       raw[1].name == "\u{1}"
     if !dot_ok {
       problems.push("目录缺少 . / .. 前导记录: " + dir)
+    } else {
+      // 前导记录存在还不够：按 ECMA-119 9.1，. 必须指向本目录、.. 必须指向父目录。
+      // 只查存在性会放过「记录被整体搬移/指向错误块」的损坏。
+      let self_rec = Some(self.find_record(dir)) catch { _ => None }
+      match self_rec {
+        Some(me) => {
+          if raw[0].extent != me.extent {
+            problems.push("目录的 . 记录 extent 与自身不符: " + dir)
+          }
+          let parent_rec = Some(self.find_record(parent_of(dir))) catch {
+            _ => None
+          }
+          match parent_rec {
+            Some(parent) =>
+              if raw[1].extent != parent.extent {
+                problems.push(
+                  "目录的 .. 记录 extent 与父目录不符: " + dir,
+                )
+              }
+            None => ()
+          }
+        }
+        None => problems.push("目录自身记录无法解析: " + dir)
+      }
     }
     for entry in entries {
       let child = if dir == "/" {

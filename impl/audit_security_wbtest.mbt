@@ -87,3 +87,42 @@ test "validate keeps passing on a sound image" {
   let report = image.validate()
   assert_eq(report.problems.length(), 0)
 }
+
+///|
+/// 目录的 . 记录被改成指向别的块时，validate 必须报错（只查「存在 . / ..」不够）。
+test "validate reports a dot record pointing at the wrong extent" {
+  let builder = IsoBuilder::new()
+  builder.joliet(false)
+  builder.rock_ridge(false)
+  builder.add_file("/a.txt", bytes_of([b'a']))
+  let bytes = builder.build()
+  let buf = FixedArray::make(bytes.length(), (0).to_byte())
+  for i = 0; i < bytes.length(); i = i + 1 {
+    buf[i] = bytes[i]
+  }
+  let pvd = 16 * 2048
+  let root_extent = buf[pvd + 158].to_uint().reinterpret_as_int() |
+    (buf[pvd + 159].to_uint().reinterpret_as_int() << 8) |
+    (buf[pvd + 160].to_uint().reinterpret_as_int() << 16) |
+    (buf[pvd + 161].to_uint().reinterpret_as_int() << 24)
+  // 首条记录是 "."，其 extent 在记录 +2（LE）与 +6（BE）
+  let rec = root_extent * 2048
+  let wrong = 5
+  buf[rec + 2] = (wrong & 0xFF).to_byte()
+  buf[rec + 3] = ((wrong >> 8) & 0xFF).to_byte()
+  buf[rec + 4] = ((wrong >> 16) & 0xFF).to_byte()
+  buf[rec + 5] = ((wrong >> 24) & 0xFF).to_byte()
+  buf[rec + 6] = ((wrong >> 24) & 0xFF).to_byte()
+  buf[rec + 7] = ((wrong >> 16) & 0xFF).to_byte()
+  buf[rec + 8] = ((wrong >> 8) & 0xFF).to_byte()
+  buf[rec + 9] = (wrong & 0xFF).to_byte()
+  let image = IsoImage::open(Bytes::from_array(buf[:]))
+  let report = image.validate()
+  let mut found = false
+  for problem in report.problems {
+    if problem.contains("extent 与自身不符") {
+      found = true
+    }
+  }
+  assert_true(found)
+}

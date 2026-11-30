@@ -196,12 +196,48 @@ def check_mount(failures, mounts):
         print("ok   mount-vs-cli %s (%s)" % (key, mount_point))
 
 
+def check_exit_codes(failures):
+    """退出码契约：verify 发现结构问题必须返回 1，健全映像返回 0。
+
+    此前 verify 恒返回 0，脚本与 CI 无法据此判定体检失败。
+    """
+    good = subprocess.run(
+        ["moon", "run", "--target", "js", "cmd/main", "--", "verify", "tools/corpus/minimal.iso"],
+        cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace",
+    )
+    if good.returncode != 0:
+        failures.append("verify 对健全映像应返回 0，实际 %d" % good.returncode)
+
+    # 把根目录首条记录的长度字节改成 255：目录记录会被静默吞掉，verify 必须报错
+    with open(os.path.join(ROOT, "tools", "corpus", "minimal.iso"), "rb") as f:
+        data = bytearray(f.read())
+    pvd = 16 * 2048
+    root_extent = int.from_bytes(data[pvd + 158:pvd + 162], "little")
+    data[root_extent * 2048] = 255
+    tmpdir = tempfile.mkdtemp(prefix="mooniso-exit-")
+    try:
+        broken = os.path.join(tmpdir, "broken.iso")
+        with open(broken, "wb") as f:
+            f.write(data)
+        bad = subprocess.run(
+            ["moon", "run", "--target", "js", "cmd/main", "--", "verify", broken],
+            cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace",
+        )
+        if bad.returncode != 1:
+            failures.append("verify 对损坏映像应返回 1，实际 %d" % bad.returncode)
+        else:
+            print("ok   verify exit code (sound=0, broken=1)")
+    finally:
+        shutil.rmtree(tmpdir, ignore_errors=True)
+
+
 def main():
     failures = []
     check_outputs(failures)
     check_extract(failures)
     check_error_paths(failures)
     check_boot_info_table(failures)
+    check_exit_codes(failures)
     mounts = {"minimal": None, "files": None}
     argv = sys.argv[1:]
     for i, arg in enumerate(argv):
