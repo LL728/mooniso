@@ -131,7 +131,7 @@ def collect_scenes():
             f.write(data)
 
     image = os.path.join(work, "out.iso")
-    cli = ["moon", "run", "--target", "js", "cmd/main", "--"]
+    cli = ["moon", "run", "--target", "js", os.path.join(ROOT, "cmd", "main"), "--"]
 
     scenes = []
     scenes.append({
@@ -142,27 +142,27 @@ def collect_scenes():
     scenes.append({
         "title": "从目录生成可启动映像",
         "cmd": "moon run cmd/main -- create out.iso ./src --boot /boot.bin --efi /efi.img",
-        "out": run(cli + ["create", image, src, "--boot", "/boot.bin", "--efi", "/efi.img"]),
+        "out": run(cli + ["create", "out.iso", "./src", "--boot", "/boot.bin", "--efi", "/efi.img"], cwd=work),
     })
     scenes.append({
         "title": "读取卷信息与启动项",
         "cmd": "moon run cmd/main -- info out.iso",
-        "out": run(cli + ["info", image]),
+        "out": run(cli + ["info", "out.iso"], cwd=work),
     })
     scenes.append({
         "title": "列根目录（长名 / 中文 / 空文件）",
         "cmd": "moon run cmd/main -- ls out.iso /",
-        "out": run(cli + ["ls", image]).replace("\t", "   "),
+        "out": run(cli + ["ls", "out.iso", "/"], cwd=work).replace("\t", "   "),
     })
     scenes.append({
         "title": "同一张光盘的 UDF 视图",
         "cmd": "moon run cmd/main -- udf-ls tools/corpus/udf.iso /Docs",
-        "out": run(cli + ["udf-ls", os.path.join(ROOT, "tools", "corpus", "udf.iso"), "/Docs"]).replace("\t", "   "),
+        "out": run(cli + ["udf-ls", "tools/corpus/udf.iso", "/Docs"]).replace("\t", "   "),
     })
     out_file = os.path.join(work, "big.extracted")
-    ext_out = run(cli + ["extract", image, "/big.bin", out_file])
+    ext_out = run(cli + ["extract", "out.iso", "/big.bin", "big.extracted"], cwd=work)
     orig = hashlib.sha256(files["big.bin"]).hexdigest()
-    got = hashlib.sha256(open(out_file, "rb").read()).hexdigest()
+    got = hashlib.sha256(open(os.path.join(work, "big.extracted"), "rb").read()).hexdigest()
     scenes.append({
         "title": "导出文件并逐字节比对",
         "cmd": "moon run cmd/main -- extract out.iso /big.bin big.extracted",
@@ -180,7 +180,7 @@ def collect_scenes():
     scenes.append({
         "title": "Windows 原生挂载独立读回",
         "cmd": "Mount-DiskImage out.iso  →  dir /s /b",
-        "out": "\n".join(line.replace("\\", "/") for line in mounted.splitlines()),
+        "out": "\n".join(line.replace("\\", "/").replace(os.path.dirname(image) + "/", "") for line in mounted.splitlines()),
     })
     scenes.append({
         "title": "测试与对拍",
