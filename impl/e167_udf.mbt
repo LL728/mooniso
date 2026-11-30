@@ -194,10 +194,28 @@ pub fn UdfImage::open(data : Bytes) -> UdfImage raise IsoError {
 pub fn UdfImage::open_with_source(
   source : ImageSource,
 ) -> UdfImage raise IsoError {
-  let anchor = read_image_block(source, 256L, 2048)
-  let tag = parse_tag(anchor, 0)
-  if tag.id != 2 || !tag.checksum_ok {
-    raise BadDescriptor(tag.id)
+  // ECMA-167 3/10.2：Anchor 卷描述符指针应写在块 256，并在映像末尾的
+  // N-256 与 N-1 各留一份备份。只读块 256 会让「主 Anchor 损坏但备份完好」
+  // 的合法映像打不开 —— 实测这类映像 udf-ls 报 [E119-DESCRIPTOR]，
+  // 而镜像本身完全可读。这里按 256 -> N-256 -> N-1 的顺序找第一个合法 Anchor。
+  let total_blocks = source.length() / 2048L
+  let candidates : Array[Int64] = [256L, total_blocks - 256L, total_blocks - 1L]
+  let mut anchor : Bytes = Bytes::make(0, b'\x00')
+  let mut found = false
+  for blk in candidates {
+    if blk < 0L || blk >= total_blocks {
+      continue
+    }
+    let buf = read_image_block(source, blk, 2048) catch { _ => continue }
+    let tg = parse_tag(buf, 0)
+    if tg.id == 2 && tg.checksum_ok {
+      anchor = buf
+      found = true
+      break
+    }
+  }
+  if !found {
+    raise BadDescriptor(0)
   }
   let sequence = read_long_ad(anchor, 16)
   if sequence.length <= 0 {

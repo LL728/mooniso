@@ -323,22 +323,35 @@ fn extract_all(
 /// 块 256 是否有合法的 UDF Anchor（tag id=2、校验和正确）。
 /// 用它区分「不是 UDF 映像」与「是 UDF 但结构损坏」。
 fn looks_like_udf(data : Bytes) -> Bool {
-  let at = 256 * 2048
-  if at + 16 > data.length() {
-    return false
-  }
-  let id = data[at].to_uint().reinterpret_as_int() |
-    (data[at + 1].to_uint().reinterpret_as_int() << 8)
-  if id != 2 {
-    return false
-  }
-  let mut sum = 0
-  for i = 0; i < 16; i = i + 1 {
-    if i != 4 {
-      sum = sum + data[at + i].to_uint().reinterpret_as_int()
+  // 三个 Anchor 位置都要看：块 256、N-256、N-1（ECMA-167 备份惯例）。
+  // 只看块 256 会把「主 Anchor 损坏、备份完好」的 UDF 映像误判成「不是 UDF」，
+  // 于是 verify 静默跳过 UDF 体检。
+  let blocks = data.length() / 2048
+  let candidates : Array[Int32] = [256, blocks - 256, blocks - 1]
+  for blk in candidates {
+    if blk < 0 || blk >= blocks {
+      continue
+    }
+    let at = blk * 2048
+    if at + 16 > data.length() {
+      continue
+    }
+    let id = data[at].to_uint().reinterpret_as_int() |
+      (data[at + 1].to_uint().reinterpret_as_int() << 8)
+    if id != 2 {
+      continue
+    }
+    let mut sum = 0
+    for i = 0; i < 16; i = i + 1 {
+      if i != 4 {
+        sum = sum + data[at + i].to_uint().reinterpret_as_int()
+      }
+    }
+    if sum % 256 == data[at + 4].to_uint().reinterpret_as_int() {
+      return true
     }
   }
-  sum % 256 == data[at + 4].to_uint().reinterpret_as_int()
+  false
 }
 
 ///|
