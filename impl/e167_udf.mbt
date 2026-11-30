@@ -215,6 +215,10 @@ pub fn UdfImage::open_with_source(
       2048,
     )
     let t = parse_tag(buf, 0)
+    // 卷描述符序列里每一块都要校验：否则损坏的描述符会被当成有效布局
+    if !t.checksum_ok && t.id != 8 {
+      raise BadDescriptor(t.id)
+    }
     if t.id == 5 {
       partition_start = read_le32(buf, 188)
     } else if t.id == 6 {
@@ -253,8 +257,9 @@ pub fn UdfImage::open_with_source(
     partition_start.to_int64() + fsd.location.to_int64(),
     block_size,
   )
-  if parse_tag(fsd_buf, 0).id != 256 {
-    raise BadDescriptor(256)
+  let fsd_tag = parse_tag(fsd_buf, 0)
+  if fsd_tag.id != 256 || !fsd_tag.checksum_ok {
+    raise BadDescriptor(fsd_tag.id)
   }
   let root = read_long_ad(fsd_buf, 400)
   UdfImage::{ source, block_size, partition_start, root, }
@@ -280,6 +285,10 @@ fn UdfImage::read_entry(
   let block = self.partition_start.to_int64() + icb.location.to_int64()
   let first = read_image_block(self.source, block, self.block_size)
   let tag = parse_tag(first, 0)
+  if !tag.checksum_ok {
+    // 描述符的 tag 校验和不符说明该块已损坏：拒绝而不是按错位继续解析
+    raise BadDescriptor(tag.id)
+  }
   if tag.id == 259 {
     // 间接条目（ECMA-167 4/14.7）：ICBTag 之后是 16 字节间接 ICB
     let indirect = read_long_ad(first, 36)
@@ -378,7 +387,7 @@ fn UdfImage::collect_extents_at(
       let aed_block = self.partition_start.to_int64() + location.to_int64()
       let head = read_image_block(self.source, aed_block, self.block_size)
       let t = parse_tag(head, 0)
-      if t.id != 258 {
+      if t.id != 258 || !t.checksum_ok {
         raise BadDescriptor(t.id)
       }
       let ad_len = read_le32(head, 20)
@@ -436,7 +445,12 @@ fn UdfImage::node_data(self : UdfImage, node : UdfNode) -> Bytes raise IsoError 
 
 ///|
 /// 解析目录数据里的 FID 列表，返回 (名字, ICB)。
-fn parse_fids(data : Bytes) -> Array[(String, UdfExtent, Bool, Int32)] {
+///
+/// 目录数据来自映像本身，字段都不可信：tag 校验和、名字长度、实现用区长度
+/// 任意一项越界都必须报错，不能静默返回半截列表（那会让用户以为目录是空的）。
+fn parse_fids(
+  data : Bytes,
+) -> Array[(String, UdfExtent, Bool, Int32)] raise IsoError {
   let out : Array[(String, UdfExtent, Bool, Int32)] = []
   let mut at = 0
   while at + 38 <= data.length() {
@@ -445,20 +459,34 @@ fn parse_fids(data : Bytes) -> Array[(String, UdfExtent, Bool, Int32)] {
       // 不是 FID：多半已经走到填充区
       break
     }
+    if !tag.checksum_ok {
+      raise BadDescriptor(tag.id)
+    }
     let characteristics = data[at + 18].to_uint().reinterpret_as_int()
     let l_fi = data[at + 19].to_uint().reinterpret_as_int()
     let icb = read_long_ad(data, at + 20)
     let l_iu = read_le16(data, at + 36)
     let name_start = at + 38 + l_iu
+    let rec_end = name_start + l_fi
+    // 名字必须落在本条记录内，且不能超出目录数据
+    if l_iu < 0 ||
+      l_fi < 0 ||
+      rec_end > data.length() ||
+      name_start > data.length() {
+      raise Truncated
+    }
     let name = if l_fi > 0 {
-      decode_dstring(sub_bytes(data, name_start, name_start + l_fi))
+      decode_dstring(sub_bytes(data, name_start, rec_end))
     } else {
       ""
     }
     let is_dir = (characteristics & 2) != 0
     let is_parent = (characteristics & 8) != 0
-    // FID 总长度按 4 字节对齐
+    // FID 总长度按 4 字节对齐；至少 38 字节，否则会原地打转
     let step = (38 + l_iu + l_fi + 3) / 4 * 4
+    if step < 38 {
+      raise BadDescriptor(tag.id)
+    }
     if !is_parent {
       out.push((name, icb, is_dir, step))
     }
