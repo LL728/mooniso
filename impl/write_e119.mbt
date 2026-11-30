@@ -278,18 +278,40 @@ fn iso_name(
   } else {
     base
   }
-  // 同目录去重
+  // 同目录去重。后缀必须加在主名里（X.TXT -> X1.TXT），
+  // 加在整个名字尾部会得到 X.TXT1 这种扩展名 4 字符的非法 8.3 名字。
   let mut suffix_index = 0
   while used.contains(candidate) {
     suffix_index = suffix_index + 1
     let tag = suffix_index.to_string()
-    let limit = if level == 1 { 8 - tag.length() } else { 31 - tag.length() }
-    let keep = if candidate.length() > limit {
-      limit
+    if level == 1 {
+      // 8.3：拆成主名与扩展名，后缀进主名
+      let mut stem = candidate
+      let mut ext = ""
+      match candidate.rev_find(".") {
+        Some(at) if at > 0 => {
+          stem = candidate[:at].to_owned()
+          ext = candidate[at + 1:].to_owned()
+        }
+        _ => ()
+      }
+      let limit = 8 - tag.length()
+      let keep = if stem.length() > limit { limit } else { stem.length() }
+      let new_stem = stem[:keep].to_owned() + tag
+      if ext == "" {
+        candidate = new_stem
+      } else {
+        candidate = new_stem + "." + ext
+      }
     } else {
-      candidate.length()
+      let limit = 31 - tag.length()
+      let keep = if candidate.length() > limit {
+        limit
+      } else {
+        candidate.length()
+      }
+      candidate = candidate[:keep].to_owned() + tag
     }
-    candidate = candidate[:keep].to_owned() + tag
   }
   used.push(candidate)
   if is_dir {
@@ -646,8 +668,36 @@ pub fn IsoBuilder::add_file(
   self : IsoBuilder,
   path : String,
   data : Bytes,
-) -> Unit {
+) -> Unit raise IsoError {
   let normalized = normalize_path(path)
+  // 同一路径加两次会产出两条同名目录记录，读侧只能取到其中一条，
+  // 写入内容与读取结果就此脱钩。显式拒绝，不静默覆盖。
+  for entry in self.files {
+    if entry.0 == normalized {
+      raise UnsupportedLayout("iso9660-duplicate-path: " + normalized)
+    }
+  }
+  // ISO 9660 的 ISO 层只存大写 8.3 名字，不保存原名；原名靠 Rock Ridge 的 NM。
+  // 因此没开 Rock Ridge 时，两个仅大小写不同的原名在 ISO 层无法区分，
+  // 后写入的那个将永远无法按原名寻址 —— 显式拒绝，不产出这种文件。
+  if !self.rock_ridge && !self.joliet {
+    let iso_candidate = iso_name(
+      base_of(normalized),
+      false,
+      [],
+      self.name_level,
+    )
+    for entry in self.files {
+      if parent_of(entry.0) == parent_of(normalized) {
+        let other = iso_name(base_of(entry.0), false, [], self.name_level)
+        if other == iso_candidate && entry.0 != normalized {
+          raise UnsupportedLayout(
+            "iso9660-name-collision: " + normalized + " 与 " + entry.0,
+          )
+        }
+      }
+    }
+  }
   let parent = parent_of(normalized)
   if index_of(self.dirs, parent) < 0 {
     self.add_directory(parent)

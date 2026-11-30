@@ -337,6 +337,22 @@ pub fn IsoImage::find_records(
     if matched.length() == 0 {
       raise NotFound(path)
     }
+    // 匹配到多条时要区分两种情况：
+    //  - 同一文件的多段记录（名字相同且在目录里连续，属合法的多段文件）
+    //  - 同名但彼此独立的成员（无法确定读哪一个）
+    if matched.length() > 1 && i == segments.length() - 1 {
+      let mut contiguous = true
+      for k = 1; k < matched.length(); k = k + 1 {
+        // 多段文件：除最后一段外都带多段标志
+        if !matched[k - 1].is_multi_extent() {
+          contiguous = false
+          break
+        }
+      }
+      if !contiguous {
+        raise AmbiguousPath(path)
+      }
+    }
     let is_last = i == segments.length() - 1
     if is_last {
       return matched

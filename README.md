@@ -110,7 +110,7 @@ moon run cmd/main -- create out.iso ./rootfs --boot /boot.bin --efi /efi.img --l
 
 四类互不相同的判据，任何一类失败都会让 CI 变红：
 
-1. **单元测试 110 个**，wasm-gc 与 js 双后端各 110/110。负例覆盖截断、魔数破坏、both-endian 不一致、非法记录长度、越界 extent、32 位回绕、目录环、分配覆盖不足、超 4 GiB 长度、数据源越界与短读，确保"读坏了会报错"而不是"读出错数据"。
+1. **单元测试 115 个**，wasm-gc 与 js 双后端各 115/115。负例覆盖截断、魔数破坏、both-endian 不一致、非法记录长度、越界 extent、32 位回绕、目录环、分配覆盖不足、超 4 GiB 长度、数据源越界与短读，确保"读坏了会报错"而不是"读出错数据"。
 2. **与 pycdlib 对拍**：读取侧对 Joliet / Rock Ridge / El Torito / UDF 共 6 个目录逐条比对名字、类型、大小；写入侧把生成的映像交回 pycdlib 读，比对目录树、启动项、UEFI 分节、符号链接目标。
 3. **内核挂载**：CI 里用 Linux iso9660 驱动挂载我们自己生成的映像，按内容逐字节比对——驱动不认识我们的代码，只认识规范。
 4. **可复现性**：仓库内测试映像由 `tools/fixtures/build_corpus.py` 按规范构造，CI 每次重建并 `git diff --exit-code`，期望输出与代码行为不允许脱钩。
@@ -153,6 +153,7 @@ python tools/demo/official.py          # 正式版
 | 单个文件 > 4 GiB（UDF） | 支持：`file_size` 返回 `Int64`，`read_range(offset: Int64, length)` 按 64 位偏移只取请求区间；`read_file` 的整文件物化上限是 2 GiB−1（`Bytes` 32 位索引），超出抛 `PayloadTooLarge`，请改用 `read_range` |
 | 单个文件 > 2 GiB（ISO 9660） | ECMA-119 目录记录的 data length 是 32 位 both-endian，`Bytes` 也是 32 位索引：单文件物化上限约 2 GiB，超出返回 `Truncated`（`read_range` 仍可分区间读取） |
 | 启动 section 数量 | 启动目录固定一扇区：默认启动项 32 字节 + 每附加段 64 字节，上限 32 段，超出返回 `UnsupportedLayout("el-torito-too-many-sections")` |
+| 同一路径重复 `add_file`、无 Rock Ridge 时仅大小写不同的原名（写入） | 重复路径会产出两条同名记录、读取只取其一；ISO 层不保存原名，仅大小写不同的原名在无 NM 条目时无法按原名寻址。两者均显式拒绝（`iso9660-duplicate-path` / `iso9660-name-collision`），不静默产出歧义映像 |
 | 多段文件写入、CL/PL 深层目录重定位（写入） | ECMA-119 9.1.6、P1282 §4.1.8/§4.1.9。ECMA-119 9.4 规定目录层级上限 8：超过时 `build()` 直接报 `UnsupportedLayout("iso9660-directory-depth")`，不产出表面可读、实则不合规的映像；确需深层路径时用 `allow_deep_paths(true)` 显式放行 |
 | 提取时还原符号链接 | 纯 MoonBit 无 FFI 时宿主无创建符号链接的 API（`moonbitlang/x/fs` 未提供）；`extract-all` 报告被跳过的链接数量，需要链接语义时挂载后用系统工具复制 |
 | zisofs、HFS / HFS+ 混合、FFI 绑定 | 不在 ISO 9660 本体与本项目声明的范围 |
@@ -169,7 +170,7 @@ python tools/demo/official.py          # 正式版
 以及 5 项健壮性修复（32 位偏移回绕、按声明长度分配、目录环、写入侧缓冲区、超长记录）。
 0.3.1 相对 0.3.0 只改文档与演示资源：演示视频按 57 个单测重录、旁白 wav 不再入库（发布包因此从 3.13 MB 降到 1.41 MB）、README 单测数同步；接口无变化。
 0.3.2 相对 0.3.1 只同步文档文本（包体积差改为实测 3.13 MB 到 1.41 MB、UDF 版本声明的「结构集」口径），代码零改动。
-0.7.3 相对 0.7.2：修安全与工具契约 —— `extract-all` 现在拒绝含 `..`、`.`、反斜杠或盘符的成员路径（此前可把文件写到目标目录之外，zip-slip 类问题），跳过的路径单独计数并在输出里区分；`build()` 拒绝含 `..` 的路径段（不再产出不合规映像）；`verify` 发现结构问题时退出码改为 `1`（此前恒为 `0`，脚本无法据此判定）；`validate` 增加目录结构完整性检查：前两条记录必须是 . / ..，且二者的 extent 必须分别指向本目录与父目录（可捕获目录记录长度被篡改导致的静默空目录、以及前导记录被搬移）。`tools/oracle/cli_expectations.py` 新增退出码用例（健全映像 0 / 损坏映像 1），把该契约锁进 CI。解压容错：单个成员写失败（文件名含宿主非法字符）只跳过它并计入 `failed`，不再让整棵导出作废；不安全路径判定补充全角点 U+FF0E / U+FF0F 与 NUL 字节。单测 110。
+0.7.3 相对 0.7.2：修安全与工具契约 —— `extract-all` 现在拒绝含 `..`、`.`、反斜杠或盘符的成员路径（此前可把文件写到目标目录之外，zip-slip 类问题），跳过的路径单独计数并在输出里区分；`build()` 拒绝含 `..` 的路径段（不再产出不合规映像）；`verify` 发现结构问题时退出码改为 `1`（此前恒为 `0`，脚本无法据此判定）；`validate` 增加目录结构完整性检查：前两条记录必须是 . / ..，且二者的 extent 必须分别指向本目录与父目录（可捕获目录记录长度被篡改导致的静默空目录、以及前导记录被搬移）。`tools/oracle/cli_expectations.py` 新增退出码用例（健全映像 0 / 损坏映像 1），把该契约锁进 CI。解压容错：单个成员写失败（文件名含宿主非法字符）只跳过它并计入 `failed`，不再让整棵导出作废；不安全路径判定补充全角点 U+FF0E / U+FF0F 与 NUL 字节。写侧补输入校验：`add_file` 拒绝重复路径（`iso9660-duplicate-path`）；ISO 8.3 名去重时后缀加在主名而非整个名字尾部（不再产出 `ABC.TXT1` 这类扩展名超长的非法名字）；未开 Rock Ridge 时拒绝仅大小写不同的原名（`iso9660-name-collision`），因为 ISO 层不保存原名、那样产出的文件永远无法按原名寻址。单测 115。
 0.7.2 相对 0.7.1：修四个正确性缺陷 —— 同目录仅大小写不同的文件曾互相串读（现按名字精确寻址，仅在无精确命中时才忽略大小写回退）；8 层目录曾被自身 `validate` 误报「路径表目录层级越界」（现与 builder 口径统一）；超长名与超深目录的报错改为带文件名/路径、实测字节数与可执行处置建议，错误码前缀不变；CLI `tree` 之前把 Rock Ridge 符号链接显示为 file，现显示 link。单测 93。
 0.7.1 相对 0.7.0：仅测试与文档 —— 补 `RecordDate::to_iso_string` 与 `IsoImage::has_rock_ridge` 两条公开接口用例（单测 85→88）；`docs/conformance.md` 与 README 明确 libarchive / Windows CDFS 只作手工观察、未纳入自动化对拍；新增 `docs/acceptance.md` 断言台账（20 条，含证据与提交）。代码零改动。
 0.7.0 相对 0.6.1：新增分块数据源 `ImageSource`（64 位 `total` + 64 位 `read_at`）与 `UdfImage::open_with_source`——UDF 解析不再要求整张映像进内存，anchor / VDS / FSD / ICB / 分配描述符各按 2048 字节块读取；`UdfImage::open(Bytes)` 保留为 `ImageSource::from_bytes` 薄包装。新增 16 GiB 虚拟映像内 6 GiB 文件的端到端用例（`file_size` 返 6,442,450,944，1 GiB 偏移取 64 字节，宿主累计只读 41,046 字节）。单测 85。

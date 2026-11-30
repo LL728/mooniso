@@ -9,6 +9,9 @@ pub(all) suberror IsoError {
   BadSignature
   BadDescriptor(Int32)
   NotFound(String)
+  /// 路径匹配到多条记录（同名或仅大小写不同的多个成员），无法确定读哪一个。
+  /// 参数是出歧义的路径。
+  AmbiguousPath(String)
   NotDirectory(String)
   IsDirectory(String)
   IsSymlink(String)
