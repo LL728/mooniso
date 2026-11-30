@@ -483,6 +483,25 @@ pub struct WalkEntry {
 }
 
 ///|
+/// 这条解压路径能否安全地拼到目标目录下。
+///
+/// 映像来自外部，目录名可能包含 `..` / `.` / 反斜杠或盘符分隔符：
+/// 直接与输出目录拼接会写到目标目录之外（zip-slip 类问题）。
+pub fn WalkEntry::is_safe_extract_path(self : WalkEntry) -> Bool {
+  for segment in self.path.split("/") {
+    let seg = segment.to_owned()
+    if seg == ".." || seg == "." {
+      return false
+    }
+    // Windows 会把 \ 与 : 当作路径分隔 / 盘符，跨平台解压时必须一并拒绝
+    if seg.contains("\\") || seg.contains(":") {
+      return false
+    }
+  }
+  true
+}
+
+///|
 /// 递归遍历目录树（路径形如 /Docs/note.md，按物理顺序）。
 pub fn IsoImage::walk(
   self : IsoImage,
@@ -613,6 +632,21 @@ pub fn IsoImage::validate(self : IsoImage) -> ValidationReport {
         problems.push("无法列出目录: " + dir)
         continue
       }
+    }
+    // ECMA-119 9.1：每个目录的前两条记录必须是「本目录」与「父目录」。
+    // 目录记录长度字段被篡改时会吞掉后续记录，只靠 list_dir 看不出来（会得到空目录），
+    // 这条结构断言能把那种损坏拦下来。
+    let raw = self.read_directory(self.find_record(dir)) catch {
+      _ => {
+        problems.push("目录记录无法读取: " + dir)
+        continue
+      }
+    }
+    let dot_ok = raw.length() >= 2 &&
+      raw[0].name == "\u{0}" &&
+      raw[1].name == "\u{1}"
+    if !dot_ok {
+      problems.push("目录缺少 . / .. 前导记录: " + dir)
     }
     for entry in entries {
       let child = if dir == "/" {

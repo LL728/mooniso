@@ -143,6 +143,20 @@ pub fn IsoBuilder::rock_ridge(self : IsoBuilder, enable : Bool) -> Unit {
 
 ///|
 /// 规整路径：保证以 / 开头、去掉结尾 /、折叠重复 /。
+
+///|
+/// 路径里是否含 `..` 段。ECMA-119 只把 `.`/`..` 用作特殊目录记录，
+/// 普通名字带 `..` 会产出不合规映像，也会让解压端有路径穿越风险。
+fn has_parent_segment(path : String) -> Bool {
+  for segment in path.split("/") {
+    if segment.to_owned() == ".." {
+      return true
+    }
+  }
+  false
+}
+
+///|
 pub fn normalize_path(path : String) -> String {
   let parts : Array[String] = []
   for segment in path.split("/") {
@@ -644,6 +658,17 @@ pub fn IsoBuilder::add_file(
 ///|
 /// 生成完整的 ISO 9660 映像字节。
 pub fn IsoBuilder::build(self : IsoBuilder) -> Bytes raise IsoError {
+  // 先拒绝带 .. 的路径：这类名字不合规，且会让解压端写到目标目录之外
+  for dir in self.dirs {
+    if has_parent_segment(dir) {
+      raise UnsupportedLayout("iso9660-parent-path-segment: " + dir)
+    }
+  }
+  for entry in self.files {
+    if has_parent_segment(entry.0) {
+      raise UnsupportedLayout("iso9660-parent-path-segment: " + entry.0)
+    }
+  }
   let sector = SECTOR_SIZE
   let dirs : Array[OutDir] = [
     OutDir::{

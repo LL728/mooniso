@@ -271,26 +271,33 @@ fn extract_all(
 ) -> Unit raise @mooniso.IsoError {
   fs_create_dir(out_dir)
   let mut count = 0
-  let mut skipped = 0
+  let mut skipped_links = 0
+  let mut skipped_unsafe = 0
   for entry in image.walk(path) {
+    // 映像来自外部：含 .. / . / 反斜杠 / 盘符的路径拼到 out_dir 下会逃出目标目录，
+    // 一律跳过并计数，不落盘。
+    if !entry.is_safe_extract_path() {
+      skipped_unsafe = skipped_unsafe + 1
+      continue
+    }
     let target = out_dir + entry.path
     if entry.is_dir {
       fs_create_dir(target)
     } else if entry.is_symlink {
       // 符号链接不落地（目标可能指向映像外），只统计
-      skipped = skipped + 1
+      skipped_links = skipped_links + 1
     } else {
       fs_write_bytes(target, image.read_file(entry.path))
       count = count + 1
     }
   }
   println(
-    "extracted \{count} files to \{out_dir} (skipped \{skipped} symlinks)",
+    "extracted \{count} files to \{out_dir} (skipped \{skipped_links} symlinks, \{skipped_unsafe} unsafe paths)",
   )
 }
 
 ///|
-fn verify_image(image : @mooniso.IsoImage) -> Unit {
+fn verify_image(image : @mooniso.IsoImage) -> Int32 {
   let report = image.validate()
   println("directories=\{report.directories}")
   println("files=\{report.files}")
@@ -306,6 +313,7 @@ fn verify_image(image : @mooniso.IsoImage) -> Unit {
     }
     println("FAILED (\{report.problems.length()} problems)")
   }
+  report.problems.length()
 }
 
 ///|
@@ -487,7 +495,9 @@ fn run_cli(args : Array[String]) -> Int32 {
     } else if command == "tree" {
       print_tree(image, path)
     } else if command == "verify" {
-      verify_image(image)
+      // 体检发现问题时用退出码 1，脚本与 CI 才能据此判定
+      let problems = verify_image(image)
+      return if problems > 0 { 1 } else { 0 }
     } else if command == "extract-all" {
       if base + 2 >= args.length() {
         usage()
