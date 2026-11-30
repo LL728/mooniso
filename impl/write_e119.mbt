@@ -1153,7 +1153,7 @@ fn build_dir_records(
           dirs[index].name +
           "（记录 " +
           rec.length().to_string() +
-          " 字节 > 255，名字或 Rock Ridge 属性过长）。请缩短目录名，或不加 --rr 以省去 NM 长名",
+          " 字节 > 255，名字或 Rock Ridge 属性过长）。请缩短目录名，或用 --no-rr 关闭 Rock Ridge（原名会丢，但映像能生成）",
         )
       }
       records.push(rec)
@@ -1187,7 +1187,7 @@ fn build_dir_records(
           files[index].name +
           "（记录 " +
           rec.length().to_string() +
-          " 字节 > 255，名字或 Rock Ridge 属性过长）。请缩短文件名，或不加 --rr 以省去 NM 长名",
+          " 字节 > 255，名字或 Rock Ridge 属性过长）。请缩短文件名，或用 --no-rr 关闭 Rock Ridge（原名会丢，但映像能生成）",
         )
       }
       records.push(rec)

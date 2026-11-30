@@ -56,7 +56,7 @@ fn subcommands() -> Array[Subcommand] {
     },
     {
       name: "create",
-      argv: "<out.iso> <dir> [--boot p] [--efi p] [--link p=t] [--level 1|2|3] [--rr 109|112] [--boot-info-table]",
+      argv: "<out.iso> <dir> [--boot p] [--efi p] [--link p=t] [--level 1|2|3] [--rr 109|112] [--no-rr] [--boot-info-table]",
       summary: "从目录生成映像",
     },
   ]
@@ -347,11 +347,15 @@ fn create_image(
   name_level : Int32,
   rr_version : Int32,
   boot_info_table : Bool,
+  enable_rr : Bool,
 ) -> Unit raise @mooniso.IsoError {
   let builder = @mooniso.IsoBuilder::new()
   builder.volume_id("MOONISO")
   builder.name_level(name_level)
   builder.rr_version(rr_version)
+  // Rock Ridge 的 NM 保存原文件名：长名字会撑爆 255 字节的目录记录，
+  // 关掉它可以让超长名按 ISO 层截断处理（名字信息会丢，但映像能生成）。
+  builder.rock_ridge(enable_rr)
   if boot_info_table {
     builder.boot_info_table(true)
     println("boot info table: on")
@@ -419,6 +423,7 @@ fn run_cli(args : Array[String]) -> Int32 {
       let mut name_level = 1
       let mut rr_version = 109
       let mut boot_info_table = false
+      let mut enable_rr = true
       let links : Array[String] = []
       for i = base + 3; i < args.length(); i = i + 1 {
         if args[i] == "--boot" && i + 1 < args.length() {
@@ -440,12 +445,18 @@ fn run_cli(args : Array[String]) -> Int32 {
         if args[i] == "--boot-info-table" {
           boot_info_table = true
         }
+        if args[i] == "--no-rr" {
+          enable_rr = false
+        }
         if args[i] == "--rr" && i + 1 < args.length() {
           let parsed = Some(@string.parse_int(args[i + 1])) catch { _ => None }
           match parsed {
             Some(version) if version == 109 || version == 112 =>
               rr_version = version
-            _ => ()
+            _ => {
+              println("ERROR\t--rr 只接受 109 或 112\t[USAGE]")
+              return 2
+            }
           }
         }
       }
@@ -458,6 +469,7 @@ fn run_cli(args : Array[String]) -> Int32 {
         name_level,
         rr_version,
         boot_info_table,
+        enable_rr,
       )
       return 0
     }
