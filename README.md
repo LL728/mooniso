@@ -125,7 +125,7 @@ python tools/fixtures/udf_corpus.py
 python tools/oracle/cli_expectations.py          # CLI 输出与期望逐行一致（--target wasm-gc 可换后端）
 python tools/oracle/pycdlib_read.py              # 读取侧对拍
 python tools/oracle/pycdlib_write.py             # 写入侧对拍
-python tools/oracle/udf_bounds.py                # UDF 版本边界：元数据/虚拟/Sparable 分区必须被拒绝
+python tools/oracle/udf_bounds.py                # UDF 版本边界：元数据/虚拟/Sparable 分区必须被拒绝（--target 同上）
 ```
 
 ## 演示
