@@ -733,6 +733,13 @@ pub fn IsoImage::validate(self : IsoImage) -> ValidationReport {
     }
   }
   // 路径表交叉校验：它是目录树的扁平索引，必须与目录记录自洽（ECMA-119 9.4）
+  // ECMA-119 9.4：类型 1 卷描述符里 L 路径表是必需字段。LBA 为 0 表示这张映像
+  // 没有路径表 —— 那是非法结构，不能静默跳过校验（否则 verify 会对残缺映像报 OK）。
+  if self.path_table_l_lba <= 0 {
+    problems.push(
+      "主卷描述符缺少 L 路径表（LBA 为 0，ECMA-119 9.4 要求必须有）",
+    )
+  }
   if self.path_table_l_lba > 0 && self.path_table_size > 0 {
     let table : Array[PathTableEntry] = self.path_table() catch {
       _ => {

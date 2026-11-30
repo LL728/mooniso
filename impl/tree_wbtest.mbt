@@ -19,7 +19,7 @@ fn date_fixture() -> RecordDate {
 ///   block 2 = 3 字节（BIG.BIN 第一段 + TAIL.TXT 的第一字节）
 ///   block 3 = 2 字节（BIG.BIN 第二段）
 fn synthetic_image() -> IsoImage {
-  let data = FixedArray::make(4 * 2048, b'\x00')
+  let data = FixedArray::make(5 * 2048, b'\x00')
   let records : Array[Byte] = []
   for rec in make_record_flags([b'\x00'], true, 1, 2048, 0) {
     records.push(rec)
@@ -45,12 +45,22 @@ fn synthetic_image() -> IsoImage {
   data[2 * 2048 + 1] = b'\x02'
   data[2 * 2048 + 2] = b'\x03'
   data[3 * 2048 + 0] = b'\x04'
+  // 路径表（ECMA-119 9.4 必需）：一条根目录条目，len_di=1, extent=1, parent=1, name=[0]
+  data[4 * 2048 + 0] = b'\x01'
+  data[4 * 2048 + 1] = b'\x00'
+  data[4 * 2048 + 2] = b'\x01'
+  data[4 * 2048 + 3] = b'\x00'
+  data[4 * 2048 + 4] = b'\x00'
+  data[4 * 2048 + 5] = b'\x00'
+  data[4 * 2048 + 6] = b'\x01'
+  data[4 * 2048 + 7] = b'\x00'
+  data[4 * 2048 + 8] = b'\x00'
   data[3 * 2048 + 1] = b'\x05'
   IsoImage::{
     data: Bytes::from_array(data[:]),
     volume_id: "SYNTH",
     block_size: 2048,
-    volume_space_size: 4,
+    volume_space_size: 5,
     root: DirectoryRecord::{
       extent: 1,
       size: 2048,
@@ -64,9 +74,9 @@ fn synthetic_image() -> IsoImage {
     joliet_root: None,
     joliet_level: 0,
     rock_ridge: false,
-    path_table_l_lba: 0,
+    path_table_l_lba: 4,
     path_table_m_lba: 0,
-    path_table_size: 0,
+    path_table_size: 10,
   }
 }
 
