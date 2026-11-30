@@ -318,6 +318,30 @@ fn extract_all(
 }
 
 ///|
+
+///|
+/// 块 256 是否有合法的 UDF Anchor（tag id=2、校验和正确）。
+/// 用它区分「不是 UDF 映像」与「是 UDF 但结构损坏」。
+fn looks_like_udf(data : Bytes) -> Bool {
+  let at = 256 * 2048
+  if at + 16 > data.length() {
+    return false
+  }
+  let id = data[at].to_uint().reinterpret_as_int() |
+    (data[at + 1].to_uint().reinterpret_as_int() << 8)
+  if id != 2 {
+    return false
+  }
+  let mut sum = 0
+  for i = 0; i < 16; i = i + 1 {
+    if i != 4 {
+      sum = sum + data[at + i].to_uint().reinterpret_as_int()
+    }
+  }
+  sum % 256 == data[at + 4].to_uint().reinterpret_as_int()
+}
+
+///|
 fn verify_image(image : @mooniso.IsoImage) -> Int32 {
   let report = image.validate()
   println("directories=\{report.directories}")
@@ -326,13 +350,8 @@ fn verify_image(image : @mooniso.IsoImage) -> Int32 {
   println("bytes=\{report.total_bytes}")
   println("joliet=\{image.uses_joliet()}")
   println("rock_ridge=\{image.has_rock_ridge()}")
-  if report.problems.length() == 0 {
-    println("OK")
-  } else {
-    for problem in report.problems {
-      println("PROBLEM\t\{problem}")
-    }
-    println("FAILED (\{report.problems.length()} problems)")
+  for problem in report.problems {
+    println("PROBLEM\t\{problem}")
   }
   report.problems.length()
 }
@@ -530,7 +549,41 @@ fn run_cli(args : Array[String]) -> Int32 {
     } else if command == "verify" {
       // 体检发现问题时用退出码 1，脚本与 CI 才能据此判定
       let problems = verify_image(image)
-      return if problems > 0 { 1 } else { 0 }
+      // 混合映像常同时带 UDF 树。ISO 侧的 validate 只走 ISO 树，
+      // UDF 结构损坏不会被发现（实测破坏主 VDS 后 verify 曾报 OK）。
+      // 判据：块 256 有合法 Anchor（tag id=2 且校验和正确）说明这是 UDF 映像。
+      // 是 UDF 但打不开 -> 结构损坏，必须报；不是 UDF -> 跳过，不算问题。
+      // 不能简单 try/catch 吞掉：那会把「UDF 损坏」当成「不是 UDF」。
+      let looks_udf = looks_like_udf(raw)
+      let udf_problems = try {
+        let udf = @mooniso.UdfImage::open(raw)
+        let rep = udf.validate()
+        if rep.problems.length() > 0 {
+          println("udf=true")
+          for p in rep.problems {
+            println("PROBLEM\t\{p}")
+          }
+        }
+        rep.problems.length()
+      } catch {
+        _ =>
+          if looks_udf {
+            println("udf=true")
+            println(
+              "PROBLEM\tUDF 结构无法解析（块 256 的 Anchor 存在但卷描述符链损坏）",
+            )
+            1
+          } else {
+            0
+          }
+      }
+      let total = problems + udf_problems
+      if total == 0 {
+        println("OK")
+      } else {
+        println("FAILED (\{total} problems)")
+      }
+      return if total > 0 { 1 } else { 0 }
     } else if command == "extract-all" {
       if base + 2 >= args.length() {
         usage()

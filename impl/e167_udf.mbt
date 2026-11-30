@@ -687,3 +687,63 @@ fn read_image_block(
   }
   source.read_at(block * size, size.to_int())
 }
+
+///|
+/// UDF 侧的结构体检。
+///
+/// ISO 侧的 validate 只走 ISO 树；UDF 映像如果同时带 ISO 树（混合映像常见），
+/// 它的 UDF 结构损坏不会被 verify 发现 —— 实测破坏主 VDS 的 tag 校验和后，
+/// udf-ls 报 [E119-DESCRIPTOR] 而 verify 仍报 OK。这里补上 UDF 视角的检查。
+pub fn UdfImage::validate(self : UdfImage) -> ValidationReport {
+  let problems : Array[String] = []
+  let mut directories = 0
+  let mut files = 0
+  let mut total_bytes : Int64 = 0L
+  let stack : Array[String] = ["/"]
+  while stack.length() > 0 {
+    let dir = stack.pop().unwrap()
+    directories = directories + 1
+    let entries = self.list_dir(dir) catch {
+      _ => {
+        problems.push("UDF 目录无法列出: " + dir)
+        continue
+      }
+    }
+    for entry in entries {
+      let child = if dir == "/" {
+        "/" + entry.name
+      } else {
+        dir + "/" + entry.name
+      }
+      if entry.is_dir {
+        stack.push(child)
+      } else {
+        files = files + 1
+        total_bytes = total_bytes + entry.size
+        // 长度必须非负，且能被实际读出（超出分区即报错）
+        if entry.size < 0L {
+          problems.push("UDF 条目长度为负: " + child)
+        } else {
+          let got = self.file_size(child) catch {
+            _ => {
+              problems.push("UDF 条目无法解析: " + child)
+              continue
+            }
+          }
+          if got != entry.size {
+            problems.push(
+              "UDF 条目长度与文件条目声明不一致: " + child,
+            )
+          }
+        }
+      }
+    }
+  }
+  ValidationReport::{
+    directories,
+    files,
+    symlinks: 0,
+    total_bytes: total_bytes.to_int(),
+    problems,
+  }
+}
