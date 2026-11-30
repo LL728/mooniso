@@ -19,7 +19,7 @@ fn date_fixture() -> RecordDate {
 ///   block 2 = 3 字节（BIG.BIN 第一段 + TAIL.TXT 的第一字节）
 ///   block 3 = 2 字节（BIG.BIN 第二段）
 fn synthetic_image() -> IsoImage {
-  let data = FixedArray::make(5 * 2048, b'\x00')
+  let data = FixedArray::make(6 * 2048, b'\x00')
   let records : Array[Byte] = []
   for rec in make_record_flags([b'\x00'], true, 1, 2048, 0) {
     records.push(rec)
@@ -55,12 +55,22 @@ fn synthetic_image() -> IsoImage {
   data[4 * 2048 + 6] = b'\x01'
   data[4 * 2048 + 7] = b'\x00'
   data[4 * 2048 + 8] = b'\x00'
+  // M 路径表（大端）：同样一条根条目，extent/parent 按大端写
+  data[5 * 2048 + 0] = b'\x01'
+  data[5 * 2048 + 1] = b'\x00'
+  data[5 * 2048 + 2] = b'\x00'
+  data[5 * 2048 + 3] = b'\x00'
+  data[5 * 2048 + 4] = b'\x00'
+  data[5 * 2048 + 5] = b'\x01'
+  data[5 * 2048 + 6] = b'\x00'
+  data[5 * 2048 + 7] = b'\x01'
+  data[5 * 2048 + 8] = b'\x00'
   data[3 * 2048 + 1] = b'\x05'
   IsoImage::{
     data: Bytes::from_array(data[:]),
     volume_id: "SYNTH",
     block_size: 2048,
-    volume_space_size: 5,
+    volume_space_size: 6,
     root: DirectoryRecord::{
       extent: 1,
       size: 2048,
@@ -75,7 +85,7 @@ fn synthetic_image() -> IsoImage {
     joliet_level: 0,
     rock_ridge: false,
     path_table_l_lba: 4,
-    path_table_m_lba: 0,
+    path_table_m_lba: 5,
     path_table_size: 10,
   }
 }

@@ -740,6 +740,12 @@ pub fn IsoImage::validate(self : IsoImage) -> ValidationReport {
       "主卷描述符缺少 L 路径表（LBA 为 0，ECMA-119 9.4 要求必须有）",
     )
   }
+  // LBA 有值但大小为 0 同样不完整：它会让后面两段校验都因 `size > 0` 而跳过。
+  if self.path_table_l_lba > 0 && self.path_table_size <= 0 {
+    problems.push(
+      "主卷描述符的路径表大小为 0（ECMA-119 9.4 要求非零）",
+    )
+  }
   if self.path_table_l_lba > 0 && self.path_table_size > 0 {
     let table : Array[PathTableEntry] = self.path_table() catch {
       _ => {
@@ -784,6 +790,13 @@ pub fn IsoImage::validate(self : IsoImage) -> ValidationReport {
         number = number + 1
       }
     }
+  }
+  // M 路径表在 ECMA-119 里是可选的（L 必需），但本库 README 声明支持 L/M
+  // 交叉校验；M 缺失时如果静默跳过，那张声明就不成立。这里报出来。
+  if self.path_table_l_lba > 0 && self.path_table_m_lba <= 0 {
+    problems.push(
+      "主卷描述符缺少 M 路径表（LBA 为 0，无法做 L/M 交叉校验）",
+    )
   }
   // L / M 两份路径表只字节序不同，内容必须一致（ECMA-119 9.4）
   if self.path_table_l_lba > 0 &&
