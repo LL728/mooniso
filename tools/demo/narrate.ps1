@@ -28,7 +28,7 @@ for ($i = 0; $i -lt $lines.Count; $i++) {
   $synth.Speak($lines[$i])
   $synth.SetOutputToNull()
   $dur = [math]::Round((New-Object System.IO.FileInfo($wav)).Length / 32000.0, 3)
-  $manifest += [pscustomobject]@{ index = $i; text = $lines[$i]; wav = $wav; duration = $dur }
+  $manifest += [pscustomobject]@{ index = $i; text = $lines[$i]; wav = (Split-Path -Leaf $wav); duration = $dur }
 }
 
 $manifest | ConvertTo-Json | Set-Content -Encoding UTF8 (Join-Path $outDir 'manifest.json')
