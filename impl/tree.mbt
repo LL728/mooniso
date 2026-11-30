@@ -803,18 +803,44 @@ pub fn IsoImage::validate(self : IsoImage) -> ValidationReport {
       }
     }
   }
-  // El Torito：只在映像确实带启动目录时校验；没有启动记录本身不是问题
+  // El Torito：只在映像确实带启动目录时校验；没有启动记录本身不是问题。
+  // 除了「能不能解析」，还要查语义合法性：启动目录来自外部映像，
+  // 解析成功不代表内容可用（LBA 可以指到映像之外、扇区数可以是 0）。
   let boot_lba = find_boot_catalog_lba(self.data) catch { _ => None }
   match boot_lba {
     Some(lba) => {
-      let boot_ok = try {
-        let _ = parse_boot_catalog(self.data, lba)
-        true
-      } catch {
-        _ => false
-      }
-      if !boot_ok {
-        problems.push("El Torito 启动目录校验失败")
+      let parsed = Some(parse_boot_catalog(self.data, lba)) catch { _ => None }
+      match parsed {
+        Some(info) => {
+          let blocks = self.data.length() / self.block_size
+          // 默认启动项
+          if info.sector_count <= 0 {
+            problems.push(
+              "El Torito 默认启动项扇区数为 \{info.sector_count}（应为正）",
+            )
+          }
+          if info.load_lba < 0 || info.load_lba >= blocks {
+            problems.push(
+              "El Torito 默认启动项 load_lba=\{info.load_lba} 超出映像范围（共 \{blocks} 块）",
+            )
+            // 附加启动项（UEFI 等）。entries[0] 就是上面的默认启动项，
+            // 从 1 开始遍历，否则同一个条目会被报告两次。
+            for k = 1; k < info.entries.length(); k = k + 1 {
+              let entry = info.entries[k]
+              if entry.sector_count <= 0 {
+                problems.push(
+                  "El Torito 附加启动项扇区数为 \{entry.sector_count}（应为正）",
+                )
+              }
+              if entry.load_lba < 0 || entry.load_lba >= blocks {
+                problems.push(
+                  "El Torito 附加启动项 load_lba=\{entry.load_lba} 超出映像范围（共 \{blocks} 块）",
+                )
+              }
+            }
+          }
+        }
+        None => problems.push("El Torito 启动目录校验失败")
       }
     }
     None => ()
