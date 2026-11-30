@@ -29,6 +29,7 @@
 | A21 | 工具链下限 `moonc >= 1.0.0-rc1`（验收第 1 条） | CI 四个作业均打印 `moonc v1.0.0-rc1+3c0520448 (2026-11-26)`；run [46028391954](https://github.com/LL728/mooniso/actions/runs/46028391954) 的 `工具链版本` 步骤，`be3c73c` 起 3 个作业各一行 | 2026-11-27 | be3c73c |
 | A22 | README 示例在全新工程可逐字复现 | 临时工程 `moon add LL728/mooniso` → `@0.7.1`；`moon check` exit 0；运行输出 `volume=MOONISO_TEST / len=18 / built=53248` | 2026-11-27 | be3c73c |
 | A23 | 大映像输入上限已突破（`Bytes` 32 位限制） | 全新工程用 `ImageSource::new(6442450944L, ...)` + `open_with_source` 打开空源 → 正确抛 `Truncated`；真实语料 → `block=2048 / size=10 / head=3` | 2026-11-27 | be3c73c |
+| A24 | 对拍覆盖两个后端（js 与 wasm-gc） | `tools/oracle/*.py --target wasm-gc` 在 CI 执行；本地两后端均 `ALL PASS` | 2026-11-30 | 待提交 |
 
 ## 本机工具链说明（验收第 1 条）
 

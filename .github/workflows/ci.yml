@@ -122,6 +122,17 @@ jobs:
       - name: UDF 版本边界 —— 不支持的布局必须显式拒绝
         run: python3 tools/oracle/udf_bounds.py
 
+      # 同一批对拍在 wasm-gc 后端再跑一遍：此前只跑 js，
+      # 若 wasm-gc 后端（字符串/整数语义）行为漂移，CI 发现不了。
+      - name: 读取侧 —— CLI 输出与期望逐行一致（wasm-gc）
+        run: python3 tools/oracle/cli_expectations.py --target wasm-gc
+
+      - name: 读取侧 —— 与 pycdlib 逐目录比对（wasm-gc）
+        run: python3 tools/oracle/pycdlib_read.py --target wasm-gc
+
+      - name: 写入侧 —— pycdlib 读回比对（wasm-gc）
+        run: python3 tools/oracle/pycdlib_write.py --target wasm-gc --workdir /tmp/mooniso-wg
+
       - name: 最小示例可运行（examples/roundtrip）
         run: moon run --target js examples/roundtrip
 

@@ -19,6 +19,10 @@ import tempfile
 sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+# CLI 走哪个后端。默认 js；用 --target wasm-gc 可以验证另一个后端，
+# 避免只在单一后端上对拍、另一个后端的行为漂移无人发现。
+TARGET = "js"
 EXPECTED = os.path.join(ROOT, "tools", "expected")
 
 CASES = [
@@ -38,7 +42,7 @@ MOUNT_CASES = {
 
 
 def run_cli(args, expect_failure=False):
-    cmd = ["moon", "run", "--target", "js", "cmd/main", "--"] + args
+    cmd = ["moon", "run", "--target", TARGET, "cmd/main", "--"] + args
     proc = subprocess.run(
         cmd, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace"
     )
@@ -202,7 +206,7 @@ def check_exit_codes(failures):
     此前 verify 恒返回 0，脚本与 CI 无法据此判定体检失败。
     """
     good = subprocess.run(
-        ["moon", "run", "--target", "js", "cmd/main", "--", "verify", "tools/corpus/minimal.iso"],
+        ["moon", "run", "--target", TARGET, "cmd/main", "--", "verify", "tools/corpus/minimal.iso"],
         cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace",
     )
     if good.returncode != 0:
@@ -220,7 +224,7 @@ def check_exit_codes(failures):
         with open(broken, "wb") as f:
             f.write(data)
         bad = subprocess.run(
-            ["moon", "run", "--target", "js", "cmd/main", "--", "verify", broken],
+            ["moon", "run", "--target", TARGET, "cmd/main", "--", "verify", broken],
             cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace",
         )
         if bad.returncode != 1:
@@ -272,7 +276,7 @@ def check_extract_tolerance(failures):
         out_dir = os.path.join(tmpdir, "out")
         os.makedirs(out_dir)
         proc = subprocess.run(
-            ["moon", "run", "--target", "js", "cmd/main", "--", "extract-all", broken, out_dir],
+            ["moon", "run", "--target", TARGET, "cmd/main", "--", "extract-all", broken, out_dir],
             cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace",
         )
         written = 0
@@ -287,6 +291,25 @@ def check_extract_tolerance(failures):
     finally:
         shutil.rmtree(tmpdir, ignore_errors=True)
 def main():
+    # 先解析参数再跑检查：--target 必须在任何 run_cli 之前生效，
+    # 否则所有对拍都会落回默认后端，换了后端却毫无察觉。
+    global TARGET
+    argv = sys.argv[1:]
+    rest = []
+    i = 0
+    while i < len(argv):
+        if argv[i] == "--target" and i + 1 < len(argv):
+            TARGET = argv[i + 1]
+            i += 2
+            continue
+        rest.append(argv[i])
+        i += 1
+    argv = rest
+    valid = ("wasm", "wasm-gc", "js", "native", "llvm")
+    if TARGET not in valid:
+        print("ERROR\t非法 --target：%s（可选 %s）" % (TARGET, ", ".join(valid)))
+        sys.exit(2)
+    print("target=%s" % TARGET)
     failures = []
     check_outputs(failures)
     check_extract(failures)
@@ -295,7 +318,6 @@ def main():
     check_exit_codes(failures)
     check_extract_tolerance(failures)
     mounts = {"minimal": None, "files": None}
-    argv = sys.argv[1:]
     for i, arg in enumerate(argv):
         if arg == "--mount-point-minimal" and i + 1 < len(argv):
             mounts["minimal"] = argv[i + 1]

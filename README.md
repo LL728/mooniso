@@ -111,7 +111,7 @@ moon run cmd/main -- create out.iso ./rootfs --boot /boot.bin --efi /efi.img --l
 四类互不相同的判据，任何一类失败都会让 CI 变红：
 
 1. **单元测试 119 个**，wasm-gc 与 js 双后端各 119/119。负例覆盖截断、魔数破坏、both-endian 不一致、非法记录长度、越界 extent、32 位回绕、目录环、分配覆盖不足、超 4 GiB 长度、数据源越界与短读，确保"读坏了会报错"而不是"读出错数据"。
-2. **与 pycdlib 对拍**：读取侧对 Joliet / Rock Ridge / El Torito / UDF 共 6 个目录逐条比对名字、类型、大小；写入侧把生成的映像交回 pycdlib 读，比对目录树、启动项、UEFI 分节、符号链接目标。
+2. **与 pycdlib 对拍**：读取侧对 Joliet / Rock Ridge / El Torito / UDF 共 6 个目录逐条比对名字、类型、大小；写入侧把生成的映像交回 pycdlib 读，比对目录树、启动项、UEFI 分节、符号链接目标。同一批对拍在 wasm-gc 与 js 两个后端各跑一遍（`--target` 可切换），避免只测一个后端、另一个后端漂移无人发现。
 3. **内核挂载**：CI 里用 Linux iso9660 驱动挂载我们自己生成的映像，按内容逐字节比对——驱动不认识我们的代码，只认识规范。
 4. **可复现性**：仓库内测试映像由 `tools/fixtures/build_corpus.py` 按规范构造，CI 每次重建并 `git diff --exit-code`，期望输出与代码行为不允许脱钩。
 
@@ -122,7 +122,7 @@ moon test --target js
 python tools/fixtures/build_corpus.py            # 自建映像（确定性字节）
 python tools/fixtures/pycdlib_corpus.py          # pycdlib 侧映像与基准清单
 python tools/fixtures/udf_corpus.py
-python tools/oracle/cli_expectations.py          # CLI 输出与期望逐行一致
+python tools/oracle/cli_expectations.py          # CLI 输出与期望逐行一致（--target wasm-gc 可换后端）
 python tools/oracle/pycdlib_read.py              # 读取侧对拍
 python tools/oracle/pycdlib_write.py             # 写入侧对拍
 python tools/oracle/udf_bounds.py                # UDF 版本边界：元数据/虚拟/Sparable 分区必须被拒绝

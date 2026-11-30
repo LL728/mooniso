@@ -20,6 +20,9 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+# CLI 走哪个后端；用 --target wasm-gc 可验证另一个后端。
+TARGET = "js"
+
 SAMPLE_FILES = {
     "hello.txt": b"hello roundtrip\n",
     "empty.bin": b"",
@@ -41,7 +44,7 @@ def build_source(tmp):
 
 
 def run_cli(args):
-    cmd = ["moon", "run", "--target", "js", "cmd/main", "--"] + args
+    cmd = ["moon", "run", "--target", TARGET, "cmd/main", "--"] + args
     proc = subprocess.run(
         cmd, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace"
     )
@@ -229,8 +232,24 @@ def mount_only(mount_point, src_dir):
 
 
 def main():
+    global TARGET
     failures = []
     args = sys.argv[1:]
+    rest = []
+    i = 0
+    while i < len(args):
+        if args[i] == "--target" and i + 1 < len(args):
+            TARGET = args[i + 1]
+            i += 2
+            continue
+        rest.append(args[i])
+        i += 1
+    args = rest
+    valid = ("wasm", "wasm-gc", "js", "native", "llvm")
+    if TARGET not in valid:
+        print("ERROR\t非法 --target：%s（可选 %s）" % (TARGET, ", ".join(valid)))
+        sys.exit(2)
+    print("target=%s" % TARGET)
     if args and args[0] == "--verify-mount":
         if len(args) < 3:
             print("用法: check_roundtrip.py --verify-mount <挂载点> <源目录>")

@@ -15,6 +15,9 @@ import sys
 sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+# CLI 走哪个后端；用 --target wasm-gc 可验证另一个后端。
+TARGET = "js"
 EXPECTED = os.path.join(ROOT, "tools", "expected")
 
 # (映像, pycdlib 基准清单)
@@ -30,7 +33,7 @@ BOOT_CASE = ("boot.iso", "boot_manifest.json")
 
 
 def run_cli(args):
-    cmd = ["moon", "run", "--target", "js", "cmd/main", "--"] + args
+    cmd = ["moon", "run", "--target", TARGET, "cmd/main", "--"] + args
     proc = subprocess.run(
         cmd, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace"
     )
@@ -95,6 +98,22 @@ def ensure_fixtures():
         subprocess.run([sys.executable, os.path.join(ROOT, script)], cwd=ROOT, check=True)
 
 def main():
+    global TARGET
+    argv = sys.argv[1:]
+    rest = []
+    i = 0
+    while i < len(argv):
+        if argv[i] == "--target" and i + 1 < len(argv):
+            TARGET = argv[i + 1]
+            i += 2
+            continue
+        rest.append(argv[i])
+        i += 1
+    valid = ("wasm", "wasm-gc", "js", "native", "llvm")
+    if TARGET not in valid:
+        print("ERROR\t非法 --target：%s（可选 %s）" % (TARGET, ", ".join(valid)))
+        sys.exit(2)
+    print("target=%s" % TARGET)
     ensure_fixtures()
     failures = []
     checked = 0
