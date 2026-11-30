@@ -640,8 +640,6 @@ pub fn IsoImage::path_table(
 }
 
 ///|
-/// 遍历整棵目录树做结构校验：记录能否解析、extent 是否越界、文件能否读完。
-/// 返回全部问题而不是遇错即停，方便一次性给出体检结论。
 pub fn IsoImage::validate(self : IsoImage) -> ValidationReport {
   let problems : Array[String] = []
   let mut directories = 0
@@ -702,6 +700,18 @@ pub fn IsoImage::validate(self : IsoImage) -> ValidationReport {
         "/" + entry.name
       } else {
         dir + "/" + entry.name
+      }
+      // 目录记录的日期字段来自外部映像：月份 0/13、日 32 这类值都能被解析出来，
+      // 但 ls 会渲染成 2026-13-02T03:04:05。记录本身合法不代表时间可用，单独查。
+      let d = entry.date
+      if d.month < 1 || d.month > 12 {
+        problems.push("日期月份越界（\{d.month}）: " + child)
+      }
+      if d.day < 1 || d.day > 31 {
+        problems.push("日期日越界（\{d.day}）: " + child)
+      }
+      if d.hour > 23 || d.minute > 59 || d.second > 59 {
+        problems.push("日期时分秒越界: " + child)
       }
       if entry.is_dir() {
         stack.push(child)
