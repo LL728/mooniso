@@ -493,7 +493,16 @@ pub fn WalkEntry::is_safe_extract_path(self : WalkEntry) -> Bool {
     if seg == ".." || seg == "." {
       return false
     }
-    // Windows 会把 \ 与 : 当作路径分隔 / 盘符，跨平台解压时必须一并拒绝
+    // 全角点 U+FF0E / 全角斜杠 U+FF0F：某些宿主做 NFD 归一化后会变成 . 与 /，
+    // 与 .. 同义，必须一并拒绝
+    if seg.contains("\u{FF0E}") || seg.contains("\u{FF0F}") {
+      return false
+    }
+    // NUL 不能出现在文件名里：某些宿主会截断路径，让后续字节被当成新路径
+    if seg.contains("\u{0}") {
+      return false
+    }
+    // Windows 会把 \\ 与 : 当作路径分隔 / 盘符，跨平台解压时必须一并拒绝
     if seg.contains("\\") || seg.contains(":") {
       return false
     }

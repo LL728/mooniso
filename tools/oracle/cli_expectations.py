@@ -231,6 +231,61 @@ def check_exit_codes(failures):
         shutil.rmtree(tmpdir, ignore_errors=True)
 
 
+def check_extract_tolerance(failures):
+    """解压容错：一个坏文件名不能让整棵导出作废。
+
+    构造含 NUL 字节的文件名（宿主无法落盘），extract-all 应当只跳过它，
+    其余成员照常导出并汇报 failed 计数。
+    """
+    with open(os.path.join(ROOT, "tools", "corpus", "minimal.iso"), "rb") as f:
+        data = bytearray(f.read())
+    pvd = 16 * 2048
+    root_extent = int.from_bytes(data[pvd + 158:pvd + 162], "little")
+    root_size = int.from_bytes(data[pvd + 166:pvd + 170], "little")
+    at = root_extent * 2048
+    end = at + root_size
+    patched = False
+    while at < end:
+        length = data[at]
+        if length == 0:
+            at = (at // 2048 + 1) * 2048
+            continue
+        if length < 34:
+            break
+        name_len = data[at + 32]
+        if name_len > 2 and not patched:
+            data[at + 33] = 0x08
+            data[at + 34] = 0x41
+            data[at + 35] = 0x00
+            patched = True
+        at += length
+    if not patched:
+        failures.append("未能构造含 NUL 文件名的测试映像")
+        return
+    tmpdir = tempfile.mkdtemp(prefix="mooniso-tolerate-")
+    try:
+        broken = os.path.join(tmpdir, "broken.iso")
+        with open(broken, "wb") as f:
+            f.write(data)
+        out_dir = os.path.join(tmpdir, "out")
+        os.makedirs(out_dir)
+        proc = subprocess.run(
+            ["moon", "run", "--target", "js", "cmd/main", "--", "extract-all", broken, out_dir],
+            cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace",
+        )
+        written = 0
+        for _root, _dirs, files in os.walk(out_dir):
+            written += len(files)
+        if written == 0:
+            failures.append("extract-all 遇到坏文件名后整棵中止（落盘 0 个文件）")
+        elif "1 failed" not in proc.stdout:
+            failures.append("extract-all 未汇报 failed 计数: %s" % proc.stdout.strip()[:80])
+        else:
+            print("ok   extract-all 跳过坏文件名后仍导出其余成员（%d 个）" % written)
+    finally:
+        shutil.rmtree(tmpdir, ignore_errors=True)
+
+
 def main():
     failures = []
     check_outputs(failures)
@@ -238,6 +293,7 @@ def main():
     check_error_paths(failures)
     check_boot_info_table(failures)
     check_exit_codes(failures)
+    check_extract_tolerance(failures)
     mounts = {"minimal": None, "files": None}
     argv = sys.argv[1:]
     for i, arg in enumerate(argv):

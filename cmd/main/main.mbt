@@ -273,6 +273,7 @@ fn extract_all(
   let mut count = 0
   let mut skipped_links = 0
   let mut skipped_unsafe = 0
+  let mut failed = 0
   for entry in image.walk(path) {
     // 映像来自外部：含 .. / . / 反斜杠 / 盘符的路径拼到 out_dir 下会逃出目标目录，
     // 一律跳过并计数，不落盘。
@@ -282,17 +283,37 @@ fn extract_all(
     }
     let target = out_dir + entry.path
     if entry.is_dir {
-      fs_create_dir(target)
+      // 目录建不出来（例如名字在宿主上非法）也不能让整棵导出作废
+      let ok = try {
+        fs_create_dir(target)
+        true
+      } catch {
+        _ => false
+      }
+      if !ok {
+        failed = failed + 1
+      }
     } else if entry.is_symlink {
       // 符号链接不落地（目标可能指向映像外），只统计
       skipped_links = skipped_links + 1
     } else {
-      fs_write_bytes(target, image.read_file(entry.path))
-      count = count + 1
+      // 单个文件写失败（例如文件名含宿主非法字符）只跳过这一个，
+      // 其余成员照常导出；否则用户拿到的是不完整的目录树却只看到一行错误。
+      let ok = try {
+        fs_write_bytes(target, image.read_file(entry.path))
+        true
+      } catch {
+        _ => false
+      }
+      if ok {
+        count = count + 1
+      } else {
+        failed = failed + 1
+      }
     }
   }
   println(
-    "extracted \{count} files to \{out_dir} (skipped \{skipped_links} symlinks, \{skipped_unsafe} unsafe paths)",
+    "extracted \{count} files to \{out_dir} (skipped \{skipped_links} symlinks, \{skipped_unsafe} unsafe paths, \{failed} failed)",
   )
 }
 
