@@ -1,6 +1,6 @@
 name = "LL728/mooniso"
 
-version = "0.7.4"
+version = "0.7.5"
 
 readme = "README.md"
 
