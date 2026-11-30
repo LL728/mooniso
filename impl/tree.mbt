@@ -813,6 +813,26 @@ pub fn IsoImage::validate(self : IsoImage) -> ValidationReport {
       match parsed {
         Some(info) => {
           let blocks = self.data.length() / self.block_size
+          // 值域检查：El Torito 2.0 规定 media_type 只有 0..4 五种，
+          // platform_id 只有 0/1/2/0xEF 四种。外部映像可以填任意字节，
+          // 解析成功不代表驱动能认。
+          let check_domain = fn(
+            kind : String,
+            mtype : Int32,
+            pid : Int32,
+          ) -> Unit {
+            if mtype < 0 || mtype > 4 {
+              problems.push(
+                "El Torito \{kind} media_type=\{mtype} 不是 0..4 的合法值",
+              )
+            }
+            if pid != 0 && pid != 1 && pid != 2 && pid != 0xEF {
+              problems.push(
+                "El Torito \{kind} platform_id=\{pid} 不是 0/1/2/0xEF 之一",
+              )
+            }
+          }
+          check_domain("默认启动项", info.media_type, info.platform_id)
           // 默认启动项
           if info.sector_count <= 0 {
             problems.push(
