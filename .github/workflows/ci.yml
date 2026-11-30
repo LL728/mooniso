@@ -133,6 +133,9 @@ jobs:
       - name: 写入侧 —— pycdlib 读回比对（wasm-gc）
         run: python3 tools/oracle/pycdlib_write.py --target wasm-gc --workdir /tmp/mooniso-wg
 
+      - name: UDF 版本边界（wasm-gc）
+        run: python3 tools/oracle/udf_bounds.py --target wasm-gc
+
       - name: 最小示例可运行（examples/roundtrip）
         run: moon run --target js examples/roundtrip
 
