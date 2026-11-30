@@ -853,21 +853,22 @@ pub fn IsoImage::validate(self : IsoImage) -> ValidationReport {
             problems.push(
               "El Torito 默认启动项 load_lba=\{info.load_lba} 超出映像范围（共 \{blocks} 块）",
             )
-            // 附加启动项（UEFI 等）。entries[0] 就是上面的默认启动项，
-            // 从 1 开始遍历，否则同一个条目会被报告两次。
-            for k = 1; k < info.entries.length(); k = k + 1 {
-              let entry = info.entries[k]
-              if entry.sector_count <= 0 {
-                problems.push(
-                  "El Torito 附加启动项扇区数为 \{entry.sector_count}（应为正）",
-                )
-              }
-              if entry.load_lba < 0 || entry.load_lba >= blocks {
-                problems.push(
-                  "El Torito 附加启动项 load_lba=\{entry.load_lba} 超出映像范围（共 \{blocks} 块）",
-                )
-              }
+          }
+          // 附加启动项（UEFI 等）。entries[0] 就是上面的默认启动项，
+          // 从 1 开始遍历，否则同一个条目会被报告两次。
+          for k = 1; k < info.entries.length(); k = k + 1 {
+            let entry = info.entries[k]
+            if entry.sector_count <= 0 {
+              problems.push(
+                "El Torito 附加启动项扇区数为 \{entry.sector_count}（应为正）",
+              )
             }
+            if entry.load_lba < 0 || entry.load_lba >= blocks {
+              problems.push(
+                "El Torito 附加启动项 load_lba=\{entry.load_lba} 超出映像范围（共 \{blocks} 块）",
+              )
+            }
+            check_domain("附加启动项", entry.media_type, entry.platform_id)
           }
         }
         None => problems.push("El Torito 启动目录校验失败")
