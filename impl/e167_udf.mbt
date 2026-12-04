@@ -123,14 +123,21 @@ pub struct UdfExtent {
   length : Int32
   location : Int32
   partition : Int32
+  /// ECMA-167 4/14.14.1：AD 类型 1 = allocated but not recorded，
+  /// 这段逻辑长度内是零填充，不占映像块。必须计入分段偏移，
+  /// 否则后续 extent 的偏移会整体前移，读出错误数据却不报错。
+  is_hole : Bool
 }
 
 ///|
 fn read_long_ad(data : Bytes, offset : Int32) -> UdfExtent {
+  // long_ad 只用低 30 位长度；类型位在 long_ad 语境下不表示「空洞」，
+  // 这里一律按数据段处理。
   UdfExtent::{
     length: read_le32(data, offset) & 0x3FFFFFFF,
     location: read_le32(data, offset + 4),
     partition: read_le16(data, offset + 8),
+    is_hole: false,
   }
 }
 
@@ -399,7 +406,11 @@ fn UdfImage::collect_extents_at(
       default_partition
     }
     if kind == 0 && length > 0 {
-      out.push(UdfExtent::{ length, location, partition, })
+      out.push(UdfExtent::{ length, location, partition, is_hole: false, })
+    } else if kind == 1 && length > 0 {
+      // AD 类型 1：已分配未记录（空洞）。逻辑长度要算进文件偏移，
+      // 但这段不读映像，读出全 0。漏掉它会让后续数据整体错位。
+      out.push(UdfExtent::{ length, location: 0, partition, is_hole: true, })
     } else if kind == 3 && length > 0 {
       // 下一段分配描述符：位置指向分配扩展描述符（tag 258），按块取回后继续
       let aed_block = self.partition_start.to_int64() + location.to_int64()
@@ -450,11 +461,14 @@ fn UdfImage::node_data(self : UdfImage, node : UdfNode) -> Bytes raise IsoError 
   let out = FixedArray::make(n, (0).to_byte())
   let mut written = 0
   for extent in node.extents {
-    let start = (self.partition_start.to_int64() + extent.location.to_int64()) *
-      self.block_size.to_int64()
-    let chunk = self.source.read_at(start, extent.length)
-    for i = 0; i < extent.length; i = i + 1 {
-      out[written + i] = chunk[i]
+    // 空洞段（AD 类型 1）不占映像：保持输出缓冲的 0，不向宿主取字节
+    if !extent.is_hole {
+      let start = (self.partition_start.to_int64() + extent.location.to_int64()) *
+        self.block_size.to_int64()
+      let chunk = self.source.read_at(start, extent.length)
+      for i = 0; i < extent.length; i = i + 1 {
+        out[written + i] = chunk[i]
+      }
     }
     written = written + extent.length
   }
@@ -652,18 +666,23 @@ pub fn UdfImage::read_range(
       } else {
         seg_end
       }
-      // 只向宿主取请求的那一段字节，映像与文件都不整块进内存
-      let extent_start = (
-          self.partition_start.to_int64() + extent.location.to_int64()
-        ) *
-        self.block_size.to_int64()
       let base = (from64 - seg_start).to_int()
       let n = (to64 - from64).to_int()
-      let chunk = self.source.read_at(extent_start + base.to_int64(), n)
-      for k = 0; k < n; k = k + 1 {
-        out[written + k] = chunk[k]
+      if extent.is_hole {
+        // 空洞段：逻辑上存在、内容是 0，不向宿主取字节（out 已初始化为 0）
+        written = written + n
+      } else {
+        // 只向宿主取请求的那一段字节，映像与文件都不整块进内存
+        let extent_start = (
+            self.partition_start.to_int64() + extent.location.to_int64()
+          ) *
+          self.block_size.to_int64()
+        let chunk = self.source.read_at(extent_start + base.to_int64(), n)
+        for k = 0; k < n; k = k + 1 {
+          out[written + k] = chunk[k]
+        }
+        written = written + n
       }
-      written = written + n
     }
     seg_start = seg_end
   }
@@ -689,7 +708,13 @@ pub fn UdfImage::read_file(
   if node.size > 2147483647L {
     raise PayloadTooLarge(node.size)
   }
-  self.node_data(node)
+  let data = self.node_data(node)
+  // 分配描述符必须覆盖信息长度：覆盖不足说明映像结构异常，
+  // 不能把截短的字节当成完整文件返回（静默数据损坏）。
+  if data.length().to_int64() != node.size {
+    raise Truncated
+  }
+  data
 }
 
 ///|
