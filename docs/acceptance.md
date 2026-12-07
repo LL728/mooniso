@@ -22,14 +22,49 @@
 | A15 | CLI 十子命令与退出码 0/1/2 | `cmd/main/main.mbt`；`python tools/oracle/cli_expectations.py` ALL PASS | 2026-11-23 | d39cedf |
 | A16 | 与 pycdlib 读取侧对拍 6 目录 | `python tools/oracle/pycdlib_read.py` → `ALL PASS (6 directories)` | 2026-11-23 | d39cedf |
 | A17 | 与 pycdlib 写入侧对拍 | `python tools/oracle/pycdlib_write.py` → `ALL PASS` | 2026-11-23 | d39cedf |
-| A18 | 内核挂载比对（CI） | `.github/workflows/ci.yml:119-133`；本机无 WSL/Docker，未本地复现 | 2026-11-23 | d39cedf |
-| A19 | 双后端测试 | `moon test --target wasm-gc` 88/88；`--target js` 88/88（CI run 46028391954 同结果） | 2026-11-27 | be3c73c |
-| A20 | 已发布 mooncakes 0.7.1 | `~/.moon/registry/index/user/LL728/mooniso.index` → `"version":"0.7.1"`；全新工程 `moon add` → `@0.7.1`；`moon view` → `Latest: 0.7.1 / Versions: 13` | 2026-11-27 | be3c73c |
+| A18 | 内核挂载比对（CI） | `.github/workflows/ci.yml:144-156` 两个 `sudo mount` 步骤；run [47845629334](https://github.com/LL728/mooniso/actions/runs/47845629334) 的「内核挂载 —— 读取侧 / 写入侧」均 success，日志行见下节。本机无 WSL/Docker，未本地复现 | 2026-12-07 | 882b1d1 |
+| A19 | 双后端测试 | 本机 2026-12-07：`moon test --target wasm-gc` / `--target js` 各 138/138；CI run [47845629334](https://github.com/LL728/mooniso/actions/runs/47845629334) 两作业日志均为 `Total tests: 138, passed: 138, failed: 0.` | 2026-12-07 | 882b1d1 |
+| A20 | 已发布 mooncakes 0.7.8 | `moon view LL728/mooniso` → `LL728/mooniso@0.7.8` / `Latest: 0.7.8` / `Versions: 20` / `Published: 2026-12-05T11:08:19Z`；全新工程 `moon add LL728/mooniso@0.7.8` 成功，包内 `impl/*.mbt` 44 个文件与仓库 `d8f7dd9` 逐文件 SHA256 一致 | 2026-12-07 | 882b1d1 |
 
-| A21 | 工具链下限 `moonc >= 1.0.0-rc1`（验收第 1 条） | CI 四个作业均打印 `moonc v1.0.0-rc1+3c0520448 (2026-11-26)`；run [46028391954](https://github.com/LL728/mooniso/actions/runs/46028391954) 的 `工具链版本` 步骤，`be3c73c` 起 3 个作业各一行 | 2026-11-27 | be3c73c |
-| A22 | README 示例在全新工程可逐字复现 | 临时工程 `moon add LL728/mooniso` → `@0.7.1`；`moon check` exit 0；运行输出 `volume=MOONISO_TEST / len=18 / built=53248` | 2026-11-27 | be3c73c |
-| A23 | 大映像输入上限已突破（`Bytes` 32 位限制） | 全新工程用 `ImageSource::new(6442450944L, ...)` + `open_with_source` 打开空源 → 正确抛 `Truncated`；真实语料 → `block=2048 / size=10 / head=3` | 2026-11-27 | be3c73c |
-| A24 | 对拍覆盖两个后端（js 与 wasm-gc） | `tools/oracle/*.py --target wasm-gc` 在 CI 执行；本地两后端均 `ALL PASS` | 2026-11-30 | 待提交 |
+| A21 | 工具链下限 `moonc >= 1.0.0-rc1`（验收第 1 条） | run [47512595450](https://github.com/LL728/mooniso/actions/runs/47512595450) 与 [47845629334](https://github.com/LL728/mooniso/actions/runs/47845629334) 的三个作业各打印 `moonc v1.0.0-rc1+3c0520448 (2026-11-26)`；本机为 `v0.10.20+65efd5b93`，限制见下节 | 2026-12-07 | 882b1d1 |
+| A22 | README 示例在全新工程可逐字复现 | 2026-12-07 临时工程 `moon add LL728/mooniso@0.7.8`，按 README 示例读 `minimal.iso` 并 build：`volume_id=MOONISO_TEST` / `/HELLO.TXT 17` / `/SUB 2048` / `/SUB/INNER.TXT 11` / `read_file=17 bytes` / `built=59392 bytes` | 2026-12-07 | 882b1d1 |
+| A23 | 大映像输入上限已突破（`Bytes` 32 位限制；0.7.1 时点证据） | 全新工程用 `ImageSource::new(6442450944L, ...)` + `open_with_source` 打开空源 → 正确抛 `Truncated`；真实语料 → `block=2048 / size=10 / head=3`。0.7.8 包内 `impl/source.mbt` 与仓库 `d8f7dd9` 哈希一致 | 2026-11-27 | be3c73c |
+| A24 | 双后端覆盖：单测 + 对拍 + wasm-gc CLI | `tools/oracle/*.py --target wasm-gc` 在 CI 执行；本机两后端均 `ALL PASS`；wasm-gc 运行记录见 `docs/demo/wasm-gc-cli.txt`（`ls` 2 项、`cat` 17 字节；main.wasm 216,577 B / SHA256 `ac3888f4…`） | 2026-12-07 | 493b329 |
+
+## 2026-12-07 复核（0.7.8 / d8f7dd9）
+
+CI run [47845629334](https://github.com/LL728/mooniso/actions/runs/47845629334) 三个作业 success，日志原文摘录：
+
+```
+单元测试 / wasm-gc  moonc v1.0.0-rc1+3c0520448 (2026-11-26)
+单元测试 / wasm-gc  Total tests: 138, passed: 138, failed: 0.
+单元测试 / js       moonc v1.0.0-rc1+3c0520448 (2026-11-26)
+单元测试 / js       Total tests: 138, passed: 138, failed: 0.
+独立实现对拍        moonc v1.0.0-rc1+3c0520448 (2026-11-26)
+独立实现对拍        ALL PASS (6 directories)
+独立实现对拍        ALL PASS (6 directories)
+独立实现对拍        sudo mount -o loop,ro,map=off -t iso9660 tools/corpus/minimal.iso /mnt/mooniso
+独立实现对拍        ALL PASS
+独立实现对拍        sudo mount -o loop,ro,map=off /tmp/mooniso-rt/out.iso /mnt/mooniso-rt
+```
+
+0.7.8 发布包一致性（本机实测）：
+
+- 临时工程 `moon add LL728/mooniso@0.7.8` → 依赖写为 `LL728/mooniso@0.7.8`，输出 `Using cached LL728/mooniso@0.7.8`。
+- 包内 `impl/*.mbt` 44 个文件与仓库 `d8f7dd9` 逐文件 SHA256 一致；`README.md` 哈希也一致。
+  0.7.7 包不含 `c19cb17` 的 `is_hole` 处理，复现请用 0.7.8。
+
+wasm-gc 运行（`docs/demo/wasm-gc-cli.txt`）：
+
+- `moon run --target wasm-gc cmd/main -- ls tools/corpus/minimal.iso /` → `HELLO.TXT file 17` / `SUB dir 2048`，exit 0。
+- `moon run --target wasm-gc cmd/main -- cat tools/corpus/minimal.iso /HELLO.TXT` → `Hello, ISO 9660!`，exit 0。
+- `main.wasm` 216,577 字节，SHA256 `ac3888f45f63bbc24c413ab75e1bf5e3aa40cadd4f8fa08388a5156523ba9601`。
+
+create 发布物（`docs/usage-examples.md`）：
+
+- `moon run --target js cmd/main -- create docs/demo/release-demo.iso examples/release_demo/src --boot /boot.bin --efi /efi.img --rr 112 --level 2`
+  → exit 0，75,776 字节。
+- `info` → `boot_platform=0` 与 `boot_entry_1=platform=239,sectors=4`；`verify` → `directories=2 files=6 bytes=8548 rock_ridge=true OK`。
 
 ## 本机工具链说明（验收第 1 条）
 
@@ -43,4 +78,4 @@
 
 因此 rc1 证据以 CI（Ubuntu）为准：`.github/workflows/ci.yml` 三个作业在安装后各跑一次
 `moon version --all`（`be3c73c` 加入），日志可独立核对。本机仍可完成 `moon fmt --check`、
-`moon check --deny-warn`、`moon test`（88/88 双后端）与四个对拍脚本，全部通过。
+`moon check --deny-warn`、`moon test`（138/138 双后端）与四个对拍脚本，全部通过。
