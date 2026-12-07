@@ -110,7 +110,7 @@ moon run cmd/main -- create out.iso ./rootfs --boot /boot.bin --efi /efi.img --l
 
 四类互不相同的判据，任何一类失败都会让 CI 变红：
 
-1. **单元测试 136 个**，wasm-gc 与 js 双后端各 136/136。负例覆盖截断、魔数破坏、both-endian 不一致、非法记录长度、越界 extent、32 位回绕、目录环、分配覆盖不足、超 4 GiB 长度、数据源越界与短读，确保"读坏了会报错"而不是"读出错数据"。
+1. **单元测试 138 个**，wasm-gc 与 js 双后端各 138/138。负例覆盖截断、魔数破坏、both-endian 不一致、非法记录长度、越界 extent、32 位回绕、目录环、分配覆盖不足、超 4 GiB 长度、数据源越界与短读，确保"读坏了会报错"而不是"读出错数据"。
 2. **与 pycdlib 对拍**：读取侧对 Joliet / Rock Ridge / El Torito / UDF 共 6 个目录逐条比对名字、类型、大小；写入侧把生成的映像交回 pycdlib 读，比对目录树、启动项、UEFI 分节、符号链接目标。同一批对拍在 wasm-gc 与 js 两个后端各跑一遍（`--target` 可切换），避免只测一个后端、另一个后端漂移无人发现。
 3. **内核挂载**：CI 里用 Linux iso9660 驱动挂载我们自己生成的映像，按内容逐字节比对——驱动不认识我们的代码，只认识规范。
 4. **可复现性**：仓库内测试映像由 `tools/fixtures/build_corpus.py` 按规范构造，CI 每次重建并 `git diff --exit-code`，期望输出与代码行为不允许脱钩。
@@ -127,6 +127,31 @@ python tools/oracle/pycdlib_read.py              # 读取侧对拍
 python tools/oracle/pycdlib_write.py             # 写入侧对拍
 python tools/oracle/udf_bounds.py                # UDF 版本边界：元数据/虚拟/Sparable 分区必须被拒绝（--target 同上）
 ```
+
+### 三行复现（2026-12-07 本机实测）
+
+```bash
+# ① 任意空工程：安装已发布版本。0.7.8 含 2026-12-04 的 UDF 空洞修复 c19cb17；
+#    0.7.7 及更早的发布包早于该提交，复现旧问题时不要用。
+moon add LL728/mooniso@0.7.8
+# 本机输出（缓存命中）：Using cached LL728/mooniso@0.7.8 / Using cached moonbitlang/x@0.5.7
+
+# ② 仓库根目录：单测（--target js 本机同为 138/138）
+moon test --target wasm-gc
+# Total tests: 138, passed: 138, failed: 0.
+
+# ③ 仓库根目录：读侧与 pycdlib 基准清单对拍（只读 tools/expected，不要求本机装 pycdlib）
+python tools/oracle/pycdlib_read.py
+# target=js
+# ALL PASS (6 directories)
+```
+
+本机为 Windows + `moonc v0.10.20+65efd5b93`；CI 用 `moonc v1.0.0-rc1+3c0520448`，同一提交（d8f7dd9）的
+[run 47512595450](https://github.com/LL728/mooniso/actions/runs/47512595450) 三个作业全部 success，
+`单元测试 / wasm-gc` 与 `单元测试 / js` 各有 `Total tests: 138, passed: 138, failed: 0.`，
+`独立实现对拍` 的两次 `pycdlib_read.py` 各有 `ALL PASS (6 directories)`。
+
+逐条断言的证据与提交号见 [docs/acceptance.md](docs/acceptance.md)（24 条断言台账）。
 
 ## 演示
 
@@ -167,7 +192,8 @@ python tools/demo/official.py          # 正式版
 ## 版本
 
 仓库与 mooncakes 均为 `0.7.8`（2026-12-05 发布）。本版含 UDF 版本范围收敛、门面/实现分层，
-以及 5 项健壮性修复（32 位偏移回绕、按声明长度分配、目录环、写入侧缓冲区、超长记录）。
+以及 5 项健壮性修复（32 位偏移回绕、按声明长度分配、目录环、写入侧缓冲区、超长记录）；
+相对 0.7.7 另含 c19cb17 的 UDF AD 类型 1 空洞修复（区间偏移错误与静默短读），单测 136→138。
 0.3.1 相对 0.3.0 只改文档与演示资源：演示视频按 57 个单测重录、旁白 wav 不再入库（发布包因此从 3.13 MB 降到 1.41 MB）、README 单测数同步；接口无变化。
 0.3.2 相对 0.3.1 只同步文档文本（包体积差改为实测 3.13 MB 到 1.41 MB、UDF 版本声明的「结构集」口径），代码零改动。
 0.7.3 相对 0.7.2：修安全与工具契约 —— `extract-all` 现在拒绝含 `..`、`.`、反斜杠或盘符的成员路径（此前可把文件写到目标目录之外，zip-slip 类问题），跳过的路径单独计数并在输出里区分；`build()` 拒绝含 `..` 的路径段（不再产出不合规映像）；`verify` 发现结构问题时退出码改为 `1`（此前恒为 `0`，脚本无法据此判定）；`validate` 增加目录结构完整性检查：前两条记录必须是 . / ..，且二者的 extent 必须分别指向本目录与父目录（可捕获目录记录长度被篡改导致的静默空目录、以及前导记录被搬移）。`tools/oracle/cli_expectations.py` 新增退出码用例（健全映像 0 / 损坏映像 1），把该契约锁进 CI。解压容错：单个成员写失败（文件名含宿主非法字符）只跳过它并计入 `failed`，不再让整棵导出作废；不安全路径判定补充全角点 U+FF0E / U+FF0F 与 NUL 字节。写侧补输入校验：`add_file` 拒绝重复路径（`iso9660-duplicate-path`）；ISO 8.3 名去重时后缀加在主名而非整个名字尾部（不再产出 `ABC.TXT1` 这类扩展名超长的非法名字）；未开 Rock Ridge 时拒绝仅大小写不同的原名（`iso9660-name-collision`），因为 ISO 层不保存原名、那样产出的文件永远无法按原名寻址。测试补上 Rock Ridge CE 续接区的读路径（此前该分支零覆盖，用变异测试确认用例真的执行到它）。CLI `create` 新增 `--no-rr`：此前错误提示建议「不加 --rr」，但 `--rr` 只接受 109/112、没有关闭 Rock Ridge 的开关，照提示操作仍会失败；现在可以真的关掉。`--rr` 收到非法值时改为报用法错误（exit 2），不再静默忽略。单测 119。
