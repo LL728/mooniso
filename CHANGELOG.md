@@ -1,0 +1,147 @@
+# 更新日志
+
+版本倒序。日期取 release 提交的 `git log` 日期（Asia/Shanghai），提交号为短哈希，可用
+`git show <hash>` 复核。「代码改动」指 `impl/` 或 `cmd/` 下的库与 CLI 行为变化；只改文档、
+测试、演示资源的版本标为「无（库 / CLI）」。
+
+## 0.7.8 — 2026-12-05（`d8f7dd9`）
+
+代码改动：有。发布包与仓库 HEAD 对齐：mooncakes 上的 0.7.7 早于 UDF 修复提交 `c19cb17`，
+包内不含 `is_hole` 处理，从 0.7.7 复现仍会撞到旧缺陷。
+
+- `c19cb17` fix(udf)：识别 AD 类型 1（allocated but not recorded，ECMA-167 4/14.14.1）。
+  `UdfExtent` 增加 `is_hole`；空洞段的逻辑长度参与文件偏移推进，但不向宿主读字节、输出保持 0。
+  `read_file` 校验实际产出长度等于声明信息长度，不足即 `Truncated`——修复「合法 UDF 文件被截短读取却报成功、后续 extent 区间整体前移」。
+  新增 `impl/udf_hole_wbtest.mbt` 2 条回归用例，单测 136 → 138。
+- `d8f7dd9` release：`moon.mod` 与 README 版本段升到 0.7.8；双后端 138/138。
+
+## 0.7.7 — 2026-11-30（`99da8b7`）
+
+代码改动：无（库 / CLI）。修正 0.7.6 发布包与仓库不一致的问题。
+
+- `7ef50a8` chore：删除遗留的无断言探针测试文件（只打印、无断言，会误导源码结构）。
+- `7972514` docs：删除探针后单测数 137 → 136，README 与申报书同步。
+- `b8fd681` demo：`narration/manifest.json` 的 `wav` 字段只写文件名，去掉本机绝对路径。
+- `99da8b7` release：`moon.mod` 0.7.7；发布包与仓库一致。
+
+## 0.7.6 — 无仓库提交
+
+代码改动：无仓库记录。mooncakes 曾发布 0.7.6，但仓库没有与之对应的 release 提交。
+据 `99da8b7` 的提交说明，0.7.6 包内仍含无断言探针与 137 的单测计数，与仓库内容不一致。
+**0.7.6 不作为可复现基线；复现请用 0.7.8。**
+
+## 0.7.5 — 2026-11-30（`83ec972`）
+
+代码改动：无（库 / CLI）。只重录演示资源。
+
+- `0c99672` demo：重录正式演示视频，消除 `C:\Users\1510` 本机路径泄露；旁白测试数同步为 137。
+- `83ec972` release：`moon.mod` 0.7.5。
+
+## 0.7.4 — 2026-11-30（`e3465b6`）
+
+代码改动：有。一次发布 17 个提交，集中在 `verify` / `validate` / UDF 体检：
+
+- `203239f` fix(validate)：`. / ..` 两条前导记录的 extent 必须分别指向本目录与父目录；`verify` 退出码契约锁进 CI（坏映像 exit 1、好映像 exit 0）。
+- `72134d4` fix(extract)：解压容错——单个成员写失败（文件名含宿主非法字符）只跳过并计入 `failed`，不再中止整棵导出；不安全路径判定补全角点 U+FF0E / U+FF0F 与 NUL 字节。
+- `48f5d0a` fix(ci)：上述用例改用超长文件名，避免依赖宿主对 NUL 的处理差异。
+- `155dba5` fix(write)：`add_file` 拒绝重复路径（`iso9660-duplicate-path`）；ISO 8.3 名去重把后缀加在主名而不是整个名字尾部；未开 Rock Ridge 时拒绝仅大小写不同的原名（`iso9660-name-collision`）。
+- `4768d1c` test(rock-ridge)：补上 CE 续接区读路径的回归测试（此前该分支零覆盖）。
+- `b0d1d30` fix(cli)：新增 `--no-rr`；`--rr` 非法值改报用法错误（exit 2），不再静默忽略。
+- `68480aa` / `7fc6383` / `2683fc9` test(oracle)：四个对拍脚本都支持 `--target`，CI 双后端各跑一遍。
+- `c98ef39` fix(validate)：El Torito 启动项补语义校验，并修掉默认项的重复报告。
+- `d88f0b8` fix(validate)：El Torito 补 `media_type` / `platform_id` 值域校验。
+- `e78f28b` fix(validate)：目录记录日期补合法性校验。
+- `bb27c3e` fix(validate)：修掉附加启动项检查被错误嵌套的问题，补其值域校验。
+- `9b6b3a1` fix(validate)：L 路径表 LBA 为 0 时显式报错，不再静默跳过校验。
+- `8b39faf` fix(validate)：路径表大小为 0 与 M 表缺失时也显式报错。
+- `60f04f9` fix(verify)：`verify` 补 UDF 侧体检，混合映像的 UDF 损坏不再报 OK。
+- `d6b94e3` fix(udf)：Anchor 支持 N-256 / N-1 备份位置，不再只认块 256。
+- `e3465b6` release：`moon.mod` 0.7.4。
+
+## 0.7.3 — 2026-11-30（`180f2da`）
+
+代码改动：有。安全审计与 UDF tag 校验：
+
+- `07373ee` fix(udf)：五处描述符补齐 tag 校验和，FID 字段加越界校验。
+- `180f2da` fix(security)：`extract-all` 阻断路径穿越（拒绝含 `..`、`.`、反斜杠或盘符的成员路径，zip-slip 类问题；不安全路径单独计数）；`verify` 发现结构问题时退出码改为 `1`（此前恒为 `0`）；`validate` 检查目录前两条记录必须是 `. / ..`（可捕获记录长度被篡改导致的静默空目录）；`build()` 拒绝含 `..` 的路径段。新增 `impl/audit_security_wbtest.mbt` 7 条用例，单测 93 → 106。
+- `180f2da` 同时是 0.7.3 的版本提交（`moon.mod` 0.7.3）。
+
+## 0.7.2 — 2026-11-29（`294bf4b`）
+
+代码改动：有。修四个正确性缺陷：
+
+- `c045473` fix：同目录仅大小写不同的文件曾互相串读（改为按名字精确寻址，无精确命中才忽略大小写回退）；8 层目录被自身 `validate` 误报「路径表目录层级越界」（与 builder 口径统一）；超长名定位误差；CLI `tree` 把 Rock Ridge 符号链接显示为 `file`（改显示 `link`）。
+- `4156d4b` fix(write)：超长名与超深目录的报错带上文件名 / 路径、实测字节数与可执行处置建议。
+- `294bf4b` release：单测 93。
+
+## 0.7.1 — 2026-11-26（`9a5e8d4`）
+
+代码改动：无（库 / CLI）。仅测试与文档：
+
+- 补 `RecordDate::to_iso_string` 与 `IsoImage::has_rock_ridge` 两条公开接口用例（单测 85 → 88）。
+- `docs/conformance.md` 与 README 明确 libarchive / Windows CDFS 只作手工观察、未纳入自动化对拍。
+- 新增 `docs/acceptance.md` 断言台账（20 条，含证据与提交）。
+- `9a5e8d4` release：`moon.mod` 0.7.1。
+
+## 0.7.0 — 2026-11-23（`d39cedf`）
+
+代码改动：有。新增分块数据源：
+
+- `1cdd121` feat(udf)：`ImageSource`（64 位 `total` + 64 位 `read_at`）与 `UdfImage::open_with_source`。UDF 解析不再要求整张映像进内存，anchor / VDS / FSD / ICB / 分配描述符各按 2048 字节块读取；`UdfImage::open(Bytes)` 保留为 `ImageSource::from_bytes` 薄包装。
+- 新增 16 GiB 虚拟映像内 6 GiB 文件的端到端用例：`file_size` 返 6,442,450,944，1 GiB 偏移取 64 字节，宿主累计只读 41,046 字节（`impl/source_bigimage_wbtest.mbt`）。
+- `d39cedf` release：单测 85。
+
+## 0.6.1 — 2026-11-20（`d921764`）
+
+代码改动：无（库 / CLI）。仅文档修正：
+
+- `148b4f8` docs：README 最小示例改为可编译形态（`add_file` 传 `Bytes`、插值改用转义写法、补 `@utf8` import 说明），新增 `examples/readme_demo` 可运行等价示例；单测数同步为 80（含 15 条负例）；0.6.0 发布日期更正为 2026-11-20。
+- `d921764` release：`moon.mod` 0.6.1。
+
+## 0.6.0 — 2026-11-20（`3a1c714`）
+
+代码改动：有。UDF 读取补齐到完整 1.02：
+
+- `b5e4898` feat(udf)：64 位文件长度（不再排除 >4 GiB）、间接条目（tag 259）、分配扩展描述符（tag 258，修正 extent type 3 的语义）、逻辑块大小守卫；`file_size` 返回 `Int64`、`read_range(offset: Int64, length)` 分块读取大文件；`read_file` 整文件物化超 2 GiB−1 抛 `PayloadTooLarge`；`udf-cat` 支持可选 `[offset] [length]`。
+- `e95eb7f` fix(udf)：分配描述符延续的环检测（此前无限递归导致栈溢出）；覆盖不足时不再静默补 0。
+- `3a1c714` release：`moon.mod` 0.6.0。
+
+## 0.5.1 — 2026-11-18（`488127b`）
+
+代码改动：有：
+
+- `bffc484` fix：`read_range` 越界判断改全程 64 位比较，堵住 `offset + 超大 length` 的 32 位回绕；启动目录出现非 `0x90` / `0x91` 的未知 section 头时显式报错；`validate` 同时解析并逐条比对 L / M 两份路径表（此前 M 表只在 L 表缺失时才被读）。
+- `488127b` release：`moon.mod` 0.5.1。
+
+## 0.5.0 — 2026-11-18（`6f8ddb7`）
+
+代码改动：有：
+
+- `355e1e9` fix(udf)：单文件 > 4 GiB 改为显式 `UnsupportedLayout`，不再返回 -1。
+- `eb8dcf5` feat：读侧解析 L / M 路径表并在 `validate` 交叉校验；读侧验证 El Torito 校验项与 section 头校验和；写侧支持多启动 section（`add_boot_section`，`0x91` 续接 / `0x90` 收尾）与启动目录跨扇区解析。
+- `6b6476a` fix(eltorito)：boot info table 改用启动映像真实字节长度，校验和覆盖整幅映像。
+- `c3e35c3` fix：启动 section 超过 32 段显式拒绝；根目录 extent 守卫改全程 64 位。
+- `6f8ddb7` release：`moon.mod` 0.5.0。
+
+## 0.4.0 — 2026-11-14（`652505c`）
+
+代码改动：有。新增两项功能：
+
+- `IsoImage::read_range` 区间读取（`length=0` 读到结尾）。
+- `IsoBuilder::boot_info_table` 与 CLI `--boot-info-table`：给 BIOS 启动映像写 syslinux / isolinux 引导参数表。
+- 修 `create` 参数解析在无值 flag 排末尾时被跳过的缺陷。
+- `652505c` release：`moon.mod` 0.4.0。
+
+## 0.3.3 — 2026-11-12（`5580ab2`）
+
+代码改动：无（库 / CLI）。清理本机路径：演示脚本的 ffmpeg / 字体路径改为环境变量与 PATH 回退，
+旁白 manifest 只存文件名。
+
+## 0.3.2 — 2026-11-12（`9763ea2`）
+
+代码改动：无。只同步文档文本：包体积差改为实测 3.13 MB → 1.41 MB，UDF 版本声明的「结构集」口径。
+
+## 0.3.1 — 2026-11-12（`a1fb811`）
+
+代码改动：无。相对 0.3.0 只改文档与演示资源：演示视频按 57 个单测重录；旁白 wav 不再入库
+（发布包 3.13 MB → 1.41 MB）；README 单测数同步。接口无变化。
