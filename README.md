@@ -146,8 +146,8 @@ python tools/oracle/pycdlib_read.py
 # ALL PASS (6 directories)
 ```
 
-本机为 Windows + `moonc v0.10.20+65efd5b93`；CI 用 `moonc v1.0.0-rc1+3c0520448`，同一提交（d8f7dd9）的
-[run 47512595450](https://github.com/LL728/mooniso/actions/runs/47512595450) 三个作业全部 success，
+本机为 Windows + `moonc v0.10.20+65efd5b93`；CI 用 `moonc v1.0.0-rc1+3c0520448`，0.7.8 发布提交
+d8f7dd9 的 [run 47512595450](https://github.com/LL728/mooniso/actions/runs/47512595450) 三个作业全部 success，
 `单元测试 / wasm-gc` 与 `单元测试 / js` 各有 `Total tests: 138, passed: 138, failed: 0.`，
 `独立实现对拍` 的两次 `pycdlib_read.py` 各有 `ALL PASS (6 directories)`。
 

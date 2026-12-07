@@ -121,5 +121,6 @@ exit=1
 ```
 
 `create` 只写 ISO 9660 / Joliet / Rock Ridge，不写 UDF（见 README「边界」表）；`udf-ls` 对没有
-UDF 结构的映像返回 exit 1。这里把失败输出原样贴出：十个子命令并非对任意映像都成功，退出码
-契约（0 成功 / 1 映像错误 / 2 用法错误）在 CI 的 `tools/oracle/cli_expectations.py` 里逐条锁定。
+UDF 结构的映像返回 exit 1。错误文本是当前实现的卷描述符扫描结果（`[E119-DESCRIPTOR]`），
+不是专门的「UDF 缺失」提示；这里原样贴出，避免读成所有子命令都成功。退出码契约（0 成功 /
+1 映像错误 / 2 用法错误）在 CI 的 `tools/oracle/cli_expectations.py` 里逐条锁定。
