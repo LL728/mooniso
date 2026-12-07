@@ -27,7 +27,7 @@
 | A20 | 已发布 mooncakes 0.7.9 | `moon view LL728/mooniso` → `LL728/mooniso@0.7.9` / `Latest: 0.7.9` / `Versions: 21` / `Published: 2026-12-07T15:23:52Z`；registry index checksum `96c9daf0…4933a99` 与本地 zip SHA256 一致；全新工程 `moon add LL728/mooniso@0.7.9` 成功，包内 README 为「单元测试 138 个」、`impl/*.mbt` 44 个文件与仓库 `4ea5482` 逐文件 SHA256 一致（0.7.9 只改文档，代码与 0.7.8 相同） | 2026-12-07 | 4ea5482 |
 
 | A21 | 工具链下限 `moonc >= 1.0.0-rc1`（验收第 1 条） | run [47512595450](https://github.com/LL728/mooniso/actions/runs/47512595450) 与 [47845629334](https://github.com/LL728/mooniso/actions/runs/47845629334) 的三个作业各打印 `moonc v1.0.0-rc1+3c0520448 (2026-11-26)`；本机为 `v0.10.20+65efd5b93`，限制见下节 | 2026-12-07 | 882b1d1 |
-| A22 | README 示例在全新工程可逐字复现 | 2026-12-07 临时工程 `moon add LL728/mooniso@0.7.8`，按 README 示例读 `minimal.iso` 并 build：`volume_id=MOONISO_TEST` / `/HELLO.TXT 17` / `/SUB 2048` / `/SUB/INNER.TXT 11` / `read_file=17 bytes` / `built=59392 bytes` | 2026-12-07 | 882b1d1 |
+| A22 | README 示例在全新工程可逐字复现 | 2026-12-07 临时工程 `moon add LL728/mooniso@0.7.8`，按 README 示例读 `minimal.iso` 并 build：`volume_id=MOONISO_TEST` / `/HELLO.TXT 17` / `/SUB 2048` / `/SUB/INNER.TXT 11` / `read_file=17 bytes` / `built=59392 bytes`。0.7.9 包内 `impl` 44 文件与 0.7.8 逐文件 SHA256 一致（A20），示例代码未变；0.7.9 未重跑本示例 | 2026-12-07 | 882b1d1 |
 | A23 | 大映像输入上限已突破（`Bytes` 32 位限制；0.7.1 时点证据） | 全新工程用 `ImageSource::new(6442450944L, ...)` + `open_with_source` 打开空源 → 正确抛 `Truncated`；真实语料 → `block=2048 / size=10 / head=3`。0.7.8 包内 `impl/source.mbt` 与仓库 `d8f7dd9` 哈希一致 | 2026-11-27 | be3c73c |
 | A24 | 双后端覆盖：单测 + 对拍 + wasm-gc CLI | `tools/oracle/*.py --target wasm-gc` 在 CI 执行；本机两后端均 `ALL PASS`；wasm-gc 运行记录见 `docs/demo/wasm-gc-cli.txt`（`ls` 2 项、`cat` 17 字节；main.wasm 216,577 B / SHA256 `ac3888f4…`） | 2026-12-07 | 493b329 |
 
