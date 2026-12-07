@@ -133,8 +133,8 @@ python tools/oracle/udf_bounds.py                # UDF 版本边界：元数据/
 ```bash
 # ① 任意空工程：安装已发布版本。0.7.9 含 2026-12-04 的 UDF 空洞修复 c19cb17；
 #    0.7.7 及更早的发布包早于该提交，复现旧问题时不要用。
-moon add LL728/mooniso@0.7.9
-# 本机输出（缓存命中）：Using cached LL728/mooniso@0.7.9 / Using cached moonbitlang/x@0.5.7
+moon add LL728/mooniso@0.7.10
+# 本机输出（缓存命中）：Using cached LL728/mooniso@0.7.10 / Using cached moonbitlang/x@0.5.7
 
 # ② 仓库根目录：单测（--target js 本机同为 138/138）
 moon test --target wasm-gc
@@ -159,8 +159,11 @@ d8f7dd9 的 [run 47512595450](https://github.com/LL728/mooniso/actions/runs/4751
 
 - 正式版（1080p，中文配音 + 字幕，真实命令输出）：[docs/demo/mooniso-demo-official.mp4](docs/demo/mooniso-demo-official.mp4)
 - 终端动画版：[docs/demo/mooniso-demo.mp4](docs/demo/mooniso-demo.mp4)
-- wasm-gc 后端运行记录（`ls` 列目录 + `cat` 取文件，moonrun 执行 `main.wasm`；浏览器 DOM 未实测）：
+- wasm-gc 后端运行记录（`ls` 列目录 + `cat` 取文件，moonrun 执行 `main.wasm`）：
   [docs/demo/wasm-gc-cli.txt](docs/demo/wasm-gc-cli.txt)（同内容渲染图 [wasm-gc-cli.png](docs/demo/wasm-gc-cli.png)）
+  浏览器 DOM 内运行不在当前实现范围：`main.wasm` 的导入段 27 项中 25 项来自
+  `__moonbit_fs_unstable`（`begin_create_string`、`get_file_content`、`read_file_to_bytes_new` 等），
+  是 moonrun 的私有文件系统宿主 ABI、不是 WASI；浏览器运行需先实现这套带 GC 对象协议的宿主函数。
 - `create` 发布物示例（BIOS + UEFI 双启动，真实命令、输出、映像大小与 SHA256）：
   [docs/usage-examples.md](docs/usage-examples.md)
 
@@ -196,10 +199,11 @@ python tools/demo/wasm_evidence.py     # wasm-gc 运行记录（txt + png）
 
 ## 版本
 
-完整版本演进（0.3.1 → 0.7.9，含 0.7.x 每项修复的提交号）见 [CHANGELOG.md](CHANGELOG.md)。
+完整版本演进（0.3.1 → 0.7.10，含 0.7.x 每项修复的提交号）见 [CHANGELOG.md](CHANGELOG.md)。
 
-仓库与 mooncakes 均为 `0.7.9`（2026-12-07 发布）。0.7.9 只改文档：把发布包 README 的单测数
-从 136 同步到 138，代码与 0.7.8 相同。0.7.8 含 UDF 版本范围收敛、门面/实现分层，以及 5 项
+仓库与 mooncakes 均为 `0.7.10`（2026-12-07 发布）。0.7.10 只改文档：包内 README 的安装行
+从 `@0.7.8` 改为 `@0.7.10`；单测数 136→138 已在 0.7.9 完成。0.7.9 与 0.7.10 的代码均与
+0.7.8 相同。0.7.8 含 UDF 版本范围收敛、门面/实现分层，以及 5 项
 健壮性修复（32 位偏移回绕、按声明长度分配、目录环、写入侧缓冲区、超长记录）；相对 0.7.7
 另含 c19cb17 的 UDF AD 类型 1 空洞修复（区间偏移错误与静默短读），单测增至 138。
 0.3.1 相对 0.3.0 只改文档与演示资源：演示视频按 57 个单测重录、旁白 wav 不再入库（发布包因此从 3.13 MB 降到 1.41 MB）、README 单测数同步；接口无变化。
