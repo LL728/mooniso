@@ -161,6 +161,8 @@ python tools/oracle/pycdlib_read.py
 - 终端动画版：[docs/demo/mooniso-demo.mp4](docs/demo/mooniso-demo.mp4)
 - wasm-gc 后端运行记录（`ls` 列目录 + `cat` 取文件，moonrun 执行 `main.wasm`；浏览器 DOM 未实测）：
   [docs/demo/wasm-gc-cli.txt](docs/demo/wasm-gc-cli.txt)（同内容渲染图 [wasm-gc-cli.png](docs/demo/wasm-gc-cli.png)）
+- `create` 发布物示例（BIOS + UEFI 双启动，真实命令、输出、映像大小与 SHA256）：
+  [docs/usage-examples.md](docs/usage-examples.md)
 
 ```bash
 python tools/demo/terminal_cast.py     # 终端动画版
