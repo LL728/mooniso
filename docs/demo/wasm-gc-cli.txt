@@ -1,0 +1,23 @@
+# wasm-gc 后端运行记录（场景②：Web / wasm 列镜像取文件）
+
+- 日期：2026-12-07
+- 宿主：Windows；moon 0.1.20261104；moonc v0.10.20+65efd5b93
+- 产物：_build/wasm-gc/debug/build/cmd/main/main.wasm
+- 产物大小：216577 字节
+- SHA256：ac3888f45f63bbc24c413ab75e1bf5e3aa40cadd4f8fa08388a5156523ba9601
+- 执行器：moonrun（moon run --target wasm-gc 直接执行上面的 .wasm）
+- 说明：本记录是 wasm-gc 运行时证据，不是浏览器 DOM 实测；
+  浏览器内使用时由宿主把 File/Blob 字节交给 IsoImage::open，库本身无 FFI 依赖。
+
+## 列出 minimal.iso 根目录
+
+$ moon run --target wasm-gc cmd/main -- ls tools/corpus/minimal.iso /
+HELLO.TXT	file	17	2026-01-02T03:04:05
+SUB	dir	2048	2026-01-02T03:04:05
+exit=0
+
+## 读取 /HELLO.TXT（17 字节，逐字节来自映像）
+
+$ moon run --target wasm-gc cmd/main -- cat tools/corpus/minimal.iso /HELLO.TXT
+Hello, ISO 9660!
+exit=0

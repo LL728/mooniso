@@ -159,11 +159,14 @@ python tools/oracle/pycdlib_read.py
 
 - 正式版（1080p，中文配音 + 字幕，真实命令输出）：[docs/demo/mooniso-demo-official.mp4](docs/demo/mooniso-demo-official.mp4)
 - 终端动画版：[docs/demo/mooniso-demo.mp4](docs/demo/mooniso-demo.mp4)
+- wasm-gc 后端运行记录（`ls` 列目录 + `cat` 取文件，moonrun 执行 `main.wasm`；浏览器 DOM 未实测）：
+  [docs/demo/wasm-gc-cli.txt](docs/demo/wasm-gc-cli.txt)（同内容渲染图 [wasm-gc-cli.png](docs/demo/wasm-gc-cli.png)）
 
 ```bash
 python tools/demo/terminal_cast.py     # 终端动画版
 pwsh -File tools/demo/narrate.ps1      # 旁白（System.Text→wav，需 Windows）
 python tools/demo/official.py          # 正式版
+python tools/demo/wasm_evidence.py     # wasm-gc 运行记录（txt + png）
 ```
 
 旁白 wav 与中间产物不入库：`narrate.ps1` 按 `manifest.json` 重录后即可重建正式版，仓库只保留成品视频。
