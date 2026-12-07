@@ -21,3 +21,10 @@
 
 写新代码时的自检顺序：先确认字段偏移与字节序（1、2、11），再确认长度与对齐（3、10），
 最后确认版本与编码（6、8、9）。这三类错误的表现几乎一样——"独立实现不认"，但改的地方完全不同。
+
+## 本地工具链差异
+
+- `moon fmt --check --target wasm-gc` 在本机 `moon 0.1.20261104` 上报
+  `error: unexpected argument '--target' found`，exit 2；`fmt` 子命令不接受 `--target`。
+  CI 用 `moon fmt --check`（`.github/workflows/ci.yml:39`），本地照此执行；`--target` 只用于
+  `check` / `build` / `test`。
