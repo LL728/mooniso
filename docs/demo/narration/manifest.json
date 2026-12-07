@@ -3,48 +3,48 @@
     "index": 0,
     "text": "mooniso，纯 MoonBit 的 ISO 9660 光盘映像读写库。",
     "wav": "line00.wav",
-    "duration": 9.89
+    "duration": 7.176
   },
   {
     "index": 1,
     "text": "先从一个目录生成可启动映像，同时写入 BIOS 和 UEFI 启动项。",
     "wav": "line01.wav",
-    "duration": 11.873
+    "duration": 8.615
   },
   {
     "index": 2,
     "text": "读取卷信息，正确识别出 El Torito 启动目录。",
     "wav": "line02.wav",
-    "duration": 8.134
+    "duration": 5.902
   },
   {
     "index": 3,
     "text": "列出根目录，长文件名、中文名、空文件都能正确显示。",
     "wav": "line03.wav",
-    "duration": 10.704
+    "duration": 7.767
   },
   {
     "index": 4,
     "text": "同一张光盘的 UDF 视图，也能直接读取。",
     "wav": "line04.wav",
-    "duration": 7.826
+    "duration": 5.679
   },
   {
     "index": 5,
     "text": "导出文件，与源文件逐字节比对，完全一致。",
     "wav": "line05.wav",
-    "duration": 8.372
+    "duration": 6.075
   },
   {
     "index": 6,
     "text": "生成的映像被 Windows 原生挂载，独立实现读回的内容一致。",
     "wav": "line06.wav",
-    "duration": 9.748
+    "duration": 7.073
   },
   {
     "index": 7,
-    "text": "一百三十七个测试，双后端全绿，读取侧与写入侧都经过独立实现对拍。",
+    "text": "一百三十八个测试，双后端全绿，读取侧与写入侧都经过独立实现对拍。",
     "wav": "line07.wav",
-    "duration": 12.635
+    "duration": 9.157
   }
 ]

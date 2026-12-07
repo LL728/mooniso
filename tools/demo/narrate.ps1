@@ -14,7 +14,7 @@ $lines = @(
   '同一张光盘的 UDF 视图，也能直接读取。',
   '导出文件，与源文件逐字节比对，完全一致。',
   '生成的映像被 Windows 原生挂载，独立实现读回的内容一致。',
-  '一百三十七个测试，双后端全绿，读取侧与写入侧都经过独立实现对拍。'
+  '一百三十八个测试，双后端全绿，读取侧与写入侧都经过独立实现对拍。'
 )
 
 $synth = New-Object System.Speech.Synthesis.SpeechSynthesizer
@@ -27,7 +27,9 @@ for ($i = 0; $i -lt $lines.Count; $i++) {
   $synth.SetOutputToWaveFile($wav)
   $synth.Speak($lines[$i])
   $synth.SetOutputToNull()
-  $dur = [math]::Round((New-Object System.IO.FileInfo($wav)).Length / 32000.0, 3)
+  # System.Speech 默认输出 22050 Hz / 16 bit / 单声道 = 44100 字节/秒；
+  # 按 32000 估算会让 manifest 时长虚高 27%，成片音画不同步。
+  $dur = [math]::Round((New-Object System.IO.FileInfo($wav)).Length / 44100.0, 3)
   $manifest += [pscustomobject]@{ index = $i; text = $lines[$i]; wav = (Split-Path -Leaf $wav); duration = $dur }
 }
 

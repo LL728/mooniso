@@ -185,7 +185,7 @@ def collect_scenes():
     scenes.append({
         "title": "测试与对拍",
         "cmd": "moon test --target wasm-gc  →  python tools/oracle/pycdlib_read.py",
-        "out": "57 个测试，wasm-gc / js 双后端全绿\n读取侧对拍 pycdlib：Joliet / Rock Ridge / El Torito / UDF\n写入侧由 pycdlib 读回，并由内核挂载逐字节校验",
+        "out": "138 个测试，wasm-gc / js 双后端全绿\n读取侧对拍 pycdlib：Joliet / Rock Ridge / El Torito / UDF\n写入侧由 pycdlib 读回，并由内核挂载逐字节校验",
     })
     return scenes
 
@@ -197,6 +197,7 @@ def load_narration():
 
 
 def render(scenes, manifest, out_path):
+    frames = 0
     proc = subprocess.Popen(
         [FFMPEG, "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % (W, H),
          "-r", str(FPS), "-i", "-",
@@ -206,8 +207,11 @@ def render(scenes, manifest, out_path):
     )
 
     def emit(img, seconds):
+        nonlocal frames
         data = img.tobytes()
-        for _ in range(max(1, int(seconds * FPS))):
+        n = max(1, int(seconds * FPS))
+        frames += n
+        for _ in range(n):
             proc.stdin.write(data)
 
     def canvas():
@@ -231,10 +235,12 @@ def render(scenes, manifest, out_path):
               font=small, fill=CYAN)
     draw.text((110, 670), "写入：目录 → 映像（ISO 9660 + Joliet + Rock Ridge）",
               font=small, fill=CYAN)
-    emit(img, max(3.0, manifest[0]["duration"] - 1.0))
+    draw.text((110, 720), "github.com/LL728/mooniso", font=small, fill=DIM)
+    # 开场画面与第 0 句旁白同一时轴；scenes[0] 的概述已并入开场，循环从 1 开始
+    emit(img, manifest[0]["duration"])
 
-    # 逐场景
-    for idx, scene in enumerate(scenes):
+    # 逐场景（第 0 句已由开场覆盖）
+    for idx, scene in enumerate(scenes[1:], start=1):
         dur = manifest[idx]["duration"]
         cmd = scene["cmd"]
         lines = wrap(scene["out"], W - 2 * MARGIN - 60)
@@ -265,7 +271,7 @@ def render(scenes, manifest, out_path):
     draw.text((110, 340), "验证方式", font=ImageFont.truetype(FONT_CJK, 64), fill=GREEN)
     tail = ImageFont.truetype(FONT_CJK, 32)
     for i, text in enumerate([
-        "57 个单元测试（wasm-gc / js 双后端）",
+        "138 个单元测试（wasm-gc / js 双后端）",
         "读取侧对拍 pycdlib：Joliet / Rock Ridge / El Torito / UDF",
         "写入侧由 pycdlib 读回比对，并由内核挂载逐字节校验",
         "github.com/LL728/mooniso",
@@ -275,7 +281,7 @@ def render(scenes, manifest, out_path):
 
     proc.stdin.close()
     proc.wait()
-    return out_path
+    return out_path, frames / float(FPS)
 
 
 def _run_ffmpeg(args, what):
@@ -294,7 +300,7 @@ def _run_ffmpeg(args, what):
     return proc
 
 
-def mux_audio(video_path, manifest, out_path):
+def mux_audio(video_path, manifest, out_path, duration):
     """把旁白按场景顺序拼成完整音轨（统一 44.1kHz 单声道），再合进视频。"""
     silence = os.path.join(NAR, "silence0.wav")
     if not os.path.isfile(silence):
@@ -318,9 +324,11 @@ def mux_audio(video_path, manifest, out_path):
         "拼接旁白",
     )
     final = out_path.replace(".mp4", "-final.mp4")
+    # apad 让音频在结尾后补静音，-t 按渲染帧数精确截止；
+    # 不用 -shortest：copy 视频 + 无限音频时它不会在视频结束处停下。
     _run_ffmpeg(
         ["-y", "-i", video_path, "-i", combined, "-c:v", "copy", "-c:a", "aac",
-         "-shortest", "-movflags", "+faststart", final],
+         "-af", "apad", "-t", "%.3f" % duration, "-movflags", "+faststart", final],
         "合成音轨",
     )
     os.replace(final, out_path)
@@ -347,8 +355,8 @@ def main():
     # 先渲染到临时文件，mux 成功后再原子替换到成品路径：
     # 任何一步失败都不会把好视频覆盖成半成品
     tmp_video = os.path.join(out_dir, ".mooniso-demo-official.tmp.mp4")
-    render(scenes, manifest, tmp_video)
-    mux_audio(tmp_video, manifest, out_path)
+    tmp_video, duration = render(scenes, manifest, tmp_video)
+    mux_audio(tmp_video, manifest, out_path, duration)
     if os.path.isfile(tmp_video):
         os.remove(tmp_video)
     print("wrote %s (%.2f MB)" % (out_path, os.path.getsize(out_path) / 1024 / 1024))
