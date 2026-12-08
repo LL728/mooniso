@@ -81,7 +81,7 @@ create 发布物（`docs/usage-examples.md`）：
 `moon version --all`（`be3c73c` 加入），日志可独立核对。本机仍可完成 `moon fmt --check`、
 `moon check --deny-warn`、`moon test`（138/138 双后端）与四个对拍脚本，全部通过。
 
-## 2026-12-08 新增断言（A26–A29）
+## 2026-12-08 新增断言（A26–A30）
 
 | 编号 | 断言 | 证据（命令 / 输出） | 日期 | 提交 |
 |---|---|---|---|---|
@@ -89,6 +89,7 @@ create 发布物（`docs/usage-examples.md`）：
 | A27 | 本轮开始时 HEAD 的 workflow_dispatch 四作业全绿 | run [48034870024](https://github.com/LL728/mooniso/actions/runs/48034870024)：代码库自身门禁、单元测试 / js、单元测试 / wasm-gc、独立实现对拍 均 success；两处 `Total tests: 138, passed: 138, failed: 0.`；内核挂载读写各一次 `ALL PASS`；pycdlib `ALL PASS (6 directories)` 两次 | 2026-12-08 | bacfc91 |
 | A28 | `moon search iso9660` / `udf` 当日复跑 | 两条命令均 `1 module found`，唯一命中 `LL728/mooniso@0.7.10 (256 downloads)`；无其他模块。原文「11-20 复跑」的时点由此刷新 | 2026-12-08 | bacfc91 |
 | A29 | 过期数字口径（提交数、0.7.8、行数） | 本轮开始时 `git rev-list --count d8f7dd9`=101、`HEAD`=117（bacfc91），空提交 0；台账提交后 118。`moon view --versions` 列出 0.7.8，registry `yanked:false`，0.7.8 与 0.7.10 包内 51 个代码/包声明文件 SHA256 全同；5,086=4,380+684+22（不含 examples），含 examples 81 行为 5,167 | 2026-12-08 | bacfc91 |
+| A30 | 推送后 HEAD 的 CI 四作业全绿（`eff01c1`） | run [48038253356](https://github.com/LL728/mooniso/actions/runs/48038253356)：代码库自身门禁、单元测试 / js、单元测试 / wasm-gc、独立实现对拍 均 success；两处 `Total tests: 138, passed: 138, failed: 0.`；`moonc v1.0.0-rc2+ca74ebe6d`（≥ 验收下限 rc1）；读取侧 CLI、pycdlib 读写、UDF 边界及 wasm-gc 复跑均 `ALL PASS`，`ALL PASS (6 directories)` 两次；内核挂载读写两段 `ALL PASS`；本地同一提交 fmt/check/build/test 双后端 + 四对拍 exit 0 后推送 | 2026-12-08 | eff01c1 |
 
 ### S1–S4 四场景最小路径
 
