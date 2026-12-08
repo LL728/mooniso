@@ -151,7 +151,9 @@ d8f7dd9 的 [run 47512595450](https://github.com/LL728/mooniso/actions/runs/4751
 `单元测试 / wasm-gc` 与 `单元测试 / js` 各有 `Total tests: 138, passed: 138, failed: 0.`，
 `独立实现对拍` 的两次 `pycdlib_read.py` 各有 `ALL PASS (6 directories)`。
 
-逐条断言的证据与提交号见 [docs/acceptance.md](docs/acceptance.md)（24 条断言台账）。
+逐条断言的证据与提交号见 [docs/acceptance.md](docs/acceptance.md)（25 条断言台账）。mooncakes 包内的
+`docs/acceptance.md` 是 0.7.10 发布时的快照（其 A20 停在 0.7.9，A25 尚未存在），后续新增断言只在
+GitHub 仓库更新；对照时以仓库版本为准。
 
 ## 演示
 

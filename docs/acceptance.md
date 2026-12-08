@@ -30,6 +30,7 @@
 | A22 | README 示例在全新工程可逐字复现 | 2026-12-07 临时工程 `moon add LL728/mooniso@0.7.8`，按 README 示例读 `minimal.iso` 并 build：`volume_id=MOONISO_TEST` / `/HELLO.TXT 17` / `/SUB 2048` / `/SUB/INNER.TXT 11` / `read_file=17 bytes` / `built=59392 bytes`。0.7.10 包内 `impl` 44 文件与 0.7.8 逐文件 SHA256 一致（A20），示例代码未变；0.7.9 / 0.7.10 未重跑本示例 | 2026-12-07 | 882b1d1 |
 | A23 | 大映像输入上限已突破（`Bytes` 32 位限制；0.7.1 时点证据） | 全新工程用 `ImageSource::new(6442450944L, ...)` + `open_with_source` 打开空源 → 正确抛 `Truncated`；真实语料 → `block=2048 / size=10 / head=3`。0.7.8 包内 `impl/source.mbt` 与仓库 `d8f7dd9` 哈希一致 | 2026-11-27 | be3c73c |
 | A24 | 双后端覆盖：单测 + 对拍 + wasm-gc CLI | `tools/oracle/*.py --target wasm-gc` 在 CI 执行；本机两后端均 `ALL PASS`；wasm-gc 运行记录见 `docs/demo/wasm-gc-cli.txt`（`ls` 2 项、`cat` 17 字节；main.wasm 216,577 B / SHA256 `ac3888f4…`） | 2026-12-07 | 493b329 |
+| A25 | 0.7.10 发布包终态复核（台账与包内快照的差异说明） | `moon view LL728/mooniso` → `Latest: 0.7.10` / `Versions: 22` / `Published: 2026-12-07T15:42:20Z`；`_build/publish/LL728-mooniso-0.7.10.zip` 内 `impl/*.mbt` 44 个文件与仓库 `187cb90` 工作树逐文件 SHA256 全部相同（diff 为空）；包内 README 同时含「单元测试 138 个」与 `moon add LL728/mooniso@0.7.10`。0.7.10 包内 `docs/acceptance.md` 是发布瞬间快照，其 A20 仍写 0.7.9；A20 与 A25 只在本仓库更新，最新台账以仓库为准 | 2026-12-08 | `git log --grep "A25"` |
 
 ## 2026-12-07 复核（0.7.8 / d8f7dd9）
 
