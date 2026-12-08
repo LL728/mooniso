@@ -80,3 +80,154 @@ create 发布物（`docs/usage-examples.md`）：
 因此 rc1 证据以 CI（Ubuntu）为准：`.github/workflows/ci.yml` 三个作业在安装后各跑一次
 `moon version --all`（`be3c73c` 加入），日志可独立核对。本机仍可完成 `moon fmt --check`、
 `moon check --deny-warn`、`moon test`（138/138 双后端）与四个对拍脚本，全部通过。
+
+## 2026-12-08 新增断言（A26–A29）
+
+| 编号 | 断言 | 证据（命令 / 输出） | 日期 | 提交 |
+|---|---|---|---|---|
+| A26 | 四个使用场景各有一条评审可自跑的最小路径 | 见下节 S1–S4b。S1 `Total tests: 138, passed: 138, failed: 0.`；S2 直接 moonrun `main.wasm` 得 `Hello.txt file 15`、`joliet fixture`；S3 产物 75,776 B、`boot_platform=0`；S4 `llo`；S4b `declared_total=17179869184`、`Truncated`。浏览器 DOM 不在覆盖范围，见 S2 边界说明 | 2026-12-08 | bacfc91 |
+| A27 | 本轮开始时 HEAD 的 workflow_dispatch 四作业全绿 | run [48034870024](https://github.com/LL728/mooniso/actions/runs/48034870024)：代码库自身门禁、单元测试 / js、单元测试 / wasm-gc、独立实现对拍 均 success；两处 `Total tests: 138, passed: 138, failed: 0.`；内核挂载读写各一次 `ALL PASS`；pycdlib `ALL PASS (6 directories)` 两次 | 2026-12-08 | bacfc91 |
+| A28 | `moon search iso9660` / `udf` 当日复跑 | 两条命令均 `1 module found`，唯一命中 `LL728/mooniso@0.7.10 (256 downloads)`；无其他模块。原文「11-20 复跑」的时点由此刷新 | 2026-12-08 | bacfc91 |
+| A29 | 过期数字口径（提交数、0.7.8、行数） | 本轮开始时 `git rev-list --count d8f7dd9`=101、`HEAD`=117（bacfc91），空提交 0；台账提交后 118。`moon view --versions` 列出 0.7.8，registry `yanked:false`，0.7.8 与 0.7.10 包内 51 个代码/包声明文件 SHA256 全同；5,086=4,380+684+22（不含 examples），含 examples 81 行为 5,167 | 2026-12-08 | bacfc91 |
+
+### S1–S4 四场景最小路径
+
+S1 CI 自检（本机，Windows，无需 root）：
+
+```text
+$ moon test --target wasm-gc
+host_bytes=41046
+Total tests: 138, passed: 138, failed: 0.
+```
+
+同日四个对拍脚本 exit 0：
+
+```text
+python tools/oracle/cli_expectations.py  -> ALL PASS
+python tools/oracle/pycdlib_read.py      -> ALL PASS (6 directories)
+python tools/oracle/pycdlib_write.py     -> ALL PASS
+python tools/oracle/udf_bounds.py        -> ALL PASS
+```
+
+S2 Web / wasm 列镜像取文件（先 `moon build --target wasm-gc`，再直接用 moonrun 跑 `main.wasm`）：
+
+```text
+$ moonrun _build/wasm-gc/debug/build/cmd/main/main.wasm -- ls tools/corpus/joliet.iso
+Hello.txt	file	15	2026-11-07T00:56:51
+资料	dir	2048	2026-11-07T00:56:51
+
+$ moonrun _build/wasm-gc/debug/build/cmd/main/main.wasm -- cat tools/corpus/joliet.iso /hello.txt
+joliet fixture
+```
+
+边界：`main.wasm` 的导入段 27 项中 25 项来自 `__moonbit_fs_unstable`（2026-12-08 用脚本解析导入段实测：`imports_total=27`、`fs_unstable=25`），是 moonrun 的私有文件系统宿主 ABI，不是 WASI。浏览器 DOM 内运行需先实现这套带 GC 对象协议的宿主函数，本台账不把 wasm-gc CLI 当成浏览器证据，也不提供 DOM 截图。
+
+S3 发布物制作（BIOS + UEFI 双启动 + boot info table）：
+
+```text
+$ moon run --target wasm-gc cmd/main -- create <out.iso> examples/release_demo/src --boot boot.bin --efi efi.img --boot-info-table
+boot info table: on
+boot image: boot.bin
+efi image: efi.img
+created <out.iso> from examples/release_demo/src
+
+# 产物 75,776 字节
+$ moon run --target wasm-gc cmd/main -- info <out.iso>
+boot_platform=0
+boot_entry_1=platform=239,sectors=4,load_lba=31
+```
+
+S4 归档按需取字节（UDF 视角，offset=2、length=3）：
+
+```text
+$ moon run --target wasm-gc cmd/main -- udf-cat tools/corpus/udf.iso /hello.txt 2 3
+llo
+```
+
+S4b 16 GiB 映像 / 6 GiB 文件（`ImageSource` 空源，无后备文件、不分配 16 GiB）：
+
+```text
+$ moon new probe && cd probe && moon add LL728/mooniso@0.7.10
+# cmd/main/moon.pkg：import { "LL728/mooniso" } + pkgtype(kind: "executable")
+$ moon run cmd/main
+```
+
+`cmd/main/main.mbt`（19 行，满足「≤20 行」）：
+
+```moonbit
+fn main {
+  let total = 17179869184L
+  let source = @mooniso.ImageSource::new(total, fn(offset, length) {
+    Bytes::make(length, (offset & 0xFFL).to_int().to_byte())
+  })
+  println("declared_total=\{source.length()}")
+  try {
+    let chunk = source.read_at(6442450944L, 16)
+    println("read_at_6GiB: len=\{chunk.length()} first=\{chunk[0]}")
+  } catch {
+    _ => println("read_at_6GiB: ERROR")
+  }
+  try {
+    let _ = source.read_at(total, 1)
+    println("past_end: no error")
+  } catch {
+    _ => println("past_end: Truncated")
+  }
+}
+```
+
+当日输出：
+
+```text
+declared_total=17179869184
+read_at_6GiB: len=16 first=b'\x00'
+past_end: Truncated
+```
+
+端到端的 UDF 解析路径另有单测：`moon test --target wasm-gc -f "*16 GiB*"` → `host_bytes=41046`、`Total tests: 1, passed: 1, failed: 0.`，即 16 GiB 虚拟映像里读 6 GiB 文件，宿主累计只读 41,046 字节。
+
+### HEAD bacfc91 的 workflow_dispatch（run 48034870024）
+
+作业结论：
+
+```text
+代码库自身门禁        success
+单元测试 / js         success
+单元测试 / wasm-gc    success
+独立实现对拍          success
+```
+
+日志原文摘录：
+
+```text
+单元测试 / js       Total tests: 138, passed: 138, failed: 0.
+单元测试 / wasm-gc  Total tests: 138, passed: 138, failed: 0.
+独立实现对拍        ALL PASS (6 directories)
+独立实现对拍        ALL PASS (6 directories)
+独立实现对拍        内核挂载 —— 读取侧  ALL PASS
+独立实现对拍        内核挂载 —— 写入侧（生成物挂载后按内容逐字节比对）  ALL PASS
+```
+
+该次 CI 的 `moonc` 为 `v1.0.0-rc2+ca74ebe6d (2026-12-04)`，本机为 `v0.10.20+65efd5b93 (2026-11-05)`。A21 记录的是下限 `>= 1.0.0-rc1`，rc2 满足下限；rc1 的具体版本号已随时间前进。
+
+### moon search 当日复跑（2026-12-08）
+
+```text
+$ moon search iso9660
+1 module found
+
+LL728/mooniso@0.7.10 (256 downloads)
+
+$ moon search udf
+1 module found
+
+LL728/mooniso@0.7.10 (256 downloads)
+```
+
+申报书第 12 行「`moon search iso9660`、`udf` 均无同类」在当日仍成立：两条查询都没有非 mooniso 的模块；mooniso 自身因 0.7.10 已发布而出现在结果里。
+
+### 过期数字口径
+
+- 提交数：`git rev-list --count d8f7dd9` = 101（0.7.8 发布提交，2026-12-05）；本轮开始时 `git rev-list --count HEAD` = 117（bacfc91），加入本条台账提交后为 118。`git diff --name-only d8f7dd9 HEAD -- impl cmd facade.mbt` 输出为空，`git diff-tree --root` 逐提交检查空提交数为 0——多出的提交只改文档、示例、demo 工具与 `moon.mod` 版本号，不改库代码。
+- 0.7.8：`moon view LL728/mooniso --versions` 依次列出 `0.7.10 / 0.7.9 / 0.7.8 / 0.7.7 …`；本地 registry index 中 0.7.8 的 `yanked` 为 `false`。`registry/cache/LL728/mooniso/0.7.8.zip` 与 `0.7.10.zip` 内 51 个代码/包声明文件（`impl/*.mbt` 44、`cmd/main/*`、`facade.mbt`、各 `moon.pkg`）逐文件 SHA256 全部相同，差集为 0。
+- 行数：`impl` 非测试 11 文件 4,380 行 + `cmd/main/main.mbt` 684 行 + 根 `facade.mbt` 22 行 = 5,086 行；测试 33 个 `impl/*wbtest.mbt` 共 2,912 行。`examples/` 两个示例另计 81 行（35 + 46），并入后为 5,167 行。
