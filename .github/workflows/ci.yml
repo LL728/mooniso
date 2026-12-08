@@ -136,6 +136,16 @@ jobs:
       - name: UDF 版本边界（wasm-gc）
         run: python3 tools/oracle/udf_bounds.py --target wasm-gc
 
+      # 真实发行版映像：不在仓库里提交大文件，CI 下载并按官方 SHA256 校验后，
+      # 用 pycdlib 逐文件比对内容。Alpine virt 3.20.3，官方 63,963,136 字节。
+      - name: 真实发行版 ISO —— Alpine virt 3.20.3 下载、SHA256 校验、全流程对拍
+        run: |
+          ISO=/tmp/alpine-virt-3.20.3-x86_64.iso
+          curl -fL --retry 3 --retry-delay 2 -o "$ISO" \
+            https://dl-cdn.alpinelinux.org/alpine/v3.20/releases/x86_64/alpine-virt-3.20.3-x86_64.iso
+          echo "81df854fbd7327d293c726b1eeeb82061d3bc8f5a86a6f77eea720f6be372261  $ISO" | sha256sum -c -
+          python3 tools/oracle/real_iso.py "$ISO" --target wasm-gc
+
       - name: 最小示例可运行（examples/roundtrip）
         run: moon run --target js examples/roundtrip
 

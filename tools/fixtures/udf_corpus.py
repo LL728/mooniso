@@ -4,7 +4,9 @@
     python tools/fixtures/udf_corpus.py
 
 产物：
-    tools/corpus/udf.iso             ISO 9660 + UDF 2.60 双格式映像
+    tools/corpus/udf.iso             ISO 9660 + UDF 1.02 双格式映像
+                                     （pycdlib 只接受 udf="2.60" 这个入参，
+                                     其 new() 内部固定写 udf_nsr.new(2)，产物是 NSR02）
     tools/expected/udf_manifest.json pycdlib 自己走 UDF 视角列出的目录树
 """
 
@@ -31,6 +33,8 @@ FILES = [
 
 def build(path):
     iso = pycdlib.PyCdlib()
+    # pycdlib 的 new() 只接受 udf="2.60" 作为开关；但它固定调用
+    # udf_nsr.new(2)，实际写出 NSR02（UDF 1.02），不写 NSR03。
     iso.new(interchange_level=3, udf="2.60", vol_ident="MOONISO_UDF")
     iso.add_directory("/DOCS", udf_path="/Docs")
     for iso_path, udf_path, data in FILES:

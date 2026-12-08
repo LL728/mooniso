@@ -21,6 +21,28 @@ test "writer emits a section header for extra boot entries" {
 }
 
 ///|
+test "section headers are 0x90/0x91 + 28-byte id, without validation checksum" {
+  let builder = IsoBuilder::new()
+  builder.volume_id("SECT2")
+  builder.add_file("/boot.bin", boot_blob(2048))
+  builder.add_file("/s1.bin", boot_blob(2048))
+  builder.add_file("/s2.bin", boot_blob(2048))
+  builder.boot_image("/boot.bin", 4, 0)
+  builder.add_boot_section("/s1.bin", 4, 0xEF)
+  builder.add_boot_section("/s2.bin", 4, 0xEF)
+  let raw = builder.build()
+  let catalog = IsoImage::open(raw).boot_info().unwrap().catalog_lba
+  let base = catalog * 2048
+  // 第一个 section 不是最后一个：0x90；第二个是最后一个：0x91
+  assert_eq(raw[base + 64].to_uint().reinterpret_as_int(), 0x90)
+  assert_eq(raw[base + 128].to_uint().reinterpret_as_int(), 0x91)
+  // 4..31 是 28 字节 ID，不是校验和/55 AA
+  assert_eq(raw[base + 64 + 28].to_uint().reinterpret_as_int(), 0)
+  assert_eq(raw[base + 64 + 31].to_uint().reinterpret_as_int(), 0)
+  assert_eq(IsoImage::open(raw).boot_info().unwrap().entries.length(), 3)
+}
+
+///|
 test "reader rejects a boot catalog with a broken validation checksum" {
   let builder = IsoBuilder::new()
   builder.volume_id("BROKEN")

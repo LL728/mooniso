@@ -100,7 +100,7 @@ pub fn parse_boot_catalog(
       load_lba,
     },
   ]
-  // 可选 section header：0x90（最后一个）/ 0x91（后面还有），平台号与条目数在头部
+  // 可选 section header：0x90（后面还有 header）/ 0x91（最后一个），平台号与条目数在头部
   let mut cursor = catalog_lba * SECTOR_SIZE + 64
   // 启动目录可跨扇区：section 头与项各 32 字节，单扇区装不下全部入口时用下一扇区
   let catalog_end = catalog_lba * SECTOR_SIZE + 16 * SECTOR_SIZE
@@ -114,16 +114,9 @@ pub fn parse_boot_catalog(
       // 既不是结束填充也不是合法 section 头：结构异常，不能静默截断启动项
       raise BadDescriptor(header)
     }
-    // 每个 section 头也是 32 字节校验项，16 个小端字之和必须为 0
-    let mut section_sum = 0
-    for j = 0; j < 16; j = j + 1 {
-      let lo = data[cursor + j * 2].to_uint().reinterpret_as_int()
-      let hi = data[cursor + j * 2 + 1].to_uint().reinterpret_as_int()
-      section_sum = (section_sum + (lo | (hi << 8))) & 0xFFFF
-    }
-    if section_sum != 0 {
-      raise BadDescriptor(section_sum)
-    }
+    // Section Header 的 4..31 是 28 字节 ID 字符串（El Torito 1.0 §2.3），
+    // 不是 Validation Entry：这里没有校验和，也没有 55 AA 签名。
+    // Alpine 3.20 的 UEFI section header 正是 0x91/0xEF/1 + 28 字节 ID。
     let section_platform = data[cursor + 1].to_uint().reinterpret_as_int()
     let count = data[cursor + 2].to_uint().reinterpret_as_int() |
       (data[cursor + 3].to_uint().reinterpret_as_int() << 8)
@@ -146,7 +139,7 @@ pub fn parse_boot_catalog(
       })
       cursor += 32
     }
-    if header == 0x90 {
+    if header == 0x91 {
       break
     }
   }
@@ -220,32 +213,23 @@ fn boot_catalog_sector(
   if sections.length() > 0 {
     write_boot_entry(sector, 32, sections[0])
   }
-  // 追加 section：最后一个用 0x90，其余用 0x91（El Torito 多启动入口）
+  // 追加 section：最后一个用 0x91（final），其余用 0x90（more headers follow）
   let mut at = 64
   for i = 1; i < sections.length(); i = i + 1 {
     let cur = sections[i]
     let is_last = i == sections.length() - 1
-    sector[at] = if is_last { (0x90).to_byte() } else { (0x91).to_byte() }
+    sector[at] = if is_last { (0x91).to_byte() } else { (0x90).to_byte() }
     sector[at + 1] = cur.0.to_byte()
     sector[at + 2] = (1).to_byte()
     sector[at + 3] = (0).to_byte()
+    // Section Header 的 4..31 是 28 字节 ID，不是 Validation Entry：
+    // 不写校验和，也不写 55 AA（El Torito 1.0 §2.3）
     let ident = ascii_bytes("mooniso section")
     for k = 0; k < ident.length(); k = k + 1 {
-      if 4 + k < 28 {
+      if 4 + k < 32 {
         sector[at + 4 + k] = ident[k]
       }
     }
-    sector[at + 30] = (0x55).to_byte()
-    sector[at + 31] = (0xAA).to_byte()
-    let mut section_sum = 0
-    for j = 0; j < 16; j = j + 1 {
-      let lo = sector[at + j * 2].to_uint().reinterpret_as_int()
-      let hi = sector[at + j * 2 + 1].to_uint().reinterpret_as_int()
-      section_sum = (section_sum + (lo | (hi << 8))) & 0xFFFF
-    }
-    let section_checksum = (0x10000 - section_sum) & 0xFFFF
-    sector[at + 28] = (section_checksum & 0xFF).to_byte()
-    sector[at + 29] = ((section_checksum >> 8) & 0xFF).to_byte()
     write_boot_entry(sector, at + 32, cur)
     at = at + 64
   }

@@ -108,12 +108,13 @@ moon run cmd/main -- create out.iso ./rootfs --boot /boot.bin --efi /efi.img --l
 
 ## 这份实现凭什么可信
 
-四类互不相同的判据，任何一类失败都会让 CI 变红：
+五类互不相同的判据，任何一类失败都会让 CI 变红：
 
-1. **单元测试 138 个**，wasm-gc 与 js 双后端各 138/138。负例覆盖截断、魔数破坏、both-endian 不一致、非法记录长度、越界 extent、32 位回绕、目录环、分配覆盖不足、超 4 GiB 长度、数据源越界与短读，确保"读坏了会报错"而不是"读出错数据"。
+1. **单元测试 139 个**，wasm-gc 与 js 双后端各 139/139。负例覆盖截断、魔数破坏、both-endian 不一致、非法记录长度、越界 extent、32 位回绕、目录环、分配覆盖不足、超 4 GiB 长度、数据源越界与短读，确保"读坏了会报错"而不是"读出错数据"。
 2. **与 pycdlib 对拍**：读取侧对 Joliet / Rock Ridge / El Torito / UDF 共 6 个目录逐条比对名字、类型、大小；写入侧把生成的映像交回 pycdlib 读，比对目录树、启动项、UEFI 分节、符号链接目标。同一批对拍在 wasm-gc 与 js 两个后端各跑一遍（`--target` 可切换），避免只测一个后端、另一个后端漂移无人发现。
 3. **内核挂载**：CI 里用 Linux iso9660 驱动挂载我们自己生成的映像，按内容逐字节比对——驱动不认识我们的代码，只认识规范。
 4. **可复现性**：仓库内测试映像由 `tools/fixtures/build_corpus.py` 按规范构造，CI 每次重建并 `git diff --exit-code`，期望输出与代码行为不允许脱钩。
+5. **真实发行版映像**：CI 下载 Alpine virt 3.20.3（SHA256 `81df854f…`，63,963,136 B，不入库），执行 `info` / `ls` / `tree` / `cat` / `verify` / `extract-all`，再由 pycdlib 逐文件取内容做 SHA256 比对；这是唯一不靠自造数据的判据。
 
 ```bash
 moon test --target wasm-gc                       # 单元测试
@@ -136,9 +137,9 @@ python tools/oracle/udf_bounds.py                # UDF 版本边界：元数据/
 moon add LL728/mooniso@0.7.10
 # 本机输出（缓存命中）：Using cached LL728/mooniso@0.7.10 / Using cached moonbitlang/x@0.5.7
 
-# ② 仓库根目录：单测（--target js 本机同为 138/138）
+# ② 仓库根目录：单测（--target js 本机同为 139/139）
 moon test --target wasm-gc
-# Total tests: 138, passed: 138, failed: 0.
+# Total tests: 139, passed: 139, failed: 0.
 
 # ③ 仓库根目录：读侧与 pycdlib 基准清单对拍（只读 tools/expected，不要求本机装 pycdlib）
 python tools/oracle/pycdlib_read.py
@@ -166,6 +167,7 @@ GitHub 仓库更新；对照时以仓库版本为准。
   浏览器 DOM 内运行不在当前实现范围：`main.wasm` 的导入段 27 项中 25 项来自
   `__moonbit_fs_unstable`（`begin_create_string`、`get_file_content`、`read_file_to_bytes_new` 等），
   是 moonrun 的私有文件系统宿主 ABI、不是 WASI；浏览器运行需先实现这套带 GC 对象协议的宿主函数。
+  口径：Web 场景指 wasm-gc 目标下的库/CLI 调用，不含浏览器 DOM 内运行；浏览器运行需先实现 moonrun 的私有文件系统宿主 ABI。
 - `create` 发布物示例（BIOS + UEFI 双启动，真实命令、输出、映像大小与 SHA256）：
   [docs/usage-examples.md](docs/usage-examples.md)
 
@@ -198,6 +200,8 @@ python tools/demo/wasm_evidence.py     # wasm-gc 运行记录（txt + png）
 ## 来源与许可
 
 原创实现，未移植任何第三方源码。规范依据：ECMA-119、ECMA-167 / ISO 13346、El Torito Bootable CD-ROM Format Specification 1.0、IEEE P1282、Joliet Specification 1.0。行为仅对照 pycdlib（LGPL-2.1，自动化对拍）、Linux 内核 isofs（CI 挂载比对）；libarchive 与 Windows CDFS 只作手工观察、未纳入自动化对拍。全部只作测试判据，不随包分发。
+
+第三方组件清单与许可：见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 ## 版本
 

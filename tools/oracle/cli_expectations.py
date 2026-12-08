@@ -122,6 +122,52 @@ def check_error_paths(failures):
         print("ok   extract-directory-rejected")
 
 
+def check_level_validation(failures):
+    """--level 的契约是 1/2/3；非法值与缺参都必须是用法错误（退出码 2）。
+
+    README 与申报书写明「2 = 用法错误」，同族的 --rr 也已按此返回；
+    此前 --level 0/9/abc 与缺参被静默吞掉并生成映像。
+    """
+    tmp = tempfile.mkdtemp(prefix="mooniso-level-")
+    try:
+        rootfs = os.path.join(tmp, "rootfs")
+        os.makedirs(rootfs)
+        with open(os.path.join(rootfs, "hello.txt"), "wb") as f:
+            f.write(b"hello\n")
+        for bad in ("0", "9", "abc"):
+            out = os.path.join(tmp, "bad-%s.iso" % bad)
+            proc = subprocess.run(
+                ["moon", "run", "--target", TARGET, "cmd/main", "--",
+                 "create", out, rootfs, "--level", bad],
+                cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace",
+            )
+            if proc.returncode != 2 or not proc.stdout.startswith("ERROR\t--level"):
+                failures.append(
+                    "--level %s 应返回 2 且报用法错误，实际 %d / %r"
+                    % (bad, proc.returncode, proc.stdout.strip()[:80])
+                )
+            elif os.path.exists(out):
+                failures.append("--level %s 拒绝后不应生成映像" % bad)
+            else:
+                print("ok   --level %s 被拒绝（退出码 2）" % bad)
+
+        out = os.path.join(tmp, "missing.iso")
+        proc = subprocess.run(
+            ["moon", "run", "--target", TARGET, "cmd/main", "--",
+             "create", out, rootfs, "--level"],
+            cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace",
+        )
+        if proc.returncode != 2 or not proc.stdout.startswith("ERROR\t--level"):
+            failures.append(
+                "--level 缺参应返回 2 且报用法错误，实际 %d / %r"
+                % (proc.returncode, proc.stdout.strip()[:80])
+            )
+        else:
+            print("ok   --level 缺参被拒绝（退出码 2）")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def check_boot_info_table(failures):
     """--boot-info-table 后，启动映像偏移 8 起应是 56 字节引导参数，且校验和为 0。"""
     import struct
@@ -314,6 +360,7 @@ def main():
     check_outputs(failures)
     check_extract(failures)
     check_error_paths(failures)
+    check_level_validation(failures)
     check_boot_info_table(failures)
     check_exit_codes(failures)
     check_extract_tolerance(failures)

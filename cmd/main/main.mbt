@@ -467,11 +467,18 @@ fn run_cli(args : Array[String]) -> Int32 {
         if args[i] == "--link" && i + 1 < args.length() {
           links.push(args[i + 1])
         }
-        if args[i] == "--level" && i + 1 < args.length() {
+        if args[i] == "--level" {
+          if i + 1 >= args.length() {
+            println("ERROR\t--level 只接受 1、2 或 3\t[USAGE]")
+            return 2
+          }
           let parsed = Some(@string.parse_int(args[i + 1])) catch { _ => None }
           match parsed {
             Some(level) if level >= 1 && level <= 3 => name_level = level
-            _ => ()
+            _ => {
+              println("ERROR\t--level 只接受 1、2 或 3\t[USAGE]")
+              return 2
+            }
           }
         }
         if args[i] == "--boot-info-table" {

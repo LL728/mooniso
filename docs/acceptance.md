@@ -79,7 +79,8 @@ create 发布物（`docs/usage-examples.md`）：
 
 因此 rc1 证据以 CI（Ubuntu）为准：`.github/workflows/ci.yml` 三个作业在安装后各跑一次
 `moon version --all`（`be3c73c` 加入），日志可独立核对。本机仍可完成 `moon fmt --check`、
-`moon check --deny-warn`、`moon test`（138/138 双后端）与四个对拍脚本，全部通过。
+`moon check --target wasm-gc --deny-warn`、`moon test --target wasm-gc` / `--target js`（139/139 双后端）
+与四个对拍脚本，全部通过。
 
 ## 2026-12-08 新增断言（A26–A30）
 
@@ -91,6 +92,131 @@ create 发布物（`docs/usage-examples.md`）：
 | A29 | 过期数字口径（提交数、0.7.8、行数） | 本轮开始时 `git rev-list --count d8f7dd9`=101、`HEAD`=117（bacfc91），空提交 0；台账提交后 118。`moon view --versions` 列出 0.7.8，registry `yanked:false`，0.7.8 与 0.7.10 包内 51 个代码/包声明文件 SHA256 全同；5,086=4,380+684+22（不含 examples），含 examples 81 行为 5,167 | 2026-12-08 | bacfc91 |
 | A30 | 推送后 HEAD 的 CI 四作业全绿（`eff01c1`） | run [48038253356](https://github.com/LL728/mooniso/actions/runs/48038253356)：代码库自身门禁、单元测试 / js、单元测试 / wasm-gc、独立实现对拍 均 success；两处 `Total tests: 138, passed: 138, failed: 0.`；`moonc v1.0.0-rc2+ca74ebe6d`（≥ 验收下限 rc1）；读取侧 CLI、pycdlib 读写、UDF 边界及 wasm-gc 复跑均 `ALL PASS`，`ALL PASS (6 directories)` 两次；内核挂载读写两段 `ALL PASS`；本地同一提交 fmt/check/build/test 双后端 + 四对拍 exit 0 后推送 | 2026-12-08 | eff01c1 |
 
+## 2026-12-08 新增断言（A31–A35）
+
+| 编号 | 断言 | 证据（命令 / 输出） | 日期 | 提交 |
+|---|---|---|---|---|
+| A31 | `--level` 非法值 0/9/abc 与缺参均为用法错误（exit 2），不生成映像 | `moon run --target wasm-gc cmd/main -- create <out> examples/release_demo/src --level 0` → `ERROR\t--level 只接受 1、2 或 3\t[USAGE]`，exit 2，`exists=False`；9/abc/缺参同；`cli_expectations.py` 新增四条后 js 与 wasm-gc 均 `ALL PASS` | 2026-12-08 | 本轮 |
+| A32 | 真实发行版 Alpine virt 3.20.3 全流程可读，119 文件与 pycdlib 逐文件 SHA256 全同 | 官方 URL/SHA256/63,963,136 B；`info` exit 0、`ls` 4 项、`tree` 119 文件 8 目录、`cat` 正文、`verify` `OK`、`extract-all` 119；`real_iso.py` → `compared=119 mismatched=0`、`ALL PASS`。El Torito UEFI section header 曾暴露读侧过度校验，已修 parser 并按规范补回归测试 | 2026-12-08 | 本轮 |
+| A33 | 仓库根有第三方组件与许可清单，README 可定位；申报包当前仍只有 LICENSE | `THIRD_PARTY_NOTICES.md` 四节（pycdlib LGPL-2.1 / Linux isofs GPL-2.0 / libarchive BSD-2-Clause / Windows CDFS 专有）；`README.md:204` 链接；`moon.mod` 的 `license` 字段未改 | 2026-12-08 | 本轮 |
+| A34 | `udf.iso` 自述改为产物真实版本 UDF 1.02/NSR02 | `NSR02` 3 次、`NSR03` 0 次；pycdlib 仅接受 `udf="2.60"` 入参但源码固定 `udf_nsr.new(2)`；docstring、build 注释、`tools/corpus/README.md` 已改 | 2026-12-08 | 本轮 |
+| A35 | Web 场景口径在 README 演示节与 S2 完全一致，不声称浏览器 DOM 可用 | `README.md:170` 与本文 S2 边界段同一句：wasm-gc 库/CLI，不含浏览器 DOM；浏览器需先实现 moonrun 私有 FS 宿主 ABI；无 DOM 截图 | 2026-12-08 | 本轮 |
+
+### A31 `--level` 契约修复
+
+修改点 `cmd/main/main.mbt:470-482`：`--level` 缺参先报用法错误并 `return 2`；解析失败或越界走同一分支，不再 `_ => ()` 静默吞掉。修复后实测：
+
+```text
+$ moon run --target wasm-gc cmd/main -- create %TEMP%\level-acceptance\level-0.iso examples/release_demo/src --level 0
+ERROR	--level 只接受 1、2 或 3	[USAGE]
+exit=2 exists=False
+# --level 9 / abc / 缺参：同一行 ERROR，exit=2，exists=False
+# --level 1 / 2 / 3：exit=0，正常生成映像
+```
+
+`tools/oracle/cli_expectations.py` 的 `check_level_validation()` 锁四条用例；两条后端均通过：
+
+```text
+ok   --level 0 被拒绝（退出码 2）
+ok   --level 9 被拒绝（退出码 2）
+ok   --level abc 被拒绝（退出码 2）
+ok   --level 缺参被拒绝（退出码 2）
+ALL PASS
+```
+
+### A32 真实发行版 ISO 与 El Torito 真实缺陷
+
+来源与固定校验值：
+
+```text
+URL    https://dl-cdn.alpinelinux.org/alpine/v3.20/releases/x86_64/alpine-virt-3.20.3-x86_64.iso
+SHA256 81df854fbd7327d293c726b1eeeb82061d3bc8f5a86a6f77eea720f6be372261
+SIZE   63,963,136 bytes
+```
+
+映像不进 git（tracked 文件从 106 增至 108，只多 `THIRD_PARTY_NOTICES.md` 与 `tools/oracle/real_iso.py` 两个文本文件；最大 tracked 文件不变，ISO 二进制不入库）；CI 在「真实发行版 ISO」步骤下载并用 `sha256sum -c` 校验后执行 `python3 tools/oracle/real_iso.py "$ISO" --target wasm-gc`。本机用清华镜像下载，哈希与官方一致。实测输出：
+
+```text
+target=wasm-gc
+ok   ISO SHA256=81df854fbd7327d293c726b1eeeb82061d3bc8f5a86a6f77eea720f6be372261 size=63963136
+ok   info volume_id=alpine-virt 3.20.3 x86_64 bootable=true
+ok   ls / 4 项: .alpine-release, apks, boot, efi
+ok   tree files=119 dirs=8
+ok   cat /.alpine-release = 'alpine-virt-3.20.3 240618'
+ok   verify files=119 directories=9 OK
+ok   extract-all 119 files, 0 failed
+ok   pycdlib 逐文件 SHA256: compared=119 mismatched=0 symlinks_skipped=0
+ALL PASS
+```
+
+初次读取时 `info` 在打印卷几何后报 `ERROR bad volume descriptor (61330) [E119_DESCRIPTOR]`，`verify` 报 `PROBLEM El Torito 启动目录校验失败`。定位为 `impl/eltorito.mbt` 把 Section Header 当成 32 字节 Validation Entry，强制 16 个小端字之和为 0；Alpine 的 UEFI section header 为 `91 ef 01 00` + 28 个零字节，按 El Torito 1.0 §2.3/EDK2 `ELTORITO_CATALOG::Section`，Section Header 的 4..31 是 28 字节 ID 字符串，本来就没有 checksum/55 AA 字段。已删掉该过度校验，并修正写侧同族问题（0x90=后面还有 header、0x91=最后一个；不向 ID 区写 55 AA/checksum），新增 `impl/eltorito_sections_wbtest.mbt` 回归用例。没有为通过断言放宽 pycdlib 逐文件哈希比对。
+
+### A33 第三方组件清单
+
+新建 `THIRD_PARTY_NOTICES.md`，逐条记录 pycdlib（LGPL-2.1，测试期 oracle，不随包分发、不链接、不改源码）、Linux kernel isofs（GPL-2.0，仅 CI 挂载）、libarchive（BSD-2-Clause，仅手工观察）、Windows CDFS（专有，仅手工观察）。`README.md` 的「来源与许可」段末已加：
+
+```text
+第三方组件清单与许可：见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+```
+
+`moon.mod` 的 `license` 字段保持 `Apache-2.0` 未动；当前已发布 0.7.10 包内仍只有 `LICENSE`，本文为仓库侧新增、下次发布随包进入。
+
+### A34 UDF 自述修正
+
+pycdlib 实测：`PyCdlib().new(udf="1.02"/"2.00"/"2.01")` 全部抛 `PyCdlibInvalidInput: UDF value must be empty (no UDF), or 2.60`；`udf="2.60"` 虽被接受，但 `pycdlib/pycdlib.py:4331` 固定 `self.udf_nsr.new(2)`，产物写 NSR02。`tools/corpus/udf.iso` 字节扫描：
+
+```text
+size=565248
+NSR02=3  NSR03=0  BEA01=1  TEA01=1
+```
+
+`tools/fixtures/udf_corpus.py` 的 docstring 与 `build()` 注释、`tools/corpus/README.md` 的 `udf.iso` 行均已改为「ISO 9660 + UDF 1.02 双格式（pycdlib 只接受 `udf="2.60"` 入参，实际写 NSR02）」。没有新增 2.60 负例：`tools/oracle/udf_bounds.py` 的 metadata/virtual/sparable 三例已覆盖 2.50+ 不支持布局的拒绝路径，现有正向样本不需要 NSR03。
+
+### A35 Web 场景口径
+
+`README.md` 演示节（第 170 行）与本文 S2 边界段使用同一句原文：
+
+```text
+口径：Web 场景指 wasm-gc 目标下的库/CLI 调用，不含浏览器 DOM 内运行；浏览器运行需先实现 moonrun 的私有文件系统宿主 ABI。
+```
+
+未写「浏览器可用」，未新增或伪造 DOM 截图。
+
+### 本轮收尾门禁
+
+```text
+$ moon fmt --check
+Finished. moon: no work to do   # 冷启动会显示 ran N tasks；exit=0
+
+$ moon check --target wasm-gc --deny-warn
+Finished. moon: no work to do   # 冷启动会显示 ran N tasks；exit=0
+
+$ moon build --target wasm-gc
+Finished. moon: no work to do
+Artifacts: LL728/mooniso/cmd/main wasm-gc ...\main.wasm
+exit=0
+
+$ moon test --target wasm-gc
+Total tests: 139, passed: 139, failed: 0.  exit=0
+
+$ moon test --target js
+Total tests: 139, passed: 139, failed: 0.  exit=0
+
+$ python tools/oracle/cli_expectations.py [--target wasm-gc]
+ALL PASS  exit=0（两后端）
+
+$ python tools/oracle/pycdlib_read.py [--target wasm-gc]
+ALL PASS (6 directories)  exit=0（两后端）
+
+$ python tools/oracle/pycdlib_write.py [--target wasm-gc]
+ALL PASS  exit=0（两后端）
+
+$ python tools/oracle/udf_bounds.py [--target wasm-gc]
+ALL PASS  exit=0（两后端）
+```
+
+真实 ISO 对拍另见 A32（`real_iso.py` 的 `ALL PASS`）；上述命令与输出均为本轮工作树实测。
+
 ### S1–S4 四场景最小路径
 
 S1 CI 自检（本机，Windows，无需 root）：
@@ -98,7 +224,7 @@ S1 CI 自检（本机，Windows，无需 root）：
 ```text
 $ moon test --target wasm-gc
 host_bytes=41046
-Total tests: 138, passed: 138, failed: 0.
+Total tests: 139, passed: 139, failed: 0.
 ```
 
 同日四个对拍脚本 exit 0：
@@ -121,7 +247,7 @@ $ moonrun _build/wasm-gc/debug/build/cmd/main/main.wasm -- cat tools/corpus/joli
 joliet fixture
 ```
 
-边界：`main.wasm` 的导入段 27 项中 25 项来自 `__moonbit_fs_unstable`（2026-12-08 用脚本解析导入段实测：`imports_total=27`、`fs_unstable=25`），是 moonrun 的私有文件系统宿主 ABI，不是 WASI。浏览器 DOM 内运行需先实现这套带 GC 对象协议的宿主函数，本台账不把 wasm-gc CLI 当成浏览器证据，也不提供 DOM 截图。
+边界：`main.wasm` 的导入段 27 项中 25 项来自 `__moonbit_fs_unstable`（2026-12-08 用脚本解析导入段实测：`imports_total=27`、`fs_unstable=25`），是 moonrun 的私有文件系统宿主 ABI，不是 WASI。浏览器 DOM 内运行需先实现这套带 GC 对象协议的宿主函数，本台账不把 wasm-gc CLI 当成浏览器证据，也不提供 DOM 截图。口径：Web 场景指 wasm-gc 目标下的库/CLI 调用，不含浏览器 DOM 内运行；浏览器运行需先实现 moonrun 的私有文件系统宿主 ABI。
 
 S3 发布物制作（BIOS + UEFI 双启动 + boot info table）：
 
