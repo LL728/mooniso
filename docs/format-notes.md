@@ -28,3 +28,37 @@
   `error: unexpected argument '--target' found`，exit 2；`fmt` 子命令不接受 `--target`。
   CI 用 `moon fmt --check`（`.github/workflows/ci.yml:39`），本地照此执行；`--target` 只用于
   `check` / `build` / `test`。
+- `gh` 不在 PATH，安装位置是 `E:\gh\bin\gh.exe`（`gh version 2.101.0 (2026-09-15)`，
+  `gh auth status` → `Logged in to github.com account LL728`）。`gh` 命令找不到不等于不可用，
+  用完整路径调用；查 CI 结论：
+  `E:\gh\bin\gh.exe run list --repo LL728/mooniso --limit 3`。
+
+## git push 连不上 GitHub（解析到非官方地址）
+
+2026-12-07 本机实测：`git push` 两次都报
+`fatal: unable to access 'https://github.com/LL728/mooniso.git/': Failed to connect to github.com:443`。
+原因是当时 `github.com` 解析到非 GitHub 官方接入段的地址，不是证书问题、也不是「网络全断」。
+
+诊断三步（都在失败现场跑，别先猜）：
+
+1. `nslookup github.com` —— 2026-12-07 解析到 `20.6.7.17`（换 `223.5.5.5` 查是 `57.155.223.240`），
+   都不是官方段（`140.82.x` / `20.205.x`）。同一时刻 `Test-NetConnection github.com -Port 443`
+   返回 `False`，而 `140.82.121.4`、`api.github.com`、`ssh.github.com` 的 443 均为 `True`。
+2. `curl.exe -I --max-time 20 https://140.82.121.4` —— exit 60，
+   `schannel: SNI or certificate check failed: SEC_E_WRONG_PRINCIPAL`。这是用 IP 直连时证书名
+   不匹配的**预期结果**，恰说明链路可达；退出码 28（超时）才是链路问题。
+3. `git -c http.curloptResolve=github.com:443:140.82.121.4 ls-remote origin` —— 能列出
+   `refs/heads/master` 即证明只是解析问题。
+
+单次绕过（只影响这一条命令，不落盘）：
+
+```bash
+git -c http.curloptResolve=github.com:443:140.82.121.4 push origin master
+```
+
+三条禁令：不改 hosts；不关 `http.sslVerify`（证书是好的，问题在解析）；不把 IP 写进
+`.git/config`——IP 会变，写死之后下次故障更难排查。
+
+该故障是间歇性的，不是永久封禁：2026-12-08 复测时 `20.6.7.17:443` 与 `57.155.223.240:443`
+都变成可达、`curl -I https://github.com` 也 exit 0。所以一次 push 失败不要归因为「网络全断」
+而放弃，先按上面三步判断，能 `ls-remote` 就继续用单次绕过推送。
