@@ -86,7 +86,7 @@ create 发布物（`docs/usage-examples.md`）：
 
 | 编号 | 断言 | 证据（命令 / 输出） | 日期 | 提交 |
 |---|---|---|---|---|
-| A26 | 四个使用场景各有一条评审可自跑的最小路径 | 见下节 S1–S4b。S1 `Total tests: 138, passed: 138, failed: 0.`；S2 直接 moonrun `main.wasm` 得 `Hello.txt file 15`、`joliet fixture`；S3 产物 75,776 B、`boot_platform=0`；S4 `llo`；S4b `declared_total=17179869184`、`Truncated`。浏览器 DOM 不在覆盖范围，见 S2 边界说明 | 2026-12-08 | bacfc91 |
+| A26 | 四个使用场景各有一条评审可自跑的最小路径 | 见下节 S1–S4b。S1 当前 `Total tests: 139, passed: 139, failed: 0.`（A26 落账时 138；加入 `eltorito_sections_wbtest` 后为 139）；S2 直接 moonrun `main.wasm` 得 `Hello.txt file 15`、`joliet fixture`；S3 产物 75,776 B、`boot_platform=0`；S4 `llo`；S4b `declared_total=17179869184`、`Truncated`。浏览器 DOM 不在覆盖范围，见 S2 边界说明 | 2026-12-08 | bacfc91 |
 | A27 | 本轮开始时 HEAD 的 workflow_dispatch 四作业全绿 | run [48034870024](https://github.com/LL728/mooniso/actions/runs/48034870024)：代码库自身门禁、单元测试 / js、单元测试 / wasm-gc、独立实现对拍 均 success；两处 `Total tests: 138, passed: 138, failed: 0.`；内核挂载读写各一次 `ALL PASS`；pycdlib `ALL PASS (6 directories)` 两次 | 2026-12-08 | bacfc91 |
 | A28 | `moon search iso9660` / `udf` 当日复跑 | 两条命令均 `1 module found`，唯一命中 `LL728/mooniso@0.7.10 (256 downloads)`；无其他模块。原文「11-20 复跑」的时点由此刷新 | 2026-12-08 | bacfc91 |
 | A29 | 过期数字口径（提交数、0.7.8、行数） | 本轮开始时 `git rev-list --count d8f7dd9`=101、`HEAD`=117（bacfc91），空提交 0；台账提交后 118。`moon view --versions` 列出 0.7.8，registry `yanked:false`，0.7.8 与 0.7.10 包内 51 个代码/包声明文件 SHA256 全同；5,086=4,380+684+22（不含 examples），含 examples 81 行为 5,167 | 2026-12-08 | bacfc91 |
