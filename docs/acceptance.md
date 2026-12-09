@@ -86,7 +86,7 @@ create 发布物（`docs/usage-examples.md`）：
 
 | 编号 | 断言 | 证据（命令 / 输出） | 日期 | 提交 |
 |---|---|---|---|---|
-| A26 | 四个使用场景各有一条评审可自跑的最小路径 | 见下节 S1–S4b。S1 当前 `Total tests: 149, passed: 149, failed: 0.`（A26 落账时 138；加入 `eltorito_sections_wbtest` 后为 139；本轮新增 10 条目录容量/verify/损坏记录用例后为 149）；S2 直接 moonrun `main.wasm` 得 `Hello.txt file 15`、`joliet fixture`；S3 产物 75,776 B、`boot_platform=0`；S4 `llo`；S4b `declared_total=17179869184`、`Truncated`。浏览器 DOM 不在覆盖范围，见 S2 边界说明 | 2026-12-08 | bacfc91 |
+| A26 | 四个使用场景各有一条评审可自跑的最小路径 | 见下节 S1–S4b。S1 当时 `Total tests: 139, passed: 139, failed: 0.`（A26 落账时 138；加入 `eltorito_sections_wbtest` 后为 139；当前 149 见 A37a）；S2 直接 moonrun `main.wasm` 得 `Hello.txt file 15`、`joliet fixture`；S3 产物 75,776 B、`boot_platform=0`；S4 `llo`；S4b `declared_total=17179869184`、`Truncated`。浏览器 DOM 不在覆盖范围，见 S2 边界说明 | 2026-12-08 | bacfc91 |
 | A27 | 本轮开始时 HEAD 的 workflow_dispatch 四作业全绿 | run [48034870024](https://github.com/LL728/mooniso/actions/runs/48034870024)：代码库自身门禁、单元测试 / js、单元测试 / wasm-gc、独立实现对拍 均 success；两处 `Total tests: 138, passed: 138, failed: 0.`；内核挂载读写各一次 `ALL PASS`；pycdlib `ALL PASS (6 directories)` 两次 | 2026-12-08 | bacfc91 |
 | A28 | `moon search iso9660` / `udf` 当日复跑 | 两条命令均 `1 module found`，唯一命中 `LL728/mooniso@0.7.10 (256 downloads)`；无其他模块。原文「11-20 复跑」的时点由此刷新 | 2026-12-08 | bacfc91 |
 | A29 | 过期数字口径（提交数、0.7.8、行数） | 本轮开始时 `git rev-list --count d8f7dd9`=101、`HEAD`=117（bacfc91），空提交 0；台账提交后 118。`moon view --versions` 列出 0.7.8，registry `yanked:false`，0.7.8 与 0.7.10 包内 51 个代码/包声明文件 SHA256 全同；5,086=4,380+684+22（不含 examples），含 examples 81 行为 5,167；0.7.11 复测（2026-12-09，`wc -l` 口径）：库 5,286=4,573+691+22，测试 3,103（36 个 `impl/*wbtest.mbt`），不含 examples。旧值→新值原因：新增 3 个回归测试文件 169 行、`tree.mbt`/`write_e119.mbt` 增加边界检查与注释、`moon fmt` 换行差异；旧测试文件数 33，新 36 | 2026-12-08 | bacfc91 |
@@ -250,11 +250,11 @@ ALL PASS
 
 | 编号 | 断言 | 证据（命令 / 输出） | 日期 | 提交 |
 |---|---|---|---|---|
-| A37a | 写侧单目录多文件不丢条目（Rock Ridge 开/关） | `root keeps 20/50/300 files with Rock Ridge`、`root keeps 20/50/300 files without Rock Ridge`、`subdirectory keeps 25 files with Rock Ridge` 共 7 条用例覆盖根目录与子目录、RR 开/关；`moon test --target wasm-gc` → `Total tests: 149, passed: 149, failed: 0`；CLI 300 文件 `create` 后 `ls` 300 行、`verify` → `files=300` / `OK` / exit 0；修复前 20 文件默认 RR 的旧映像 `ls` 仅 16、`verify` 报 `files=16` | 2026-12-09 | 本轮待提交 |
-| A37b | `verify` 检出目录声明尺寸不足 / 尾部非零 | 旧 20 文件映像 `verify` → `PROBLEM 主卷与 Joliet 卷的根目录条目数不一致（16 vs 20）`，exit 1；修复后的 20 文件映像 `verify` → `files=20` / `OK`，exit 0；`validate detects a record crossing the declared directory end`（无 Joliet，PVD 声明 1024）也报 `目录声明大小` | 2026-12-09 | 本轮待提交 |
-| A37c | 读取侧损坏目录记录长度不再静默返回空 | `ls <len255.iso> /` → `ERROR bad volume descriptor (255) [E119-DESCRIPTOR]`，exit 1；`list_dir rejects a directory record length beyond the sector` 用例断言 `BadDescriptor`；`cli_expectations.py` 新增 `ls` 损坏目录记录退出码 1 断言 | 2026-12-09 | 本轮待提交 |
-| A37d | 外部实现能看到 300 文件目录的全部内容 | `pycdlib_write.py` 新增 300 文件用例：`external_count=300`、`mismatched=0`；js 与 wasm-gc 两后端均 `ALL PASS`；脚本每次生成映像后由 pycdlib 逐文件读取并与源字节比对 | 2026-12-09 | 本轮待提交 |
-| A37e | CI 内核第三判据覆盖单目录 300 文件、默认 Rock Ridge | `.github/workflows/ci.yml` 新增「内核挂载 —— 单目录 300 文件（Rock Ridge 开启）」：生成 300 文件 → `create` → Linux `mount -t iso9660` → `find` 计数 300 → 逐文件 `cmp`；本机无 Linux 内核挂载条件，待 CI 实跑 | 2026-12-09 | 本轮待提交 |
+| A37a | 写侧单目录多文件不丢条目（Rock Ridge 开/关） | `root keeps 20/50/300 files with Rock Ridge`、`root keeps 20/50/300 files without Rock Ridge`、`subdirectory keeps 25 files with Rock Ridge` 共 7 条用例覆盖根目录与子目录、RR 开/关；`moon test --target wasm-gc` → `Total tests: 149, passed: 149, failed: 0`；CLI 300 文件 `create` 后 `ls` 300 行、`verify` → `files=300` / `OK` / exit 0；修复前 20 文件默认 RR 的旧映像 `ls` 仅 16、`verify` 报 `files=16` | 2026-12-09 | 7552646 |
+| A37b | `verify` 检出目录声明尺寸不足 / 尾部非零 | 旧 20 文件映像 `verify` → `PROBLEM 主卷与 Joliet 卷的根目录条目数不一致（16 vs 20）`，exit 1；修复后的 20 文件映像 `verify` → `files=20` / `OK`，exit 0；`validate detects a record crossing the declared directory end`（无 Joliet，PVD 声明 1024）也报 `目录声明大小` | 2026-12-09 | 7552646 |
+| A37c | 读取侧损坏目录记录长度不再静默返回空 | `ls <len255.iso> /` → `ERROR bad volume descriptor (255) [E119-DESCRIPTOR]`，exit 1；`list_dir rejects a directory record length beyond the sector` 用例断言 `BadDescriptor`；`cli_expectations.py` 新增 `ls` 损坏目录记录退出码 1 断言 | 2026-12-09 | 7552646 |
+| A37d | 外部实现能看到 300 文件目录的全部内容 | `pycdlib_write.py` 新增 300 文件用例：`external_count=300`、`mismatched=0`；js 与 wasm-gc 两后端均 `ALL PASS`；脚本每次生成映像后由 pycdlib 逐文件读取并与源字节比对 | 2026-12-09 | 7552646 |
+| A37e | CI 内核第三判据覆盖单目录 300 文件、默认 Rock Ridge | `.github/workflows/ci.yml` 新增「内核挂载 —— 单目录 300 文件（Rock Ridge 开启）」：生成 300 文件 → `create` → Linux `mount -t iso9660` → `find` 计数 300 → 逐文件 `cmp`；本机无 Linux 内核挂载条件，待 CI 实跑 | 2026-12-09 | 7552646 |
 
 0.7.11 发版材料已准备（`moon.mod`、CHANGELOG、README 安装行），但 `moon publish` 未执行；发布包与 fresh 工程 `moon add LL728/mooniso@0.7.11` 验证尚未进行，等待发布授权。
 
