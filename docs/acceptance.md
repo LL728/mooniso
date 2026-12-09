@@ -217,6 +217,35 @@ ALL PASS  exit=0（两后端）
 
 真实 ISO 对拍另见 A32（`real_iso.py` 的 `ALL PASS`）；上述命令与输出均为本轮工作树实测。
 
+## 2026-12-09 推送后 CI 复核（A36）
+
+| 编号 | 断言 | 证据（命令 / 输出） | 日期 | 提交 |
+|---|---|---|---|---|
+| A36 | 推送 `a437d1f` 后 CI 四作业全绿；新增真实发行版 ISO 步骤首次在 GitHub runner 上实跑 success | run [48227946883](https://github.com/LL728/mooniso/actions/runs/48227946883)，headSha `a437d1f68726465461441103084ebceee96bd1b7`，04:22:09Z–04:27:14Z；`代码库自身门禁` / `单元测试 / wasm-gc` / `单元测试 / js` / `独立实现对拍` 全部 success；真实 ISO 步骤 04:22:38Z–04:27:09Z success；`sha256sum -c` → `OK`，下载 61.00M（318 MB/s）；`real_iso.py` → `ALL PASS`（info、ls 4 项、tree 119/8、cat、verify 119/9、extract-all 119、pycdlib `compared=119 mismatched=0`）；两测试作业各 `Total tests: 139, passed: 139, failed: 0.`；四个对拍脚本双后端及内核挂载两段均 `ALL PASS` | 2026-12-09 | a437d1f |
+
+```text
+$ gh run view 48227946883 --repo LL728/mooniso --json status,conclusion,jobs
+status=completed  conclusion=success
+代码库自身门禁        success
+单元测试 / wasm-gc    success  139/139
+单元测试 / js         success  139/139
+独立实现对拍          success
+
+# 真实 ISO 步骤（第 18 步）日志摘录
+/tmp/alpine-virt-3.20.3-x86_64.iso: OK
+ok   ISO SHA256=81df854fbd7327d293c726b1eeeb82061d3bc8f5a86a6f77eea720f6be372261 size=63963136
+ok   info volume_id=alpine-virt 3.20.3 x86_64 bootable=true
+ok   ls / 4 项: .alpine-release, apks, boot, efi
+ok   tree files=119 dirs=8
+ok   cat /.alpine-release = 'alpine-virt-3.20.3 240618'
+ok   verify files=119 directories=9 OK
+ok   extract-all 119 files, 0 failed
+ok   pycdlib 逐文件 SHA256: compared=119 mismatched=0 symlinks_skipped=0
+ALL PASS
+```
+
+这是新增「真实发行版 ISO」步骤第一次在 GitHub runner 上执行；`dl-cdn.alpinelinux.org` 在 runner 上可达，下载耗时约 0.2 秒（318 MB/s），脚本部分约 4 分 31 秒。未删除或弱化该步骤。
+
 ### S1–S4 四场景最小路径
 
 S1 CI 自检（本机，Windows，无需 root）：
