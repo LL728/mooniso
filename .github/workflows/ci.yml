@@ -179,7 +179,10 @@ jobs:
           moon run --target wasm-gc cmd/main -- create /tmp/mooniso-many.iso /tmp/mooniso-many-src
           sudo mount -o loop,ro,map=off -t iso9660 /tmp/mooniso-many.iso /mnt/mooniso-many
           test "$(find /mnt/mooniso-many -maxdepth 1 -type f | wc -l)" -eq 300
+          # map=off 关闭了内核把 ISO 名转小写的行为，所以挂载后看到的是 ISO 层原名
+          # （F000.TXT;1 去版本号后为 F000.TXT）。按小写 f000.txt 查找必然找不到。
           for i in $(seq -w 0 299); do
-            printf 'payload-%s' "$i" | cmp - "/mnt/mooniso-many/f$i.txt"
+            UP=$(printf 'F%s' "$i")
+            printf 'payload-%s' "$i" | cmp - "/mnt/mooniso-many/$UP.TXT"
           done
           sudo umount /mnt/mooniso-many
