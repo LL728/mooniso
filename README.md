@@ -132,10 +132,11 @@ python tools/oracle/udf_bounds.py                # UDF 版本边界：元数据/
 ### 三行复现（2026-12-09 本机实测）
 
 ```bash
-# ① 任意空工程：安装已发布版本。0.7.11 已准备，发布后使用。
+# ① 任意空工程：安装当前已发布版本 0.7.10。
+#    0.7.11 已准备，执行 `moon publish` 后才可用 `moon add LL728/mooniso@0.7.11`。
 #    0.7.9 含 2026-12-04 的 UDF 空洞修复 c19cb17；0.7.7 及更早的发布包早于该提交。
-moon add LL728/mooniso@0.7.11
-# 发布后本机输出应为：Using cached LL728/mooniso@0.7.11 / Using cached moonbitlang/x@0.5.7
+moon add LL728/mooniso@0.7.10
+# 本机输出应为：Using cached LL728/mooniso@0.7.10 / Using cached moonbitlang/x@0.5.7
 
 # ② 仓库根目录：单测（--target js 本机同为 149/149）
 moon test --target wasm-gc
