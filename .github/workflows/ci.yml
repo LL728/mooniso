@@ -169,7 +169,10 @@ jobs:
       # 目录占位 extent 若仍按无 RR 记录计算，挂载后条目数会少于 300。
       - name: 内核挂载 —— 单目录 300 文件（Rock Ridge 开启）
         run: |
-          sudo mkdir -p /mnt/mooniso-many /tmp/mooniso-many-src
+          # 源目录必须由当前用户创建：sudo mkdir 会把目录建成 root 所有，
+          # 随后非 sudo 的 printf 写入会 Permission denied（run 48337779243 已撞到）。
+          mkdir -p /tmp/mooniso-many-src
+          sudo mkdir -p /mnt/mooniso-many
           for i in $(seq -w 0 299); do
             printf 'payload-%s' "$i" > "/tmp/mooniso-many-src/f$i.txt"
           done
