@@ -191,6 +191,35 @@ fn IsoImage::read_directory(
 }
 
 ///|
+/// 检查 SUSP 系统使用区能否被完整消费：每条条目的长度必须落在区内，
+/// 遇到 0 长度后剩余字节必须全为零。长度被撑大的记录会把下一条目录
+/// 记录吞进系统使用区，尾部会出现非零字节，这里据此拒绝。
+fn susp_area_complete(area : Bytes) -> Bool {
+  let mut i = 0
+  while i < area.length() {
+    if area.length() - i < 4 {
+      return all_zero_from(area, i)
+    }
+    let len = area[i + 2].to_uint().reinterpret_as_int()
+    if len < 4 || i + len > area.length() {
+      return all_zero_from(area, i)
+    }
+    i = i + len
+  }
+  true
+}
+
+///|
+fn all_zero_from(area : Bytes, start : Int32) -> Bool {
+  for i = start; i < area.length(); i = i + 1 {
+    if area[i].to_uint().reinterpret_as_int() != 0 {
+      return false
+    }
+  }
+  true
+}
+
+///|
 /// 读取目录数据；`joliet` 为真时按 UCS-2 解码名字。
 fn IsoImage::read_directory_in(
   self : IsoImage,
@@ -212,6 +241,51 @@ fn IsoImage::read_directory_in(
   reader.seek(start)
   let out : Array[DirectoryRecord] = []
   while reader.position() < end {
+    let record_start = reader.position()
+    let sector_remaining = self.block_size - record_start % self.block_size
+    let len_byte = reader.read_u8().reinterpret_as_int()
+    reader.seek(record_start)
+    if len_byte == 0 {
+      // 填充：跳到下一个扇区边界
+      let next = (reader.position() / self.block_size + 1) * self.block_size
+      reader.seek(if next > end { end } else { next })
+      continue
+    }
+    // 记录长度至少能容纳固定字段与文件标识符，且不能跨出本扇区。
+    // 只靠 parse_directory_record_in 的 len<34 检查会放过 255 这类
+    // 「长度本身在范围内、但把后续记录吞掉」的损坏。
+    if len_byte < 34 || len_byte > sector_remaining {
+      raise BadDescriptor(len_byte)
+    }
+    let file_id_len = self.data[record_start + 32]
+      .to_uint()
+      .reinterpret_as_int()
+    let base_len = 33 + file_id_len + (if file_id_len % 2 == 0 { 1 } else { 0 })
+    if len_byte < base_len {
+      raise BadDescriptor(len_byte)
+    }
+    // `.` / `..` 在没有 Rock Ridge 时不应带系统使用区；开启 Rock Ridge 时
+    // 由下面的 SUSP 完整性检查负责。
+    if file_id_len == 1 {
+      let name_byte = self.data[record_start + 33]
+        .to_uint()
+        .reinterpret_as_int()
+      if name_byte == 0 || name_byte == 1 {
+        if !rr && len_byte != base_len {
+          raise BadDescriptor(len_byte)
+        }
+      }
+    }
+    if rr && len_byte > base_len {
+      let area = sub_bytes(
+        self.data,
+        record_start + base_len,
+        record_start + len_byte,
+      )
+      if !susp_area_complete(area) {
+        raise BadDescriptor(len_byte)
+      }
+    }
     let (parsed, len) = parse_directory_record_in(reader, joliet)
     let record = parsed
     if len > 0 && rr {
@@ -640,6 +714,96 @@ pub fn IsoImage::path_table(
 }
 
 ///|
+/// 检查目录声明区内的记录是否自洽：记录不能跨扇区，实际记录所需的空间
+/// 不能超过目录记录声明的 data length，声明区尾部必须是全零填充。
+fn IsoImage::directory_layout_problem(
+  self : IsoImage,
+  dir : DirectoryRecord,
+) -> String? raise IsoError {
+  if dir.size <= 0 || dir.size % self.block_size != 0 {
+    return Some(
+      "目录声明大小不是逻辑块大小的整数倍: " + dir.name,
+    )
+  }
+  let start = extent_offset(
+    dir.extent,
+    dir.size,
+    self.block_size,
+    self.data.length(),
+  )
+  let end = start + dir.size
+  let reader = ByteReader::new(self.data)
+  reader.seek(start)
+  let mut pos = start
+  let mut consumed = start
+  while pos < end {
+    reader.seek(pos)
+    let sector_remaining = self.block_size - pos % self.block_size
+    let len = self.data[pos].to_uint().reinterpret_as_int()
+    if len == 0 {
+      let sector_end = pos + sector_remaining
+      for i = pos; i < sector_end; i = i + 1 {
+        if self.data[i].to_uint().reinterpret_as_int() != 0 {
+          return Some("目录声明区尾部存在非零数据: " + dir.name)
+        }
+      }
+      let next = (pos / self.block_size + 1) * self.block_size
+      pos = if next > end { end } else { next }
+      continue
+    }
+    if len < 34 || len > sector_remaining {
+      return Some(
+        "目录记录长度非法（\{len}，本扇区剩余 \{sector_remaining}）: " +
+        dir.name,
+      )
+    }
+    if pos + len > end {
+      return Some("目录声明大小小于实际记录所需: " + dir.name)
+    }
+    let (_, parsed_len) = parse_directory_record_in(reader, false)
+    if parsed_len != len {
+      return Some(
+        "目录记录长度字段与解析结果不一致: " + dir.name,
+      )
+    }
+    pos = pos + len
+    consumed = pos
+  }
+  let needed = ceil_sectors(consumed - start, self.block_size) * self.block_size
+  if needed > dir.size {
+    return Some(
+      "目录声明大小小于实际记录所需（需要 \{needed} 字节，声明 \{dir.size}）: " +
+      dir.name,
+    )
+  }
+  // 记录结束后到声明区末尾之间只允许零填充
+  for i = consumed; i < end; i = i + 1 {
+    if self.data[i].to_uint().reinterpret_as_int() != 0 {
+      return Some("目录声明区尾部存在非零数据: " + dir.name)
+    }
+  }
+  None
+}
+
+///|
+/// 统计目录中的非特殊条目数量（不跟随子目录）。
+fn IsoImage::count_dir_entries(
+  self : IsoImage,
+  dir : DirectoryRecord,
+  joliet : Bool,
+  rr : Bool,
+) -> Int32 raise IsoError {
+  let entries = self.read_directory_in(dir, joliet, rr)
+  let mut count = 0
+  for entry in entries {
+    if !entry.is_special() {
+      count = count + 1
+    }
+  }
+  count
+}
+
+///|
 pub fn IsoImage::validate(self : IsoImage) -> ValidationReport {
   let problems : Array[String] = []
   let mut directories = 0
@@ -664,6 +828,13 @@ pub fn IsoImage::validate(self : IsoImage) -> ValidationReport {
         problems.push("目录记录无法读取: " + dir)
         continue
       }
+    }
+    let layout = self.directory_layout_problem(self.find_record(dir)) catch {
+      _ => Some("目录布局无法读取: " + dir)
+    }
+    match layout {
+      Some(msg) => problems.push(msg)
+      None => ()
     }
     let dot_ok = raw.length() >= 2 &&
       raw[0].name == "\u{0}" &&
@@ -895,6 +1066,22 @@ pub fn IsoImage::validate(self : IsoImage) -> ValidationReport {
       }
     }
     None => ()
+  }
+  // 主卷与 Joliet 卷描述同一棵树；根目录条目数不一致通常意味着其中一份
+  // 目录数据被截断（例如写侧把 Rock Ridge 记录溢出到相邻 Joliet 区）。
+  if self.uses_joliet() {
+    let iso_count = self.count_dir_entries(self.root, false, self.rock_ridge) catch {
+      _ => -1
+    }
+    let joliet_count = match self.joliet_root {
+      Some(root) => self.count_dir_entries(root, true, false) catch { _ => -1 }
+      None => -1
+    }
+    if iso_count >= 0 && joliet_count >= 0 && iso_count != joliet_count {
+      problems.push(
+        "主卷与 Joliet 卷的根目录条目数不一致（\{iso_count} vs \{joliet_count}）",
+      )
+    }
   }
   ValidationReport::{ directories, files, symlinks, total_bytes, problems, }
 }

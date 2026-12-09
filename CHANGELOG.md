@@ -4,6 +4,22 @@
 `git show <hash>` 复核。「代码改动」指 `impl/` 或 `cmd/` 下的库与 CLI 行为变化；只改文档、
 测试、演示资源的版本标为「无（库 / CLI）」。
 
+## 0.7.11 — 2026-12-09（版本提交见 `git log --grep "release: 0.7.11"`）
+
+代码改动：有。修复单目录条目较多时静默丢文件，并补齐 verify / 读取侧的边界检查：
+
+- `fix(write_e119)`：目录占位 extent 改用最终 `self.rock_ridge` 配置生成，并在写盘前断言
+  `data.length()` 不超过已分配的 `ceil_sectors(size)` 区域；Joliet 两遍生成同样做容量断言。
+  此前 Rock Ridge 记录比占位长，后续条目会覆盖相邻 Joliet 目录，PVD 仍声明旧 `root_size`。
+- `fix(validate)`：逐目录检查记录是否跨扇区、实际记录所需是否超过目录声明的 data length，
+  并检查声明区尾部是否全零；主卷与 Joliet 卷根目录条目数不一致也报 PROBLEM。旧版 20 文件
+  默认 Rock Ridge 映像由 `verify` 报 `files=16` + 条目数不一致，退出码 1。
+- `fix(tree)`：读取目录记录时拒绝长度 `< 34`、跨出本扇区或使 SUSP 区无法完整消费的记录，
+  返回 `BadDescriptor`；`ls` 对损坏目录记录不再静默输出空列表。
+- `test`：新增单目录 20/50/300 文件、Rock Ridge 开/关、子目录 25 文件回归用例，以及损坏
+  目录记录长度负例；单测 139 → 149。`pycdlib_write.py` 增加 300 文件逐文件内容对拍。
+- 发布包尚未上传 mooncakes；`moon publish` 需发布授权后执行。
+
 ## 0.7.10 — 2026-12-07（版本提交见 `git log --grep "release: 0.7.10"`）
 
 代码改动：无（库 / CLI）。只改发布包文档：

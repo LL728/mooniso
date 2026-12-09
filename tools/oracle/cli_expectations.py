@@ -277,6 +277,16 @@ def check_exit_codes(failures):
             failures.append("verify 对损坏映像应返回 1，实际 %d" % bad.returncode)
         else:
             print("ok   verify exit code (sound=0, broken=1)")
+        bad_ls = subprocess.run(
+            ["moon", "run", "--target", TARGET, "cmd/main", "--", "ls", broken, "/"],
+            cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace",
+        )
+        if bad_ls.returncode != 1:
+            failures.append(
+                "ls 对损坏目录记录应返回 1，实际 %d" % bad_ls.returncode
+            )
+        else:
+            print("ok   ls 对损坏目录记录返回 1（不再静默空列表）")
     finally:
         shutil.rmtree(tmpdir, ignore_errors=True)
 

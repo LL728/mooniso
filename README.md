@@ -129,17 +129,17 @@ python tools/oracle/pycdlib_write.py             # 写入侧对拍
 python tools/oracle/udf_bounds.py                # UDF 版本边界：元数据/虚拟/Sparable 分区必须被拒绝（--target 同上）
 ```
 
-### 三行复现（2026-12-07 本机实测）
+### 三行复现（2026-12-09 本机实测）
 
 ```bash
-# ① 任意空工程：安装已发布版本。0.7.9 含 2026-12-04 的 UDF 空洞修复 c19cb17；
-#    0.7.7 及更早的发布包早于该提交，复现旧问题时不要用。
-moon add LL728/mooniso@0.7.10
-# 本机输出（缓存命中）：Using cached LL728/mooniso@0.7.10 / Using cached moonbitlang/x@0.5.7
+# ① 任意空工程：安装已发布版本。0.7.11 已准备，发布后使用。
+#    0.7.9 含 2026-12-04 的 UDF 空洞修复 c19cb17；0.7.7 及更早的发布包早于该提交。
+moon add LL728/mooniso@0.7.11
+# 发布后本机输出应为：Using cached LL728/mooniso@0.7.11 / Using cached moonbitlang/x@0.5.7
 
-# ② 仓库根目录：单测（--target js 本机同为 139/139）
+# ② 仓库根目录：单测（--target js 本机同为 149/149）
 moon test --target wasm-gc
-# Total tests: 139, passed: 139, failed: 0.
+# Total tests: 149, passed: 149, failed: 0.
 
 # ③ 仓库根目录：读侧与 pycdlib 基准清单对拍（只读 tools/expected，不要求本机装 pycdlib）
 python tools/oracle/pycdlib_read.py
@@ -205,10 +205,17 @@ python tools/demo/wasm_evidence.py     # wasm-gc 运行记录（txt + png）
 
 ## 版本
 
-完整版本演进（0.3.1 → 0.7.10，含 0.7.x 每项修复的提交号）见 [CHANGELOG.md](CHANGELOG.md)。
+完整版本演进（0.3.1 → 0.7.11，含 0.7.x 每项修复的提交号）见 [CHANGELOG.md](CHANGELOG.md)。
 
-仓库与 mooncakes 均为 `0.7.10`（2026-12-07 发布）。0.7.10 只改文档：包内 README 的安装行
-从 `@0.7.8` 改为 `@0.7.10`；单测数 136→138 已在 0.7.9 完成。0.7.9 与 0.7.10 的代码均与
+仓库为 `0.7.11`（2026-12-09 发版准备，尚未执行 `moon publish`；mooncakes 当前仍为 0.7.10）。
+0.7.11 修单目录条目较多时 Rock Ridge 占位 extent 过小导致的静默丢文件，`verify` 增加目录
+声明尺寸/尾部填充/ISO 与 Joliet 根条目数交叉校验，读取侧对损坏目录记录长度返回
+`BadDescriptor`；单测 139→149。源码规模按原口径复测：库 5,286 行（`impl` 非测试 4,573 +
+`cmd/main` 691 + 根 `facade.mbt` 22），测试 3,103 行（36 个 `impl/*wbtest.mbt`），不含
+`examples`。
+
+0.7.10 为 2026-12-07 发布的文档版本：包内 README 的安装行从 `@0.7.8` 改为 `@0.7.10`；
+单测数 136→138 已在 0.7.9 完成。0.7.9 与 0.7.10 的代码均与
 0.7.8 相同。0.7.8 含 UDF 版本范围收敛、门面/实现分层，以及 5 项
 健壮性修复（32 位偏移回绕、按声明长度分配、目录环、写入侧缓冲区、超长记录）；相对 0.7.7
 另含 c19cb17 的 UDF AD 类型 1 空洞修复（区间偏移错误与静默短读），单测增至 138。

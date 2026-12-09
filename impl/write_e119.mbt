@@ -823,14 +823,16 @@ pub fn IsoBuilder::build(self : IsoBuilder) -> Bytes raise IsoError {
       }
     }
   }
-  // 先按占位 extent 生成一遍，得到每个目录数据块的大小
+  // 先按占位 extent 生成一遍，得到每个目录数据块的大小。
+  // 占位必须带上最终的 Rock Ridge 配置：RR 条目会增加目录记录长度，
+  // 若这里用 rr=false，占位尺寸会小于真实记录，后续写目录时会覆盖相邻区域。
   for d = 0; d < dirs.length(); d = d + 1 {
     let records = build_dir_records(
       d,
       dirs,
       files,
       false,
-      false,
+      self.rock_ridge,
       [],
       self.rr_version,
     )
@@ -920,6 +922,26 @@ pub fn IsoBuilder::build(self : IsoBuilder) -> Bytes raise IsoError {
         build_dir_records(d, dirs, files, true, false, joliet_dirs, 109),
         sector,
       )
+    }
+  }
+  // 真实记录长度必须放得进占位时分配的 extent；超出就报错，
+  // 绝不让目录数据覆盖紧邻的 Joliet 目录或文件区。
+  for d = 0; d < dirs.length(); d = d + 1 {
+    let capacity = ceil_sectors(dirs[d].size, sector) * sector
+    if dirs[d].data.length() > capacity {
+      raise UnsupportedLayout(
+        "iso9660-directory-extent-overflow: " + dirs[d].name,
+      )
+    }
+  }
+  if self.joliet {
+    for d = 0; d < joliet_dirs.length(); d = d + 1 {
+      let capacity = ceil_sectors(joliet_dirs[d].size, sector) * sector
+      if joliet_dirs[d].data.length() > capacity {
+        raise UnsupportedLayout(
+          "iso9660-joliet-directory-extent-overflow: " + joliet_dirs[d].name,
+        )
+      }
     }
   }
   let image = FixedArray::make(total_sectors * sector, b'\x00')

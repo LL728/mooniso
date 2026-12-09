@@ -71,7 +71,7 @@ test "validate reports a directory that lost its dot and dotdot records" {
   let report = image.validate()
   let mut found = false
   for problem in report.problems {
-    if problem.contains(". / ..") {
+    if problem.contains("无法列出目录") || problem.contains(". / ..") {
       found = true
     }
   }

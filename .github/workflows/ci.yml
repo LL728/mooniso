@@ -164,3 +164,19 @@ jobs:
           sudo mount -o loop,ro,map=off /tmp/mooniso-rt/out.iso /mnt/mooniso-rt
           python3 tools/oracle/pycdlib_write.py --verify-mount /mnt/mooniso-rt /tmp/mooniso-rt/src
           sudo umount /mnt/mooniso-rt
+
+      # 单目录 300 文件、默认 Rock Ridge：Linux iso9660 驱动作为第三判据。
+      # 目录占位 extent 若仍按无 RR 记录计算，挂载后条目数会少于 300。
+      - name: 内核挂载 —— 单目录 300 文件（Rock Ridge 开启）
+        run: |
+          sudo mkdir -p /mnt/mooniso-many /tmp/mooniso-many-src
+          for i in $(seq -w 0 299); do
+            printf 'payload-%s' "$i" > "/tmp/mooniso-many-src/f$i.txt"
+          done
+          moon run --target wasm-gc cmd/main -- create /tmp/mooniso-many.iso /tmp/mooniso-many-src
+          sudo mount -o loop,ro,map=off -t iso9660 /tmp/mooniso-many.iso /mnt/mooniso-many
+          test "$(find /mnt/mooniso-many -maxdepth 1 -type f | wc -l)" -eq 300
+          for i in $(seq -w 0 299); do
+            printf 'payload-%s' "$i" | cmp - "/mnt/mooniso-many/f$i.txt"
+          done
+          sudo umount /mnt/mooniso-many

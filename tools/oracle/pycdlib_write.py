@@ -8,6 +8,7 @@
 """
 
 import hashlib
+import io
 import os
 import shutil
 import subprocess
@@ -164,6 +165,59 @@ def check_symlink(failures):
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def check_many_files(failures):
+    """单目录 300 文件：pycdlib 读回数量与逐文件内容都必须完整。"""
+    count = 300
+    tmp = tempfile.mkdtemp(prefix="mooniso-many-")
+    src = os.path.join(tmp, "src")
+    image = os.path.join(tmp, "many.iso")
+    try:
+        os.makedirs(src)
+        expected = {}
+        for i in range(count):
+            name = "f%03d.txt" % i
+            data = ("payload-%03d" % i).encode("ascii")
+            expected[name] = data
+            with open(os.path.join(src, name), "wb") as f:
+                f.write(data)
+        run_cli(["create", image, src])
+        iso = pycdlib.PyCdlib()
+        iso.open(image)
+        try:
+            names = []
+            for child in iso.list_children(joliet_path="/"):
+                name = strip_version(child.file_identifier().decode("utf-16_be"))
+                if name in (".", "..") or child.is_dir():
+                    continue
+                names.append(name)
+            if len(names) != count:
+                failures.append(
+                    "300 文件映像的 pycdlib 条目数不符: got=%d want=%d"
+                    % (len(names), count)
+                )
+            mismatched = []
+            for name, want in expected.items():
+                buf = io.BytesIO()
+                try:
+                    iso.get_file_from_iso_fp(buf, joliet_path="/" + name + ";1")
+                except Exception as exc:  # noqa: BLE001 - 报告具体文件名
+                    mismatched.append("%s: %r" % (name, exc))
+                    continue
+                if buf.getvalue() != want:
+                    mismatched.append("%s: 内容不一致" % name)
+            if mismatched:
+                failures.append(
+                    "300 文件映像内容不一致 %d 个: %s"
+                    % (len(mismatched), mismatched[:5])
+                )
+            if not mismatched and len(names) == count:
+                print("ok   300 个文件经 pycdlib 逐文件读回，数量与内容一致")
+        finally:
+            iso.close()
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def check_bootable(failures):
     """写入侧：生成可启动 ISO，用 pycdlib 校验 El Torito 启动项。"""
     tmp = tempfile.mkdtemp(prefix="mooniso-boot-")
@@ -294,6 +348,7 @@ def main():
             print("ok   pycdlib 读回的目录树一致（%d 个条目）" % len(want))
         check_bootable(failures)
         check_symlink(failures)
+        check_many_files(failures)
         if mount_point:
             compare_mount(failures, mount_point, src)
         # 生成物留在 %TEMP%，方便 --mount-point 调用方挂载前使用
