@@ -183,9 +183,11 @@ jobs:
           # 再用 find 按名字取路径逐字节比对。名字规则变化时这一步仍成立。
           ls /mnt/mooniso-many | head -3
           # 注意：printf 'f%s' "$i" 会把 "000" 当八进制解析成 f0，必须用 %03d 保留宽度。
+          # 挂载后名字带 ISO 版本号后缀（ls 实测为 F000.TXT;1），
+          # 所以按 "fNNN.TXT*" 前缀匹配，不写死 ;1 或大小写。
           for i in $(seq -w 0 299); do
             N=$(printf 'f%03d' "$((10#$i))")
-            P=$(find /mnt/mooniso-many -maxdepth 1 -type f -iname "$N.txt" | head -1)
+            P=$(find /mnt/mooniso-many -maxdepth 1 -type f -iname "$N.txt*" | head -1)
             if [ -z "$P" ]; then
               echo "missing file for $N"
               exit 1
