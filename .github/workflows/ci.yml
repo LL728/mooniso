@@ -182,8 +182,9 @@ jobs:
           # 挂载后的文件名由内核 iso9660 驱动决定，不假定大小写：先打印真实名字，
           # 再用 find 按名字取路径逐字节比对。名字规则变化时这一步仍成立。
           ls /mnt/mooniso-many | head -3
+          # 注意：printf 'f%s' "$i" 会把 "000" 当八进制解析成 f0，必须用 %03d 保留宽度。
           for i in $(seq -w 0 299); do
-            N=$(printf 'f%s' "$i")
+            N=$(printf 'f%03d' "$((10#$i))")
             P=$(find /mnt/mooniso-many -maxdepth 1 -type f -iname "$N.txt" | head -1)
             if [ -z "$P" ]; then
               echo "missing file for $N"
