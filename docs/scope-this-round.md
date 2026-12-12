@@ -10,8 +10,8 @@
 - **本期（0.7.8 → 0.7.13）**：`d8f7dd9..v0.7.13`，发布点 tag `v0.7.13` = 提交 `8af0bde`，
   时间 2026-12-07 22:45:51 +0800 至 2026-12-12 20:26:37 +0800，共 **35** 个提交。
 - **发布点总量**：`git rev-list --count v0.7.13^{}` = **136**（101 + 35）。
-  master 的累计提交数以 `git rev-list --count HEAD` 为准；截至本文采集时为 `24f28ae` /
-  **140**，多出的 4 个提交只改文档、CI 与测试工具，不改实现代码。
+  master 的累计提交数以 `git rev-list --count HEAD` 为准；截至 2026-12-12 采集时为
+  `24f28ae` / **140**，其后的文档与验收记录提交会使该数继续增加，但不改实现代码。
 
 ## 命令与输出
 
@@ -186,5 +186,5 @@ A  tools/oracle/test_inventory.py
 git rev-list --count v0.7.13^{}            # 136
 git rev-list --count d8f7dd9..v0.7.13      # 35
 git diff --stat d8f7dd9..v0.7.13 | tail -1 # 49 files changed, 3924 insertions(+), 503 deletions(-)
-git rev-list --count HEAD                  # 以当前 HEAD 为准（本文写作时 139）
+git rev-list --count HEAD                  # 以当前 HEAD 为准（2026-12-12 采集为 24f28ae / 140）
 ```
