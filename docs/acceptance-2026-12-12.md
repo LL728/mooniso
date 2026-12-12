@@ -704,9 +704,59 @@ conclusion=success  workflow=规范符合性  jobs=4
 
 | 项 | 状态 | 说明 |
 | --- | --- | --- |
-| 0.7.13 包内 NOTICES 文本 | 已声明差异 | 包内为发布时简版；仓库侧为完整版；未发 0.7.14，`moon publish` 未执行 |
+| 0.7.13 包内 NOTICES 文本 | 已闭合（0.7.14） | 0.7.13 包内为发布时简版；0.7.14 起包内为 119 行完整版，见 §14 |
 | 申报书文件 | 仓库外，不受 CI 保护 | `D:\moonbit项目\mooniso-申报书.md` 及其备份在仓库外，数字改动无 git/CI 保护，核对需人工复核 |
 | `git diff --check` | 环境性失败，非门禁 | 因 `core.autocrlf=true` 与一处 EOF 空行 exit 2；有效门禁是 `moon fmt --check`，禁止全仓 `moon fmt` |
 
 2026-12-12 同日另有 `48978468788`（24f28ae）、`48979878418`（6a7298e）、`48980311655`（df27cf2）
 三个 run 同样四作业全绿、两个测试作业各 167/167；它们的目标都是验证同一份实现代码。
+---
+
+## 14. 2026-12-12 第三轮：0.7.14 让完整归属文本随包（闭合最后阻断项）
+
+### 14.1 问题
+
+0.7.13 的 mooncakes 包内 `THIRD_PARTY_NOTICES.md` 是发布时旧版（3,039 B，`SPDX`/`Copyright`
+计数为 0），仓库侧 119 行完整版未随包。第四层要求每个分发出口随附归属声明，包是出口之一。
+
+### 14.2 处置
+
+发布 `0.7.14`（提交 `63739ae`），仅改 `moon.mod` 版本号与 CHANGELOG，使完整版进入包内。
+
+```text
+$ moon publish
+Check passed
+Server status: 200 OK
+publish_exit=0
+
+$ curl https://mooncakes.io/api/v0/modules/LL728/mooniso
+{"module":"LL728/mooniso","version":"0.7.14",
+
+$ unzip -o -q 0.7.14.zip -d x && find x -type f | wc -l
+117
+$ wc -l x/THIRD_PARTY_NOTICES.md
+119 x/THIRD_PARTY_NOTICES.md
+$ grep -c 'SPDX\|Copyright' x/THIRD_PARTY_NOTICES.md
+10
+$ grep -n '^## ' x/THIRD_PARTY_NOTICES.md
+22:## 分发状态总结
+56:## pycdlib
+74:## Linux kernel isofs
+88:## libarchive
+100:## Windows CDFS
+110:## 发布包内容与 `tools/` 目录
+$ wc -c x/LICENSE
+11560 x/LICENSE
+```
+
+包内 119 行、10 处 SPDX/Copyright、六个小节，与仓库侧完全一致；`LICENSE` 11,560 B 同时在包内。
+
+### 14.3 判定
+
+第四层“每个分发出口随附归属文件”对 mooncakes 出口已成立。0.7.13 包内旧文本作为历史事实保留在
+§13.3 表中，不再作为阻断项：当前发布包（0.7.14）已带完整版。
+
+```text
+$ git rev-parse HEAD              → 63739ae（v0.7.14）
+$ git ls-remote --tags origin     → v0.7.8 / v0.7.11 / v0.7.12 / v0.7.13 / v0.7.14 全部存在
+```
