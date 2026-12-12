@@ -42,8 +42,8 @@ LL728/mooniso@0.7.11 (276 downloads)
 
 证据文件:行号：
 
-- `mooniso-申报书.md:7`（版本口径）
-- `mooniso-申报书.md:55`（交付数字与 161 工作树说明）
+- `mooniso-申报书 .md:7`（版本口径；注意文件名含空格）
+- `mooniso-申报书 .md:33`（交付段：发布点 148 提交 / 167 单测 / 5,119 与 3,269 行）
 - `docs/scope-this-round.md:6-12`（历史基线/本期/当前总量）
 
 **判定：通过（本地）。**
@@ -627,7 +627,7 @@ files=33 sum=138
 
 | 项 | 判定 | 证据 |
 | --- | --- | --- |
-| 1 README 版本/数字 | 通过 | `README.md:213`（167）、`:232-253`（0.7.13 实跑输出）、`:255-264`（run 与代码同源）、`330-340`（版本与规模）；`Select-String README.md -Pattern '0\.7\.11\|161'` 无输出 |
+| 1 README 版本/数字 | 通过 | `README.md:213`（167）、`:235-247`（0.7.14 安装实跑输出）、`:255-264`（run 与代码同源）、`:345-355`（版本与规模）；2026-12-12 复跑 `Select-String README.md -Pattern '0\.7\.11\|161'` → hits=0 |
 | 2 申报书/范围数字 | 通过 | `mooniso-申报书.md:7,55`；`docs/scope-this-round.md:1-14,183-190`；0.7.13 = 136 提交 / 167 单测 |
 | 3 HEAD/tag/包三方一致 | 通过 | 本节 `:573-600`；代码路径 diff 为空，包 115/115 |
 | 4 第三方归属原文 | 通过（仓库侧） | `THIRD_PARTY_NOTICES.md:7-15,17-49,51-67,69-93,95-110`；0.7.13 包内仍是发布时文本，未发 0.7.14，包内侧未验证 |
@@ -942,7 +942,33 @@ moon test --target js                     → Total tests: 167, passed: 167, fai
 $ git diff --stat 'v0.7.14^{}' HEAD -- impl/ cmd/ facade.mbt   → 无输出，exit=0
 ```
 
-### 15.10 汇总
+### 15.10 0.7.14 三方一致性（替换 §12.1 的 0.7.13 口径）
+
+§12.1 的表是 0.7.13 发布时点的记录，保留为历史。当前发布点是 0.7.14，口径如下（哈希为采集值，
+提交数与单测数一律以命令为准；单项采集时间 2026-12-12）：
+
+```text
+$ git rev-parse HEAD                 → 采集时 50d03b0（= 上一提交；本提交只改本文档）
+$ git rev-parse 'v0.7.14^{}'         → 63739aef2cd7665fdd0a76d3f63475da40c8fded
+$ git rev-list --count HEAD          → 153（随文档提交递增）
+$ git rev-list --count 'v0.7.14^{}'  → 148
+$ git diff --stat 'v0.7.14^{}' HEAD -- impl/ cmd/ facade.mbt   → 无输出，exit=0
+$ python tools/oracle/package_manifest.py --zip %USERPROFILE%\.moon\registry\cache\LL728\mooniso\0.7.14.zip --tag v0.7.14
+  zip_sha256=D7F700B9C86E0491D2D993011CD048C2CE561F01E8FE868DF5A397B766466DD9
+  zip_entries=117  same=117 mismatched=0 extra_in_zip=0  ALL PASS
+```
+
+| 位置 | 哈希 | 提交数 | 单测数 | 与包是否同源 |
+| --- | --- | --- | --- | --- |
+| 默认分支 HEAD（`master`） | 以 `git rev-parse HEAD` 为准（本节采集 `50d03b0`） | 以 `git rev-list --count HEAD` 为准（采集 153） | 167（本机 + CI：wasm-gc 与 js 各 167/167） | **代码同源**：`git diff --stat 'v0.7.14^{}' HEAD -- impl/ cmd/ facade.mbt` 为空 |
+| tag `v0.7.14` | `63739aef2cd7665fdd0a76d3f63475da40c8fded` | 148（tag 上固定值） | 167 | **是**：0.7.14 zip `zip_entries=117 same=117 mismatched=0` |
+| mooncakes `0.7.14` 包 | zip SHA256 `D7F700B9…466DD9`（= 注册表 checksum） | 包内 `moon.mod` 版本 0.7.14 | 167（解压包内双后端各 167/167） | **是**：包内 `THIRD_PARTY_NOTICES.md` 6,531 B 为 0.7.14 发布文本 |
+
+选择：**不退回 tag、不再发新版本**（0.7.14 已发布且代码同源）。本轮所有差异只落在 docs / README /
+NOTICES / tools / 演示资源，`impl/`、`cmd/`、`facade.mbt` 与 tag 逐字节一致，故不需要 0.7.15；
+若后续出现实现层改动，再按发布流程升版。
+
+### 15.11 汇总
 
 | 编号 | 原结论 | 本次做法 | 证据 | 判定 |
 | --- | --- | --- | --- | --- |
