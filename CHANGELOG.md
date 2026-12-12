@@ -4,6 +4,23 @@
 `git show <hash>` 复核。「代码改动」指 `impl/` 或 `cmd/` 下的库与 CLI 行为变化；只改文档、
 测试、演示资源的版本标为「无（库 / CLI）」。
 
+## Unreleased — 2026-12-12
+
+代码改动：有（解析器收紧，属行为变更）。
+
+- `fix(p1282_susp)`：SUSP 条目声明的长度越过 area 末尾、以及 CE 组件长度越过条目末尾，
+  由原先的 `break`（静默丢弃剩余条目）改为 `raise Truncated`。`len < 4` 仍按填充/流
+  结束标记静默处理，不升级为错误。
+- `fix(e119_record)`：目录记录日期在解析处校验 ECMA-119 9.1.5 边界（月 1..12、日 1..31、
+  时 0..23、分/秒 0..59），越界抛新增的 `IsoError::BadDate(field)`，`field` 为出错的
+  字段名。**行为变更**：含越界日期的映像此前能打开、只在 `validate()` 里报一条问题，
+  现在 `list_dir` / `walk` 直接失败。
+- `fix(validate)`：`validate()` 对 `BadDate` 单独记账为「日期字段越界(field)」，不再被
+  「无法列出目录」等笼统文案吞掉；签名不变，仍不抛错。
+- `test`：`date_validate_wbtest` 改为断言 `BadDate` 变体，补日 0 / 月 1 / 日 1 / 时 24 /
+  秒 60 边界；`negative_wbtest` 补 SUSP 截断报错与 `len < 4` 静默两组用例。
+  wasm-gc 与 js 各 167/167。
+
 ## 0.7.11 — 2026-12-09（版本提交见 `git log --grep "release: 0.7.11"`）
 
 代码改动：有。修复单目录条目较多时静默丢文件，并补齐 verify / 读取侧的边界检查：
