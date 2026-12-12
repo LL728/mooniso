@@ -576,11 +576,11 @@ run `48973314647`（head `649e799`，push 到 master）：4 个 job 全 success�
 
 ```text
 $ git rev-parse HEAD
-24f28aea57f86ea65432ee279ba8936a04378001
+fb33eb5f68d1ba882ec714c38dbd85b9e848b241      # 2026-12-12 采集值；此后仅文档提交会增加
 $ git rev-parse 'v0.7.13^{}'
 8af0bde4c699e35037de0381ed2bc393a39f28ec
 $ git rev-list --count HEAD
-140
+144
 $ git rev-list --count 'v0.7.13^{}'
 136
 $ git diff --stat 'v0.7.13^{}' HEAD -- impl/ cmd/ facade.mbt
@@ -590,7 +590,7 @@ exit=0
 
 | 位置 | 哈希 | 提交数 | 单测数 | 与包是否同源 |
 | --- | --- | --- | --- | --- |
-| 默认分支 HEAD（`master`） | `24f28aea57f86ea65432ee279ba8936a04378001`（采集时；最终以 `git rev-parse HEAD` 为准） | 140（以 `git rev-list --count HEAD` 为准） | 167 | **代码同源**；`git diff --stat v0.7.13^{} HEAD -- impl/ cmd/ facade.mbt` 为空，tag 后的差异在 docs / README / NOTICES / CI / tools，不改实现 |
+| 默认分支 HEAD（`master`） | `fb33eb5f68d1ba882ec714c38dbd85b9e848b241`（2026-12-12 采集值；最终以 `git rev-parse HEAD` 为准） | 144（以 `git rev-list --count HEAD` 为准） | 167 | **代码同源**；`git diff --stat v0.7.13^{} HEAD -- impl/ cmd/ facade.mbt` 为空，tag 后的差异在 docs / README / NOTICES / CI / tools，不改实现 |
 | tag `v0.7.13` | `8af0bde4c699e35037de0381ed2bc393a39f28ec` | 136 | 167（wasm-gc 与 js 各 167/167） | **是**：`package_manifest.py` 对 0.7.13 zip 输出 `same=115 mismatched=0 extra_in_zip=0` |
 | mooncakes `0.7.13` 包 | zip SHA256 `FE94A398067FC299CF10CBF058B3052C071768068937432B738380ED387FC834` | 136（包内 `moon.mod` 版本 0.7.13；对应 tag `8af0bde`） | 167（解压包内 wasm-gc 与 js 各 167/167） | **是**：115 个条目与 tag 逐文件一致；包内 `THIRD_PARTY_NOTICES.md` 是 0.7.13 发布时文本 |
 
@@ -642,8 +642,8 @@ files=33 sum=138
 ### 12.4 本轮推送后的 CI run
 
 ```text
-url: https://github.com/LL728/mooniso/actions/runs/48978468788
-event=push  headBranch=master  headSha=24f28aea57f86ea65432ee279ba8936a04378001
+url: https://github.com/LL728/mooniso/actions/runs/48981071890
+event=push  headBranch=master  headSha=fb33eb5f68d1ba882ec714c38dbd85b9e848b241
 conclusion=success  jobs=4
 独立实现对拍 success
 代码库自身门禁 success
@@ -653,6 +653,7 @@ conclusion=success  jobs=4
 单元测试 / wasm-gc  Total tests: 167, passed: 167, failed: 0.
 单元测试 / js       Total tests: 167, passed: 167, failed: 0.
 独立实现对拍        ALL PASS: 167/167 cases across 36 files
+                    ok  pycdlib 逐文件 SHA256: compared=119 mismatched=0 symlinks_skipped=0
 
 UDF 版本边界：
 ok   udf-metadata-partition 被显式拒绝（退出码 1）
@@ -662,3 +663,5 @@ ALL PASS
 ```
 
 该 run 的代码与 `v0.7.13` 的代码路径 diff 为空；本文件随后只追加 run 记录，不改实现。
+2026-12-12 同日另有 `48978468788`（24f28ae）、`48979878418`（6a7298e）、`48980311655`（df27cf2）
+三个 run 同样四作业全绿、两个测试作业各 167/167；它们的目标都是验证同一份实现代码。

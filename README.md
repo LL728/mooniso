@@ -253,11 +253,13 @@ python tools/oracle/pycdlib_read.py
 ```
 
 本机为 Windows + `moonc v0.10.20+65efd5b93`；CI 用 `moonc v1.0.0-rc2+ca74ebe6d`（≥ 验收下限
-`1.0.0-rc1`）。当前发布点 `0.7.13` / `8af0bde`；master 在发布点后只追加文档、验收记录与
-测试工具（2026-12-12 采集时 HEAD 为 `24f28ae`），`impl/`、`cmd/`、`facade.mbt` 无差异。`0.7.13` 的
-[run 48978468788](https://github.com/LL728/mooniso/actions/runs/48978468788) 四个作业全部 success，
-`单元测试 / wasm-gc` 与 `单元测试 / js` 各有 `Total tests: 167, passed: 167, failed: 0.`；
-0.7.8 发布提交 d8f7dd9 的
+`1.0.0-rc1`）。当前发布点 `0.7.13` / `8af0bde`；发布点之后 master 只追加文档、验收记录与
+测试工具，`impl/`、`cmd/`、`facade.mbt` 与 tag 逐字节一致（`git diff --stat 'v0.7.13^{}' HEAD
+-- impl/ cmd/ facade.mbt` 为空）。`0.7.13` 代码对应的
+[run 48981071890](https://github.com/LL728/mooniso/actions/runs/48981071890)（head `fb33eb5`）
+四个作业全部 success，`单元测试 / wasm-gc` 与 `单元测试 / js` 各有
+`Total tests: 167, passed: 167, failed: 0.`；该提交之后每个文档提交各自触发新 run，历史列表见
+仓库 Actions 页。0.7.8 发布提交 d8f7dd9 的
 [run 47512595450](https://github.com/LL728/mooniso/actions/runs/47512595450) 三个作业全部 success，
 两个测试作业各为 `138/138`（历史值）。
 
