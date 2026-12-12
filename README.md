@@ -255,17 +255,31 @@ python tools/oracle/pycdlib_read.py
 本机为 Windows + `moonc v0.10.20+65efd5b93`；CI 用 `moonc v1.0.0-rc2+ca74ebe6d`（≥ 验收下限
 `1.0.0-rc1`）。当前发布点 `0.7.14` / `63739ae`；发布点之后 master 只追加文档、验收记录与
 测试工具，`impl/`、`cmd/`、`facade.mbt` 与 tag 逐字节一致（`git diff --stat 'v0.7.14^{}' HEAD
--- impl/ cmd/ facade.mbt` 为空）。`0.7.14` 代码对应的
-[run 48981071890](https://github.com/LL728/mooniso/actions/runs/48981071890)（head `fb33eb5`）
+-- impl/ cmd/ facade.mbt` 为空）。本次整改提交 `9a6506a` 的
+[run 48988351997](https://github.com/LL728/mooniso/actions/runs/48988351997)
 四个作业全部 success，`单元测试 / wasm-gc` 与 `单元测试 / js` 各有
 `Total tests: 167, passed: 167, failed: 0.`；该提交之后每个文档提交各自触发新 run，历史列表见
 仓库 Actions 页。0.7.8 发布提交 d8f7dd9 的
 [run 47512595450](https://github.com/LL728/mooniso/actions/runs/47512595450) 三个作业全部 success，
 两个测试作业各为 `138/138`（历史值）。
 
+**拿不到 GitHub 时看离线证据**（均由仓库脚本导出，内容为当次原始输出）：
+
+- CI：[docs/ci-evidence-48988351997.txt](docs/ci-evidence-48988351997.txt)（每个作业的步骤结论 +
+  关键日志行）、[docs/ci-evidence-48981071890.txt](docs/ci-evidence-48981071890.txt)、
+  [docs/ci-evidence-48978468788.txt](docs/ci-evidence-48978468788.txt)；重跑：
+  `python tools/oracle/export_ci_evidence.py --run <runid>`。
+- mooncakes：[docs/evidence/mooncakes-evidence.txt](docs/evidence/mooncakes-evidence.txt)（页面可达性、
+  注册表 `created_at`/`checksum`、本地 zip SHA256 与 checksum 相等、`same=117 mismatched=0`）；
+  重跑：`python tools/oracle/export_registry_evidence.py --version 0.7.14`。
+- 匿名可访问性与工程记录：[docs/evidence/github-public-evidence.txt](docs/evidence/github-public-evidence.txt)
+  （无 token 抓取的 HTTP 状态、150 条提交的首尾、Issues/PR 计数）；重跑：
+  `python tools/oracle/export_public_evidence.py`。
+
 逐条断言的证据与提交号见 [docs/acceptance.md](docs/acceptance.md)（A01–A39 台账）。mooncakes 包内的
 `docs/acceptance.md` 是 0.7.13 发布时的快照（历史快照，保留原值）；后续新增断言只在 GitHub 仓库更新，对照时以仓库版本为准。
 AI 辅助范围与人工复核见 [docs/ai-disclosure.md](docs/ai-disclosure.md)。
+赛事章程条款的原文状态见 [docs/charter-clauses.md](docs/charter-clauses.md)（章节号已定位，原文待赛事方提供）。
 
 ## 演示
 

@@ -1,0 +1,133 @@
+mooniso CI 证据导出（离线可读）
+导出时间（本机）：2026-12-12 23:27:31
+仓库：LL728/mooniso
+
+== run 元信息 ==
+id=48978468788
+head_sha=24f28aea57f86ea65432ee279ba8936a04378001
+event=push
+branch=master
+status=completed
+conclusion=success
+created=2026-12-12T13:13:46Z
+updated=2026-12-12T13:18:58Z
+html=https://github.com/LL728/mooniso/actions/runs/48978468788
+
+== 作业结论 ==
+独立实现对拍           success
+代码库自身门禁          success
+单元测试 / wasm-gc   success
+单元测试 / js        success
+
+== 作业：独立实现对拍（success）==
+-- 步骤 --
+1 Set up job -> success
+  2 Run actions/checkout@v5 -> success
+  3 安装 Node（CLI 走 js 后端运行） -> success
+  4 安装 MoonBit -> success
+  5 工具链版本（验收要求 moonc >= 1.0.0-rc1，此步留证） -> success
+  6 更新注册表索引 -> success
+  7 测试清单与通过数（逐文件统计，167 条对账） -> success
+  8 安装 pycdlib（对拍用的另一种 ISO 实现） -> success
+  9 重建自建映像并与仓库内版本逐字节比对 -> success
+  10 生成 pycdlib 侧映像与基准清单 -> success
+  11 读取侧 —— CLI 输出与期望逐行一致 -> success
+  12 读取侧 —— 与 pycdlib 逐目录比对（Joliet / Rock Ridge / El Torito / UDF） -> success
+  13 读取侧 —— 逐文件内容 SHA256 比对（不是“非空即过”） -> success
+  14 写入侧 —— 生成的映像由 pycdlib 读回比对 -> success
+  15 UDF 版本边界 —— 不支持的布局必须显式拒绝 -> success
+  16 读取侧 —— CLI 输出与期望逐行一致（wasm-gc） -> success
+  17 读取侧 —— 与 pycdlib 逐目录比对（wasm-gc） -> success
+  18 读取侧 —— 逐文件内容 SHA256 比对（wasm-gc） -> success
+  19 写入侧 —— pycdlib 读回比对（wasm-gc） -> success
+  20 UDF 版本边界（wasm-gc） -> success
+  21 真实发行版 ISO —— Alpine virt 3.20.3 下载、SHA256 校验、全流程对拍 -> success
+  22 最小示例可运行（examples/roundtrip） -> success
+  23 内核挂载 —— 读取侧 -> success
+  24 内核挂载 —— 写入侧（生成物挂载后按内容逐字节比对） -> success
+  25 内核挂载 —— 单目录 300 文件（Rock Ridge 开启） -> success
+  49 Post 安装 Node（CLI 走 js 后端运行） -> success
+  50 Post Run actions/checkout@v5 -> success
+  51 Complete job -> success
+-- 关键日志行 --
+ALL PASS: 167/167 cases across 36 files
+ALL PASS
+ALL PASS (6 directories)
+ALL PASS (content SHA256)
+ALL PASS
+ok   udf-metadata-partition 被显式拒绝（退出码 1）
+ok   udf-virtual-partition 被显式拒绝（退出码 1）
+ok   udf-sparable-partition 被显式拒绝（退出码 1）
+ALL PASS
+ALL PASS
+ALL PASS (6 directories)
+ALL PASS (content SHA256)
+ALL PASS
+ok   udf-metadata-partition 被显式拒绝（退出码 1）
+ok   udf-virtual-partition 被显式拒绝（退出码 1）
+ok   udf-sparable-partition 被显式拒绝（退出码 1）
+ALL PASS
+ok   pycdlib 逐文件 SHA256: compared=119 mismatched=0 symlinks_skipped=0
+ALL PASS
+ALL PASS
+ALL PASS
+
+== 作业：代码库自身门禁（success）==
+-- 步骤 --
+1 Set up job -> success
+  2 Run actions/checkout@v5 -> success
+  3 安装 MoonBit -> success
+  4 工具链版本（验收要求 moonc >= 1.0.0-rc1，此步留证） -> success
+  5 更新注册表索引 -> success
+  6 风格（moon fmt --check） -> success
+  7 静态检查 —— 任何警告按错误处理 -> success
+  8 构建 wasm-gc 产物 -> success
+  16 Post Run actions/checkout@v5 -> success
+  17 Complete job -> success
+-- 关键日志行 --
+﻿2026-12-12T13:14:01.6640587Z ##[group]Run moon fmt --check
+^[[36;1mmoon fmt --check^[[0m
+﻿2026-12-12T13:14:01.8656599Z ##[group]Run moon check --target wasm-gc --deny-warn
+^[[36;1mmoon check --target wasm-gc --deny-warn^[[0m
+﻿2026-12-12T13:14:02.2191752Z ##[group]Run moon build --target wasm-gc
+^[[36;1mmoon build --target wasm-gc^[[0m
+
+== 作业：单元测试 / wasm-gc（success）==
+-- 步骤 --
+1 Set up job -> success
+  2 Run actions/checkout@v5 -> success
+  3 安装 Node（js 后端测试所需运行时） -> success
+  4 安装 MoonBit -> success
+  5 工具链版本（验收要求 moonc >= 1.0.0-rc1，此步留证） -> success
+  6 更新注册表索引 -> success
+  7 moon test --target wasm-gc -> success
+  13 Post 安装 Node（js 后端测试所需运行时） -> success
+  14 Post Run actions/checkout@v5 -> success
+  15 Complete job -> success
+-- 关键日志行 --
+##[group]Run moon test --target wasm-gc
+^[[36;1mmoon test --target wasm-gc^[[0m
+Total tests: 167, passed: 167, failed: 0.
+
+== 作业：单元测试 / js（success）==
+-- 步骤 --
+1 Set up job -> success
+  2 Run actions/checkout@v5 -> success
+  3 安装 Node（js 后端测试所需运行时） -> success
+  4 安装 MoonBit -> success
+  5 工具链版本（验收要求 moonc >= 1.0.0-rc1，此步留证） -> success
+  6 更新注册表索引 -> success
+  7 moon test --target js -> success
+  13 Post 安装 Node（js 后端测试所需运行时） -> success
+  14 Post Run actions/checkout@v5 -> success
+  15 Complete job -> success
+-- 关键日志行 --
+##[group]Run moon test --target js
+^[[36;1mmoon test --target js^[[0m
+Total tests: 167, passed: 167, failed: 0.
+
+== 如何复核 ==
+gh run view 48978468788            # 需要 gh 登录且对仓库有读权限
+gh run view 48978468788 --log      # 全量日志
+
+本文件由 tools/oracle/export_ci_evidence.py 生成；内容为当次 run 的原始结论，未手工改写。

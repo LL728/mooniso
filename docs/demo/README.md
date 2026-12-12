@@ -5,9 +5,10 @@
 
 ## 1. 录制日期与工具
 
-- **当前入库版本**：2026-12-07 最后重录（初版 2026-11-07）。
-  - `mooniso-demo-official.mp4`：commit `8019e67`，2026-12-07 23:01:40 +0800。
-  - `mooniso-demo.mp4`：commit `2ee2133`，2026-12-07 23:27:27 +0800。
+- **当前入库版本**：2026-12-12 重录（历史：初版 2026-11-07，2026-12-07 重录）。
+  - `mooniso-demo-official.mp4`：2026-12-12 23:23 +0800 重渲，重录提交 `<REDO_COMMIT>`；
+    1920×1080 / 30 fps / h264 + aac 单声道 / 时长 00:01:02.37 / 1,221,117 B。
+  - `mooniso-demo.mp4`：commit `2ee2133`（2026-12-07 终端动画版，未随本次重录）。
 - **录制工具**：
   - `tools/demo/terminal_cast.py`：执行真实 CLI 命令，把捕获到的 stdout 渲染成
     1600×900 终端动画，再由 `ffmpeg` 编码为 MP4；不是录屏。
@@ -16,6 +17,16 @@
   - `tools/demo/wasm_evidence.py`：运行 wasm-gc 产物，生成
     `wasm-gc-cli.txt` 与 `wasm-gc-cli.png`。
   - `tools/demo/narrate.ps1`：生成旁白 wav 与 `narration/manifest.json`。
+- **本次重录用到的 ffmpeg**：本机 PATH 中没有 ffmpeg，改用 Python 包
+  `imageio-ffmpeg` 附带的二进制 `ffmpeg-win-x86_64-v9.0.2.exe`，通过 `MOONISO_FFMPEG`
+  环境变量传给 `official.py`（脚本 `_resolve_ffmpeg()` 优先读该变量）。命令：
+
+```powershell
+$env:MOONISO_FFMPEG = "<...>\imageio_ffmpeg\binaries\ffmpeg-win-x86_64-v9.0.2.exe"
+pwsh -NoProfile -File tools/demo/narrate.ps1
+python tools/demo/official.py
+# wrote docs/demo/mooniso-demo-official.mp4 (1.16 MB)
+```
 
 ## 2. 旁白怎么生成
 
@@ -23,16 +34,20 @@
 （不是 `System.Text`），选择系统语音 `Microsoft Huihui Desktop`，`Rate = -1`，逐句
 输出 22050 Hz / 16 bit / 单声道 wav，并按 44,100 字节/秒计算时长写入
 `narration/manifest.json`。wav 与中间帧不入库，仓库只保留成品视频与 manifest；
-重录命令：
+重录命令见上。
 
-```powershell
-pwsh -File tools/demo/narrate.ps1
-python tools/demo/official.py
+manifest 当前有 8 句旁白；第 8 句（index 7）为“一百六十七个测试，双后端全绿，读取侧与
+写入侧都经过独立实现对拍。”，与本次重录时的实测值一致：
+
+```text
+$ moon test --target wasm-gc   → Total tests: 167, passed: 167, failed: 0.
+$ moon test --target js        → Total tests: 167, passed: 167, failed: 0.
+$ (Get-Content docs/demo/narration/manifest.json -Raw | ConvertFrom-Json)[7]
+index=7  text=一百六十七个测试，双后端全绿，读取侧与写入侧都经过独立实现对拍。  duration=9.118
 ```
 
-manifest 当前有 8 句旁白；第 8 句写的是“一百三十八个测试”，对应视频录制时的历史值
-138。当前仓库是 167 个单测；视频没有重录，因此不把 138 当作当前测试数。当前测试数
-以 `moon test` 输出和 [README](../../README.md) 为准。
+旁白从 0.7.8 时代的 138 更新到 167 的这次改动，落在 `tools/demo/narrate.ps1:24`（第 8 句
+文本）与 `docs/demo/narration/manifest.json`（重生成）。
 
 ## 3. 画面里的第三方素材
 

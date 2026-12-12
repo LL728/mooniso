@@ -1,0 +1,46 @@
+mooniso 公开可访问性与工程记录证据（匿名、无 token）
+
+== 1. 匿名访问仓库页面 ==
+GET https://github.com/LL728/mooniso
+  status=200
+  final=https://github.com/LL728/mooniso
+  title=GitHub - LL728/mooniso: 纯 MoonBit 实现的 ISO 9660 光盘映像读写库：卷描述符、目录树、Joliet、Rock Ridge 与镜像生成 · GitHub
+  bytes=316470
+GET https://github.com/LL728/mooniso/commits/master
+  status=200
+  final=https://github.com/LL728/mooniso/commits/master
+  title=Commits · LL728/mooniso · GitHub
+  bytes=379803
+
+== 2. 未登录 API：提交列表（历史是否被压平）==
+GET /repos/LL728/mooniso/commits?per_page=100&page=1 -> status=200 count=100
+GET /repos/LL728/mooniso/commits?per_page=100&page=2 -> status=200 count=50
+  commits_total=150
+  newest=9a6506a 2026-12-12T14:57:18Z
+  oldest=9366e51 2026-11-06T16:13:00Z
+  distinct_days=20
+  page1_first_10:
+    9a6506a 2026-12-12T14:57:18Z docs(scope): 注明 0.7.14 仅改版本号与归属文本，区间数字不变
+    76f4172 2026-12-12T14:56:28Z docs: 同步 0.7.14 版本口径并记录包内归属文本闭合
+    63739ae 2026-12-12T14:53:37Z release: 0.7.14 让完整 THIRD_PARTY_NOTICES 随包发布
+    729e5db 2026-12-12T14:40:07Z docs(acceptance): 声明 0.7.13 包内 NOTICES 差异并记录最终门禁 run
+    943d0b7 2026-12-12T13:57:41Z docs(acceptance): 按最终 README 行号修正证据引用
+    ac95ed4 2026-12-12T13:50:42Z docs: run 引用指向 fb33eb5 的四作业绿色 run
+    fb33eb5 2026-12-12T13:42:08Z docs(readme): 按本机实跑顺序修正 0.7.13 安装输出
+    df27cf2 2026-12-12T13:34:03Z docs(acceptance): 修正 v0.7.8 证据行号
+    6a7298e 2026-12-12T13:29:36Z docs(scope): 统一累计提交数口径，移除旧 139
+    b79d0a3 2026-12-12T13:21:50Z docs(acceptance): 记录 24f28ae 绿色 run 与三方一致性
+  last_5:
+    c7fc826 2026-11-06T16:13:01Z 测试映像生成脚本、期望输出与端到端对拍
+    354200b 2026-11-06T16:13:00Z IsoImage：路径解析、目录列举与命令行 info/ls
+    f4c8272 2026-11-06T16:13:00Z ISO 9660 结构解析：目录记录、主卷描述符与卷描述符链扫描
+    230fa3c 2026-11-06T16:13:00Z ByteReader：both-endian 字段读取与结构化错误类型
+    9366e51 2026-11-06T16:13:00Z 项目初始化：moon.mod、LICENSE、CI 与 README
+
+== 3. Issues / PR ==
+GET /repos/LL728/mooniso/issues?state=all&per_page=100 -> status=200 count=0
+GET /repos/LL728/mooniso/pulls?state=all&per_page=100 -> status=200 count=0
+
+== 4. 结论 ==
+上列状态与计数均为当次实际抓取；若 Issues/PR 计数为 0，则本项目的工程记录
+依赖直接提交到 master + CHANGELOG.md，不使用工单系统。

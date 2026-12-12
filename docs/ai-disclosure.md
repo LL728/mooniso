@@ -45,12 +45,14 @@ same=115 mismatched=0 extra_in_zip=0
 ALL PASS: zip 内容与 tag 逐文件一致
 ```
 
-CI：0.7.13 的绿色 run 为
-https://github.com/LL728/mooniso/actions/runs/48978468788
+CI：本次整改提交 `9a6506a` 的绿色 run 为
+https://github.com/LL728/mooniso/actions/runs/48988351997
 （`event=push`、`headBranch=master`，代码库自身门禁 / 单元测试 wasm-gc / 单元测试 js /
 独立实现对拍四个 job 全部 success；两个测试 job 各 `Total tests: 167, passed: 167`）。
-本次整改推送后的新 run 以仓库 Actions 页面为准；若本文件引用的 run 与新 HEAD 不同，
-以 HEAD 对应的最新 run 为准。
+拿不到 GitHub 时看离线导出 `docs/ci-evidence-48988351997.txt`（同一 run 的作业步骤结论与
+关键日志行，由 `tools/oracle/export_ci_evidence.py` 生成）。另两份历史 run 的导出为
+`docs/ci-evidence-48981071890.txt`（head `fb33eb5`）与 `docs/ci-evidence-48978468788.txt`
+（head `24f28ae`），三者结论一致。
 
 ## 3. 是否含来源不明的第三方代码
 

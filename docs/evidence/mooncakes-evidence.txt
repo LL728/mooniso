@@ -1,0 +1,36 @@
+mooncakes 发布证据（离线可读）
+
+== 1. 页面可达性（未登录 GET）==
+GET https://mooncakes.io/LL728/mooniso             -> status=200 bytes=58976
+GET https://mooncakes.io/docs/LL728/mooniso        -> status=200 bytes=322056
+GET https://mooncakes.io/api/v0/modules/LL728/mooniso -> status=200 bytes=2147
+
+== 2. 注册表元数据（API 原样字段）==
+module = LL728/mooniso
+latest_version = 0.7.14
+build_status = success
+metadata.version = 0.7.14
+metadata.license = Apache-2.0
+metadata.created_at = 2026-12-12T14:53:01.411910+00:00
+metadata.checksum = d7f700b9c86e0491d2d993011cd048c2ce561f01e8fe868df5a397b766466dd9
+metadata.preferred-target = wasm-gc
+metadata.repository = https://github.com/LL728/mooniso
+versions 全部 = 0.7.14, 0.7.13, 0.7.12, 0.7.11, 0.7.10, 0.7.9, 0.7.8, 0.7.7, 0.7.6, 0.7.5, 0.7.4, 0.7.3, 0.7.2, 0.7.1, 0.7.0, 0.6.1, 0.6.0, 0.5.1, 0.5.0, 0.4.0, 0.3.3, 0.3.2, 0.3.1, 0.3.0, 0.2.0, 0.1.0
+
+== 3. 本地 zip 与注册表 checksum ==
+zip = C:\Users\1510\.moon\registry\cache\LL728\mooniso\0.7.14.zip
+zip_exists = True
+zip_sha256 = d7f700b9c86e0491d2d993011cd048c2ce561f01e8fe868df5a397b766466dd9
+registry_checksum = d7f700b9c86e0491d2d993011cd048c2ce561f01e8fe868df5a397b766466dd9
+match = True
+
+== 4. 包内容与 tag 逐文件一致（package_manifest.py 原样输出）==
+zip=C:\Users\1510\.moon\registry\cache\LL728\mooniso\0.7.14.zip
+tag=v0.7.14
+zip_sha256=D7F700B9C86E0491D2D993011CD048C2CE561F01E8FE868DF5A397B766466DD9
+zip_entries=117
+zip_version = "0.7.14"
+same=117 mismatched=0 extra_in_zip=0
+expected_not_shipped=['.github/workflows/ci.yml', '.gitignore']
+ALL PASS: zip 内容与 tag 逐文件一致
+package_manifest_exit = 0

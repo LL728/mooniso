@@ -7,6 +7,7 @@ target
 __pycache__/
 *.pyc
 _out/
+out/
 *.mbti
 # 演示旁白的中间产物：由 tools/demo/narrate.ps1 重录，不入库
 docs/demo/narration/*.wav

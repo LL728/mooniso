@@ -4,6 +4,28 @@
 `git show <hash>` 复核。「代码改动」指 `impl/` 或 `cmd/` 下的库与 CLI 行为变化；只改文档、
 测试、演示资源的版本标为「无（库 / CLI）」。
 
+## 未发布 — 2026-12-12 验收整改（文档、演示与证据，无代码改动）
+
+代码改动：无（库 / CLI 与 `v0.7.14` 逐字节一致）。
+
+对应独立评审的 9 项（编号沿用评审清单），闭合情况见 `docs/acceptance-2026-12-12.md` §15：
+
+- `docs(declare)`：申报书场景②由“Web / wasm 列镜像取文件”改为“wasm-gc 目标下的库/CLI 调用
+  （moonrun 执行 `main.wasm`），不含浏览器 DOM 内运行”，并补“浏览器内运行需先实现 moonrun
+  私有文件系统宿主 ABI，不在本期范围”；同时补“申报类别：新项目”与 0.7.14 的交付数字
+  （评审 1、8）。申报书在仓库外，改动不受 git 记录，证据为仓库内 `docs/acceptance-2026-12-12.md` §15.1。
+- `demo(narration)`：第 8 句旁白 138 → 167，按 `tools/demo/narrate.ps1` 重录旁白并重渲
+  `docs/demo/mooniso-demo-official.mp4`（1920×1080、00:01:02.37、1,221,117 B）（评审 2）。
+- `docs(charter)`：新增 `docs/charter-clauses.md`，把 4.3、5.1 阶段二/阶段三、七、九改为
+  “章节号定位、原文待补”，删除 §13.1 里对章程条款的逐字复述（评审 3）。
+- `tools(oracle)`：新增 `export_ci_evidence.py`、`export_public_evidence.py`、
+  `export_registry_evidence.py`，把 CI run、匿名可访问性/Issues/PR、mooncakes 包元数据导出为
+  离线可读文本 `docs/ci-evidence-*.txt` 与 `docs/evidence/*.txt`（评审 4、5、6、7）。
+- `docs(notices)`：四个第三方组件补齐“名称 + 上游链接 + SPDX + 参考范围”四要素表，并把包内
+  条目数从 115（0.7.13）更新为 117（0.7.14）（评审 9）。
+- `chore(gitignore)`：把 `out/`（`tools/demo/official.py` 的工作目录）加入忽略，避免演示渲染
+  产物混入仓库。
+
 ## 0.7.14 — 2026-12-12
 
 代码改动：无（库 / CLI）；仅归属文本随包进入。
