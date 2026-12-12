@@ -239,8 +239,8 @@ moon add LL728/mooniso@0.7.13
 # 本机实际输出：
 # Registry index updated successfully
 # Symbols updated successfully
-# Using cached LL728/mooniso@0.7.13
 # Using cached moonbitlang/x@0.5.7
+# Using cached LL728/mooniso@0.7.13
 
 # ② 仓库根目录：单测（--target js 本机同为 167/167）
 moon test --target wasm-gc
