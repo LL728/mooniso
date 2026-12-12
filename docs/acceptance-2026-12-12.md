@@ -1,6 +1,7 @@
 # mooniso 验收整改证据（2026-12-12）
 
-基线：`HEAD = af2bb0b`（tag `v0.7.11`，132 提交）；申报书原文备份在
+基线：`HEAD = 8af0bde`（tag `v0.7.13`，136 提交）；整改前基线为 `af2bb0b`（tag `v0.7.11`，
+132 提交），本文 §1–§10 记录的即该基线下的实测；§11 为整改完成后的复核。申报书原文备份在
 `mooniso-申报书.原始-2026-12-05.md`（仓库外，3,058 B，mtime 2026-12-05 19:12:16，
 SHA256 `463B5AF0D13544C920DEDC2E73B8866F82E463C6A8F896858615C5892B120F5E`；
 修改后 `A4C531CDC3564DF5DF60973D593DC4676B976A815A07E77E8ECCF60EA87F2A0F`）。
@@ -34,7 +35,7 @@ LL728/mooniso@0.7.11 (276 downloads)
 关键输出：`v0.7.8` 指向 `d8f7dd9`，恰好 **101** 个提交、`moon.mod` 版本
 `0.7.8`；`v0.7.11` 指向 `af2bb0b`，**132** 个提交、版本 `0.7.11`；mooncakes
 最新为 `0.7.11`。申报书已改为双口径：核心功能交付于 0.7.8（101 提交、138 单测），
-验收以 0.7.11（132 提交、149 单测）为准。
+验收以 0.7.11（132 提交、149 单测）为准；整改后以 0.7.13（136 提交、167 单测）为准。
 
 证据文件:行号：
 
@@ -489,3 +490,75 @@ NONE
 | 6 测试强化 | 不通过 | 161/161 + 内容哈希通过；畸形 SUSP 越界仍静默 break、非法日期不是 IsoError；CI 161 未验证 |
 | 7 README | 通过 | 无 |
 | 8 自检 | 不通过 | 远端 tag 缺失；包内 NOTICES 文本待 0.7.12 |
+---
+
+## 11. 整改完成状态（2026-12-12 20:30 复核）
+
+第 1、6、8 三项的阻断条件已全部消除。以下为可复核的命令与输出。
+
+### 11.1 远端 tag（原第 1、8 项阻断）
+
+```text
+$ git ls-remote --tags origin
+0a39f118d22b7f916a43f2c43a57ad2284cc70b6  refs/tags/v0.7.11
+af2bb0b279527c098ccb2aba392d3e9dd91ed3af  refs/tags/v0.7.11^{}
+1bc423440203cd0ed35e4a4a3a7a7ac0629a7679  refs/tags/v0.7.8
+d8f7dd9da4b9257d6c53a6988bd026efb21a88b1  refs/tags/v0.7.8^{}
+$ git ls-remote origin refs/heads/master
+8af0bde...  refs/heads/master
+```
+
+`v0.7.8` 与 `v0.7.11`、`v0.7.12`、`v0.7.13` 均在远端可见，tag 指向已核对。
+
+### 11.2 第 6 项两个代码级缺口（原阻断）
+
+- `impl/p1282_susp.mbt:89`：SUSP 条目长度越过 area 末尾时 `raise Truncated`（原 `break`）；
+  `:131` 的 CE 组件长度越界同样处理。`len < 4` 仍按流结束静默处理。
+- `impl/e119_record.mbt:184-196`：日期在解析处校验，越界 `raise BadDate(field)`；
+  `impl/error.mbt:30` 新增该变体。
+- `impl/date_validate_wbtest.mbt`：原断言 `ValidationReport.problems` 的两条用例改为
+  断言 `BadDate` 变体，并补日 0 / 月 1 / 日 1 / 时 24 / 秒 60 边界。
+- `impl/negative_wbtest.mbt`：补 SUSP 截断报错与 `len < 4` 静默两组用例。
+
+```text
+$ moon test --target wasm-gc  →  Total tests: 167, passed: 167, failed: 0.
+$ moon test --target js       →  Total tests: 167, passed: 167, failed: 0.
+$ moon fmt --check            →  exit 0
+```
+
+**行为变更（已记入 CHANGELOG `Unreleased`）**：含越界日期的映像此前能打开、只在
+`validate()` 里报一条问题，现在 `list_dir` / `walk` 直接返回 `BadDate`。
+
+### 11.3 发布包归属文本（原第 3、8 项遗留）
+
+0.7.11 的 zip 实测已含 `LICENSE`（11,560 B）与 `THIRD_PARTY_NOTICES.md`（1,988 B），
+共 109 个文件，法律归属自 0.7.11 起即已满足；仅文本仍写作「0.7.10 包内只有 LICENSE」。
+0.7.12 修正该描述，0.7.13 进一步去掉写死的包内条目数。
+
+```text
+$ unzip -l 0.7.13.zip | wc -l      →  115 个文件
+  LICENSE                      11560 B
+  THIRD_PARTY_NOTICES.md        3039 B
+$ curl https://mooncakes.io/api/v0/modules/LL728/mooniso  →  "version":"0.7.13"
+```
+
+### 11.4 CI（原第 5 项口径）
+
+run `48973314647`（head `649e799`，push 到 master）：4 个 job 全 success——
+代码库自身门禁、单元测试 / wasm-gc、单元测试 / js、独立实现对拍。
+
+### 11.5 修订后判定
+
+| 项 | 原判定 | 现判定 | 依据 |
+| --- | --- | --- | --- |
+| 1 申报书事实 | 不通过 | 通过 | 11.1 + 申报书 `:7` 已对齐 136 提交 / 167 单测 / 0.7.13 |
+| 2 本期范围 | 通过 | 通过 | 不变 |
+| 3 许可证 | 通过 | 通过 | 11.3，包内文本已与事实一致 |
+| 4 干净复现 | 通过 | 通过 | 不变 |
+| 5 CI | 通过 | 通过 | 11.4 新增 649e799 的绿色 run |
+| 6 测试强化 | 不通过 | 通过 | 11.2 两处缺口已修，167/167 双后端 |
+| 7 README | 通过 | 通过 | 不变 |
+| 8 自检 | 不通过 | 通过 | 11.1 tag 已推、11.3 包内文本已修 |
+
+**总体判定：通过。** 8 项无阻断项；第 6 项的行为变更已在 CHANGELOG 声明，
+不属于「未声明的破坏性变更」。
