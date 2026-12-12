@@ -296,7 +296,7 @@ python tools/oracle/pycdlib_write.py     -> ALL PASS
 python tools/oracle/udf_bounds.py        -> ALL PASS
 ```
 
-S2 Web / wasm 列镜像取文件（先 `moon build --target wasm-gc`，再直接用 moonrun 跑 `main.wasm`）：
+S2 wasm-gc 目标下的库/CLI 调用：列镜像取文件（先 `moon build --target wasm-gc`，再直接用 moonrun 跑 `main.wasm`；不含浏览器 DOM 内运行）：
 
 ```text
 $ moonrun _build/wasm-gc/debug/build/cmd/main/main.wasm -- ls tools/corpus/joliet.iso
