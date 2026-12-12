@@ -95,7 +95,7 @@ jobs:
       - name: 更新注册表索引
         run: moon update
 
-      - name: 测试清单与通过数（逐文件统计，161 条对账）
+      - name: 测试清单与通过数（逐文件统计，167 条对账）
         run: python3 tools/oracle/test_inventory.py --target wasm-gc
 
       - name: 安装 pycdlib（对拍用的另一种 ISO 实现）

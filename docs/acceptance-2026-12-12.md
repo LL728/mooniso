@@ -9,6 +9,9 @@ SHA256 `463B5AF0D13544C920DEDC2E73B8866F82E463C6A8F896858615C5892B120F5E`；
 
 判定口径：默认不通过；命令退出码非 0、输出与断言不符、或证据缺失，均判不通过。
 
+> 2026-12-12 第二轮复核：下面 §11 的“通过”是上一轮结论；本轮发现 4 个阻断项，
+> 最终判定与逐项证据见 §12.3。未执行的 `moon publish` 明确标为“未验证”。
+
 ---
 
 ## 1. 申报书与仓库事实
@@ -562,3 +565,78 @@ run `48973314647`（head `649e799`，push 到 master）：4 个 job 全 success�
 
 **总体判定：通过。** 8 项无阻断项；第 6 项的行为变更已在 CHANGELOG 声明，
 不属于「未声明的破坏性变更」。
+
+---
+
+## 12. 2026-12-12 第二轮整改：三方一致性与 v0.7.8 复验
+
+### 12.1 HEAD / tag / mooncakes 包三方一致性
+
+命令：
+
+```text
+$ git rev-parse HEAD
+9e6c4d33c075b70f4db8d64b1de4c2199b8bc1c2
+$ git rev-parse 'v0.7.13^{}'
+8af0bde4c699e35037de0381ed2bc393a39f28ec
+$ git rev-list --count HEAD
+139
+$ git rev-list --count 'v0.7.13^{}'
+136
+$ git diff --stat 'v0.7.13^{}' HEAD -- impl/ cmd/ facade.mbt
+（无输出）
+exit=0
+```
+
+| 位置 | 哈希 | 提交数 | 单测数 | 与包是否同源 |
+| --- | --- | --- | --- | --- |
+| 默认分支 HEAD（`master`） | `9e6c4d33c075b70f4db8d64b1de4c2199b8bc1c2`（采集时；最终以 `git rev-parse HEAD` 为准） | 139（以 `git rev-list --count HEAD` 为准） | 167 | **代码同源**；`git diff --stat v0.7.13^{} HEAD -- impl/ cmd/ facade.mbt` 为空，tag 后的差异在 docs / README / NOTICES / CI / tools，不改实现 |
+| tag `v0.7.13` | `8af0bde4c699e35037de0381ed2bc393a39f28ec` | 136 | 167（wasm-gc 与 js 各 167/167） | **是**：`package_manifest.py` 对 0.7.13 zip 输出 `same=115 mismatched=0 extra_in_zip=0` |
+| mooncakes `0.7.13` 包 | zip SHA256 `FE94A398067FC299CF10CBF058B3052C071768068937432B738380ED387FC834` | 136（包内 `moon.mod` 版本 0.7.13；对应 tag `8af0bde`） | 167（解压包内 wasm-gc 与 js 各 167/167） | **是**：115 个条目与 tag 逐文件一致；包内 `THIRD_PARTY_NOTICES.md` 是 0.7.13 发布时文本 |
+
+**选择：不退回 tag，也不新发版本。** 理由：`v0.7.13..HEAD` 的 `impl/`、`cmd/`、
+`facade.mbt` diff 为空；差异在文档、CI 与测试工具，不在实现代码。把 master 退回 tag
+会丢掉已完成的验收记录，新发版也不会改变代码。代码同源由上面的空 diff 与
+`package_manifest.py` 的 115/115 共同证明；最终推送后的 HEAD 以 `git rev-parse HEAD` 为准。
+
+### 12.2 v0.7.8 单测数复验（在 tag 上跑）
+
+命令：
+
+```text
+$ git -C <repo> worktree add --detach D:\mooniso-v078-check v0.7.8
+Preparing worktree (detached HEAD d8f7dd9)
+HEAD is now at d8f7dd9 release: 0.7.8
+$ cd D:\mooniso-v078-check
+$ Get-Content moon.mod | Select-String 'version'
+version = "0.7.8"
+$ moon test --target wasm-gc
+Total tests: 138, passed: 138, failed: 0.
+exit=0
+$ moon test --target js
+Total tests: 138, passed: 138, failed: 0.
+exit=0
+$ $files=Get-ChildItem impl -Filter '*wbtest.mbt'; $sum=0; foreach($f in $files){$n=(Select-String -Path $f.FullName -Pattern 'test "' -AllMatches).Matches.Count; $sum+=$n}; "files=$($files.Count) sum=$sum"
+files=33 sum=138
+```
+
+结论：v0.7.8 在 tag 上是 **33 个测试文件、138 条用例，wasm-gc 与 js 各 138/138**；
+不是用当前工作树或旧路径推算。证据文件：`docs/acceptance-2026-12-12.md:600-617`。
+
+### 12.3 第二轮 7 项判定
+
+| 项 | 判定 | 证据 |
+| --- | --- | --- |
+| 1 README 版本/数字 | 通过 | `README.md:213,235-247,256-266,330-338`；`Select-String README.md -Pattern '0\.7\.11\|161'` 无输出 |
+| 2 申报书/范围数字 | 通过 | `mooniso-申报书.md:7,55`；`docs/scope-this-round.md:1-14,186-190`；0.7.13 = 136 提交 / 167 单测 |
+| 3 HEAD/tag/包三方一致 | 通过 | 本节 `:574-596`；代码路径 diff 为空，包 115/115 |
+| 4 第三方归属原文 | 通过（仓库侧） | `THIRD_PARTY_NOTICES.md:7-48,51-101`；0.7.13 包内仍是发布时文本，未发 0.7.14，包内侧未验证 |
+| 5 AI 声明 | 通过 | `docs/ai-disclosure.md:1-84`；`README.md:266` 已链接 |
+| 6 演示来源/授权 | 通过 | `docs/demo/README.md:1-72`；`README.md:291` 已链接 |
+| 7 v0.7.8 单测复验 | 通过 | 本节 `:600-617`；tag 上 wasm-gc / js 各 138/138 |
+
+**第二轮 4 个阻断项（第 1–4 项）**：第 1–3 项已用本地命令与包内比对消除；第 4 项的
+仓库侧归属原文已补齐，0.7.13 发布包内的旧文本需要 0.7.14 才会更新，本次未执行
+`moon publish`，因此包内侧标为“未验证”，不写成已修复。
+
+

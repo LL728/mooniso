@@ -210,7 +210,7 @@ OK
 
 五类互不相同的判据，任何一类失败都会让 CI 变红：
 
-1. **单元测试 161 个**（0.7.11 包内 149；本轮新增 12 条边界/负向用例），wasm-gc 与 js 双后端各 161/161。负例覆盖截断、魔数破坏、both-endian 不一致、非法记录长度、越界 extent、32 位回绕、目录环、分配覆盖不足、超 4 GiB 长度、数据源越界与短读，确保"读坏了会报错"而不是"读出错数据"。
+1. **单元测试 167 个**（0.7.13 发布包内 167），wasm-gc 与 js 双后端各 167/167。负例覆盖截断、魔数破坏、both-endian 不一致、非法记录长度、越界 extent、32 位回绕、目录环、分配覆盖不足、超 4 GiB 长度、数据源越界与短读，确保"读坏了会报错"而不是"读出错数据"。
 2. **与 pycdlib 对拍**：读取侧对 Joliet / Rock Ridge / El Torito / UDF 共 6 个目录逐条比对名字、类型、大小；写入侧把生成的映像交回 pycdlib 读，比对目录树、启动项、UEFI 分节、符号链接目标。同一批对拍在 wasm-gc 与 js 两个后端各跑一遍（`--target` 可切换），避免只测一个后端、另一个后端漂移无人发现。
 3. **内核挂载**：CI 里用 Linux iso9660 驱动挂载我们自己生成的映像，按内容逐字节比对——驱动不认识我们的代码，只认识规范。
 4. **可复现性**：仓库内测试映像由 `tools/fixtures/build_corpus.py` 按规范构造，CI 每次重建并 `git diff --exit-code`，期望输出与代码行为不允许脱钩。
@@ -229,18 +229,22 @@ python tools/oracle/pycdlib_write.py             # 写入侧对拍
 python tools/oracle/udf_bounds.py                # UDF 版本边界：元数据/虚拟/Sparable 分区必须被拒绝（--target 同上）
 ```
 
-### 三行复现（2026-12-09 本机实测）
+### 三行复现（2026-12-12 本机实测）
 
 ```bash
-# ① 任意空工程：安装当前已发布版本 0.7.11。
-#    0.7.11 于 2026-12-09 发布；0.7.9 含 2026-12-04 的 UDF 空洞修复 c19cb17；
+# ① 任意空工程：安装当前已发布版本 0.7.13。
+#    0.7.13 于 2026-12-12 发布；0.7.9 含 2026-12-04 的 UDF 空洞修复 c19cb17；
 #    0.7.7 及更早的发布包早于该提交。
-moon add LL728/mooniso@0.7.11
-# 本机输出应为：Using cached LL728/mooniso@0.7.11 / Using cached moonbitlang/x@0.5.7
+moon add LL728/mooniso@0.7.13
+# 本机实际输出：
+# Registry index updated successfully
+# Symbols updated successfully
+# Using cached LL728/mooniso@0.7.13
+# Using cached moonbitlang/x@0.5.7
 
-# ② 仓库根目录：单测（--target js 本机同为 149/149）
+# ② 仓库根目录：单测（--target js 本机同为 167/167）
 moon test --target wasm-gc
-# Total tests: 149, passed: 149, failed: 0.
+# Total tests: 167, passed: 167, failed: 0.
 
 # ③ 仓库根目录：读侧与 pycdlib 基准清单对拍（只读 tools/expected，不要求本机装 pycdlib）
 python tools/oracle/pycdlib_read.py
@@ -249,16 +253,17 @@ python tools/oracle/pycdlib_read.py
 ```
 
 本机为 Windows + `moonc v0.10.20+65efd5b93`；CI 用 `moonc v1.0.0-rc2+ca74ebe6d`（≥ 验收下限
-`1.0.0-rc1`）。当前 `0.7.11` / `af2bb0b` 的
-[run 48344751573](https://github.com/LL728/mooniso/actions/runs/48344751573) 四个作业全部 success，
-`单元测试 / wasm-gc` 与 `单元测试 / js` 各有 `Total tests: 149, passed: 149, failed: 0.`
-（0.7.11 包内历史值；本轮新增 12 条后本地为 `161/161`，新 CI 待推送后复跑）；
+`1.0.0-rc1`）。当前发布点 `0.7.13` / `8af0bde`；master 在发布点后只追加文档、验收记录与
+测试工具（2026-12-12 采集时 HEAD 为 `9e6c4d3`），`impl/`、`cmd/`、`facade.mbt` 无差异。`0.7.13` 的
+[run 48973314647](https://github.com/LL728/mooniso/actions/runs/48973314647) 四个作业全部 success，
+`单元测试 / wasm-gc` 与 `单元测试 / js` 各有 `Total tests: 167, passed: 167, failed: 0.`；
 0.7.8 发布提交 d8f7dd9 的
 [run 47512595450](https://github.com/LL728/mooniso/actions/runs/47512595450) 三个作业全部 success，
 两个测试作业各为 `138/138`（历史值）。
 
 逐条断言的证据与提交号见 [docs/acceptance.md](docs/acceptance.md)（A01–A39 台账）。mooncakes 包内的
-`docs/acceptance.md` 是 0.7.11 发布时的快照；后续新增断言只在 GitHub 仓库更新，对照时以仓库版本为准。
+`docs/acceptance.md` 是 0.7.13 发布时的快照；后续新增断言只在 GitHub 仓库更新，对照时以仓库版本为准。
+AI 辅助范围与人工复核见 [docs/ai-disclosure.md](docs/ai-disclosure.md)。
 
 ## 演示
 
@@ -277,12 +282,13 @@ python tools/oracle/pycdlib_read.py
 
 ```bash
 python tools/demo/terminal_cast.py     # 终端动画版
-pwsh -File tools/demo/narrate.ps1      # 旁白（System.Text→wav，需 Windows）
+pwsh -File tools/demo/narrate.ps1      # 旁白（System.Speech→wav，需 Windows）
 python tools/demo/official.py          # 正式版
 python tools/demo/wasm_evidence.py     # wasm-gc 运行记录（txt + png）
 ```
 
 旁白 wav 与中间产物不入库：`narrate.ps1` 按 `manifest.json` 重录后即可重建正式版，仓库只保留成品视频。
+素材来源、录制工具、系统字体/语音的第三方状态与授权见 [docs/demo/README.md](docs/demo/README.md)。
 
 ## 边界
 
@@ -321,14 +327,15 @@ python tools/demo/wasm_evidence.py     # wasm-gc 运行记录（txt + png）
 
 ## 版本
 
-完整版本演进（0.3.1 → 0.7.11，含 0.7.x 每项修复的提交号）见 [CHANGELOG.md](CHANGELOG.md)。
+完整版本演进（0.3.1 → 0.7.13，含 0.7.x 每项修复的提交号）见 [CHANGELOG.md](CHANGELOG.md)。
 
-仓库为 `0.7.11`（2026-12-09 发布；mooncakes 当前为 0.7.11）。
-0.7.11 修单目录条目较多时 Rock Ridge 占位 extent 过小导致的静默丢文件，`verify` 增加目录
-声明尺寸/尾部填充/ISO 与 Joliet 根条目数交叉校验，读取侧对损坏目录记录长度返回
-`BadDescriptor`；单测 139→149。本轮（2026-12-12）再新增 12 条边界/负向用例，工作树 161/161。
-源码规模按原口径复测：库 5,286 行（`impl` 非测试 4,573 +
-`cmd/main` 691 + 根 `facade.mbt` 22），测试 3,103 行（36 个 `impl/*wbtest.mbt`），不含
+仓库为 `0.7.13`（2026-12-12 发布；mooncakes 当前为 0.7.13）。
+0.7.13 是当前发布点（提交 `8af0bde`；master 在发布点后只追加文档、验收记录与测试工具，
+不改 `impl/`、`cmd/`、`facade.mbt`），
+包内同时含 `LICENSE` 与 `THIRD_PARTY_NOTICES.md`；单测 167/167 双后端全绿。0.7.13 之前的
+缺陷修复与测试增量见 [CHANGELOG.md](CHANGELOG.md)，本 README 不再重复过期数字。
+源码规模按原口径复测（2026-12-12）：库 5,119 行（`impl` 非测试 4,433 +
+`cmd/main` 665 + 根 `facade.mbt` 21），测试 3,269 行（37 个 `impl/*wbtest.mbt`），不含
 `examples`。
 
 0.7.10 为 2026-12-07 发布的文档版本：包内 README 的安装行从 `@0.7.8` 改为 `@0.7.10`；

@@ -1,0 +1,74 @@
+# 演示素材来源与授权
+
+本目录保存 mooniso 的演示视频、封面、wasm-gc 运行记录与发布物示例。所有画面均来自
+本仓库真实命令输出；没有使用第三方录屏素材、音乐、图标或 stock footage。
+
+## 1. 录制日期与工具
+
+- **当前入库版本**：2026-12-07 最后重录（初版 2026-11-07）。
+  - `mooniso-demo-official.mp4`：commit `8019e67`，2026-12-07 23:01:40 +0800。
+  - `mooniso-demo.mp4`：commit `2ee2133`，2026-12-07 23:27:27 +0800。
+- **录制工具**：
+  - `tools/demo/terminal_cast.py`：执行真实 CLI 命令，把捕获到的 stdout 渲染成
+    1600×900 终端动画，再由 `ffmpeg` 编码为 MP4；不是录屏。
+  - `tools/demo/official.py`：1920×1080 正式版，读取 `narration/manifest.json`，
+    合成终端画面、字幕与旁白，再调用 `ffmpeg` 封装音轨。
+  - `tools/demo/wasm_evidence.py`：运行 wasm-gc 产物，生成
+    `wasm-gc-cli.txt` 与 `wasm-gc-cli.png`。
+  - `tools/demo/narrate.ps1`：生成旁白 wav 与 `narration/manifest.json`。
+
+## 2. 旁白怎么生成
+
+`tools/demo/narrate.ps1` 使用 Windows `System.Speech.Synthesis.SpeechSynthesizer`
+（不是 `System.Text`），选择系统语音 `Microsoft Huihui Desktop`，`Rate = -1`，逐句
+输出 22050 Hz / 16 bit / 单声道 wav，并按 44,100 字节/秒计算时长写入
+`narration/manifest.json`。wav 与中间帧不入库，仓库只保留成品视频与 manifest；
+重录命令：
+
+```powershell
+pwsh -File tools/demo/narrate.ps1
+python tools/demo/official.py
+```
+
+manifest 当前有 8 句旁白；第 8 句写的是“一百三十八个测试”，对应视频录制时的历史值
+138。当前仓库是 167 个单测；视频没有重录，因此不把 138 当作当前测试数。当前测试数
+以 `moon test` 输出和 [README](../../README.md) 为准。
+
+## 3. 画面里的第三方素材
+
+| 素材 | 来源 | 许可证/分发状态 |
+|---|---|---|
+| `Consolas` 字体 | Windows 系统字体 `%WINDIR%\Fonts\consola.ttf` | Microsoft 专有字体；仓库不复制字体文件，视频中仅为渲染后的字形 |
+| `Microsoft YaHei` 字体 | Windows 系统字体 `%WINDIR%\Fonts\msyh.ttc` | Microsoft 专有字体；仓库不复制字体文件，视频中仅为渲染后的字形 |
+| `Microsoft Huihui Desktop` 语音 | Windows `System.Speech` 系统语音 | Microsoft 专有语音；仓库不复制语音模型，仅成品视频含合成音频 |
+| `ffmpeg` / Pillow | 本机构建工具，不进入视频画面 | 工具本身不随仓库分发；仓库不复制其源码或二进制 |
+| 音乐 / 图标 / 图片 / 录屏 | 无 | 未使用 |
+
+除上述系统字体与系统语音外，画面、字幕、终端布局、封面均来自本仓库脚本与真实命令
+输出；没有第三方图片、图标、音乐或录像片段。
+
+## 4. 授权
+
+- `tools/demo/*.py`、`tools/demo/narrate.ps1`、`docs/demo/*.mp4`、`poster.png`、
+  `release-demo.iso`、`wasm-gc-cli.*` 与本仓库其他原创文件一样，按 **Apache-2.0**
+  提供（见根目录 `LICENSE`）。
+- 上述 Windows 系统字体与系统语音不适用 Apache-2.0；它们由 Microsoft 的 Windows
+  许可约束。仓库只保留渲染后的视频/图片，不单独分发字体或语音模型。再分发视频前，
+  使用方应自行确认其 Windows 字体/语音许可是否覆盖相应使用场景。
+- `release-demo.iso` 由 mooniso 从 `examples/release_demo/src` 生成，内容为仓库原创的
+  示例文本与 4 KiB 启动占位文件；不含第三方启动镜像或发行版内容。
+- `wasm-gc-cli.png` / `wasm-gc-cli.txt` 是 `tools/demo/wasm_evidence.py` 的真实运行
+  记录，按 Apache-2.0 提供。
+
+## 5. 复核命令
+
+```text
+$ git log -1 --format='%h %ad %s' --date=iso -- docs/demo/mooniso-demo-official.mp4
+8019e67 2026-12-07 23:01:40 +0800 demo: 旁白与画面测试数同步 138，修复 wav 时长估算导致的音画不同步
+
+$ git log -1 --format='%h %ad %s' --date=iso -- docs/demo/mooniso-demo.mp4
+2ee2133 2026-12-07 23:27:27 +0800 docs(demo): 终端动画版视频单测数 57→138，重渲 mooniso-demo.mp4（42.10s）
+
+$ Get-Content docs/demo/narration/manifest.json | ConvertFrom-Json | Measure-Object
+Count: 8
+```

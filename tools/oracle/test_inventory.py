@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """打印每个测试文件的用例数，并与 moon test 的汇总对账。
 
-目的：让 CI 日志能看出 161 条用例分布在哪些文件、是否全部被 moon test 执行。
+目的：让 CI 日志能看出 167 条用例分布在哪些文件、是否全部被 moon test 执行。
 MoonBit 的 `moon test` 只打印总数，本脚本额外解析 `impl/*wbtest.mbt` 的
 `test "..."` 声明，逐文件计数；总数必须与 `Total tests` 相等，否则退出 1。
 
