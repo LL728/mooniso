@@ -815,6 +815,11 @@ pub fn IsoImage::validate(self : IsoImage) -> ValidationReport {
     let dir = stack.pop().unwrap()
     directories = directories + 1
     let entries = self.list_dir(dir) catch {
+      // 日期非法单独记账，避免被"无法列出目录"这类笼统文案吞掉。
+      BadDate(field) => {
+        problems.push("日期字段越界（" + field + "）: " + dir)
+        continue
+      }
       _ => {
         problems.push("无法列出目录: " + dir)
         continue
@@ -824,12 +829,17 @@ pub fn IsoImage::validate(self : IsoImage) -> ValidationReport {
     // 目录记录长度字段被篡改时会吞掉后续记录，只靠 list_dir 看不出来（会得到空目录），
     // 这条结构断言能把那种损坏拦下来。
     let raw = self.read_directory(self.find_record(dir)) catch {
+      BadDate(field) => {
+        problems.push("日期字段越界（" + field + "）: " + dir)
+        continue
+      }
       _ => {
         problems.push("目录记录无法读取: " + dir)
         continue
       }
     }
     let layout = self.directory_layout_problem(self.find_record(dir)) catch {
+      BadDate(field) => Some("日期字段越界（" + field + "）: " + dir)
       _ => Some("目录布局无法读取: " + dir)
     }
     match layout {

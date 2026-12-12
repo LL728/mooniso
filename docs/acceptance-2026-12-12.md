@@ -1,0 +1,491 @@
+# mooniso 验收整改证据（2026-12-12）
+
+基线：`HEAD = af2bb0b`（tag `v0.7.11`，132 提交）；申报书原文备份在
+`mooniso-申报书.原始-2026-12-05.md`（仓库外，3,058 B，mtime 2026-12-05 19:12:16，
+SHA256 `463B5AF0D13544C920DEDC2E73B8866F82E463C6A8F896858615C5892B120F5E`；
+修改后 `A4C531CDC3564DF5DF60973D593DC4676B976A815A07E77E8ECCF60EA87F2A0F`）。
+本文件只记录实际跑过的命令与输出；没跑的一律写“未验证”。
+
+判定口径：默认不通过；命令退出码非 0、输出与断言不符、或证据缺失，均判不通过。
+
+---
+
+## 1. 申报书与仓库事实
+
+### 1.1 版本口径
+
+命令：
+
+```text
+$ git -C <repo> rev-list --count v0.7.8
+101
+$ git -C <repo> rev-list --count v0.7.11
+132
+$ git -C <repo> rev-list --count HEAD
+132
+$ git -C <repo> show -s --format='%H %d %s' v0.7.8
+d8f7dd9...  (tag: v0.7.8) release: 0.7.8
+$ git -C <repo> show -s --format='%H %d %s' v0.7.11
+af2bb0b...  (HEAD -> master, tag: v0.7.11, origin/master) docs(acceptance): A38 ...
+$ moon search mooniso
+LL728/mooniso@0.7.11 (276 downloads)
+```
+
+关键输出：`v0.7.8` 指向 `d8f7dd9`，恰好 **101** 个提交、`moon.mod` 版本
+`0.7.8`；`v0.7.11` 指向 `af2bb0b`，**132** 个提交、版本 `0.7.11`；mooncakes
+最新为 `0.7.11`。申报书已改为双口径：核心功能交付于 0.7.8（101 提交、138 单测），
+验收以 0.7.11（132 提交、149 单测）为准。
+
+证据文件:行号：
+
+- `mooniso-申报书.md:7`（版本口径）
+- `mooniso-申报书.md:55`（交付数字与 161 工作树说明）
+- `docs/scope-this-round.md:6-12`（历史基线/本期/当前总量）
+
+**判定：通过（本地）。**
+
+### 1.2 v0.7.8 tag 的远端可见性
+
+命令：
+
+```text
+$ git -C <repo> tag -n3 --list
+v0.7.11         0.7.11
+v0.7.8          0.7.8 release: core read/write functionality (101 commits, published 2026-12-05)
+$ git -C <repo> ls-remote --tags origin
+0a39f118...  refs/tags/v0.7.11
+af2bb0b...   refs/tags/v0.7.11^{}
+```
+
+关键输出：本地 `v0.7.8` 已建（annotated tag，指向 `d8f7dd9`）；远端只有
+`v0.7.11`，**没有 `v0.7.8`**。如果验收方直接查 GitHub tag 列表，本条仍不成立。
+补推命令（需点名授权）：
+
+```bash
+git -C <repo> push origin v0.7.8
+```
+
+证据文件:行号：`docs/scope-this-round.md:8`（本地 tag 口径）。
+
+**判定：不通过（远端缺失）。** 本地证据齐全，但远端未推送；未推送前不能写“已补 tag”。
+
+### 1.3 UDF “已实现 / 未覆盖”拆分
+
+申报书已从混写改为两块：
+
+- `mooniso-申报书.md:15-20`：已实现并可复现验证（读/写/CLI/大映像）。
+- `mooniso-申报书.md:22-27`：目标/未覆盖（UDF 1.50/2.00、UDF 写、266、VAT 等）。
+- `mooniso-申报书.md:29-49`：UDF 1.02 逐条表，261/259/260/258/257、short/long AD、
+  64 位长度、非 2048 块拒绝、266 拒绝、metadata/virtual/sparable 拒绝，每条都有
+  `测试文件:用例名`。
+
+UDF 边界写法已收紧为：1.50 不在声明范围、没有版本号白名单；2.00 的 266 与
+2.50/2.60 的元数据分区检测到即拒绝。未再声称“1.50 完整读取”。
+
+**判定：通过（文本层面）。**
+
+---
+
+## 2. 本期范围清单
+
+命令与输出：
+
+```text
+$ git -C <repo> rev-list --count d8f7dd9..HEAD
+31
+$ bash -lc "git log --since='2026-12-05 19:05:27 +0800' \
+    --until='2026-12-10 23:59:59 +0800' --oneline | wc -l"
+31
+$ git -C <repo> diff --stat d8f7dd9..HEAD | tail -1
+38 files changed, 1919 insertions(+), 111 deletions(-)
+```
+
+空提交/仅格式化提交检查（逐个提交执行 `diff-tree` 与
+`git show --ignore-all-space --ignore-blank-lines --numstat`）：
+
+```text
+空提交 0
+仅格式化提交 0
+```
+
+文件清单已按区域归类（库实现 / 测试 / CI 对拍 / 文档示例），并给出
+“不是机械生成、不是拆分 commit”的四条依据：两个实质代码提交各自对应一组独立缺陷；
+5 个 CI 提交逐次定位不同根因；新增测试断言具体值；文档提交与代码提交可追溯。
+
+证据文件:行号：
+
+- `docs/scope-this-round.md:6-12`（起止日期与 101/31/132）
+- `docs/scope-this-round.md:61-83`（空提交/格式化检查）
+- `docs/scope-this-round.md:85-139`（38 文件清单与 +1919/−111）
+- `docs/scope-this-round.md:141-161`（非机械生成/非拆分说明）
+
+**判定：通过。**
+
+---
+
+## 3. 发布包许可证归属
+
+### 3.1 0.7.11 包内是否同时含 LICENSE 与 NOTICES
+
+命令（读 mooncakes 缓存 zip，不重新下载）：
+
+```text
+$ python - <<'PY'
+zip = .../registry/cache/LL728/mooniso/0.7.11.zip
+entries = 109
+for n in ("LICENSE", "THIRD_PARTY_NOTICES.md"):
+    print(n, size)
+PY
+LICENSE 11560
+THIRD_PARTY_NOTICES.md 1988
+entries=109
+tools/* = 31
+```
+
+关键输出：**0.7.11 包内已经同时含 `LICENSE`（11,560 B）与
+`THIRD_PARTY_NOTICES.md`（1,988 B）**，共 109 个条目，`tools/` 31 个条目。
+包内第三方命中只有本仓库自己的脚本名（`tools/fixtures/pycdlib_corpus.py`、
+`tools/oracle/pycdlib_read.py`、`tools/oracle/pycdlib_write.py`），没有 pycdlib /
+libarchive / 内核源码或二进制。
+
+zip SHA256：`844BFA14599917B909E8BB18E3EFF6DD7E7E95A10A9FC72B1BD294122FC15E7E`。
+
+证据文件:行号：
+
+- `THIRD_PARTY_NOTICES.md:5-9`（0.7.11 包内两文件与 109 条目）
+- `THIRD_PARTY_NOTICES.md:14-21`（pycdlib LGPL-2.1，仅测试期 oracle、不随包）
+- `THIRD_PARTY_NOTICES.md:23-29`（Linux isofs，仅 CI 挂载）
+- `THIRD_PARTY_NOTICES.md:31-41`（libarchive / Windows CDFS）
+- `THIRD_PARTY_NOTICES.md:43-48`（tools/ 随包但不含第三方）
+
+**判定：通过（文件存在性）。**
+
+### 3.2 包内 NOTICES 文本仍是旧版
+
+0.7.11 包内的 `THIRD_PARTY_NOTICES.md` 仍写着：
+
+```text
+当前已发布的 0.7.10 包内只有 LICENSE，没有本文（本文为仓库侧新增，下次发布时随包进入）
+以上组件均未出现在发布 zip 的 104 个条目中
+```
+
+这与 0.7.11 的 109 条目、包内含本文的事实不符。仓库侧已改为 0.7.11 口径；
+但**包内文本不会因仓库修改而变化**。要让包内文本也正确，只能再发一个版本（例如
+0.7.12）。本次未执行 `moon publish`，因此：
+
+**判定：未验证（0.7.12 文本随包）。** 法律缺口（包内缺 NOTICES）在 0.7.11 已不存在；
+剩下的是过期描述，不是 4(d) 缺失。
+
+---
+
+## 4. 干净目录从零复现
+
+目录：全新 `git clone https://github.com/LL728/mooniso.git`（非本地拷贝），
+`HEAD = af2bb0b`，工作区干净。工具链：`moon 0.1.20261104` /
+`moonc v0.10.20+65efd5b93`、Node `v22.23.2`、Python `3.13.16`。
+
+命令、退出码与尾部输出：
+
+```text
+$ moon update
+Registry index updated successfully
+Symbols updated successfully
+exit=0
+
+$ moon check --target wasm-gc --deny-warn
+Finished. moon: ran 19 tasks, now up to date
+exit=0
+
+$ moon build --target wasm-gc
+Artifacts:
+  LL728/mooniso/cmd/main              wasm-gc  .../main.wasm
+  LL728/mooniso/examples/readme_demo  wasm-gc  .../readme_demo.wasm
+  LL728/mooniso/examples/roundtrip    wasm-gc  .../roundtrip.wasm
+exit=0
+
+$ moon test --target wasm-gc
+Total tests: 149, passed: 149, failed: 0.
+exit=0
+
+$ moon test --target js
+Total tests: 149, passed: 149, failed: 0.
+exit=0
+
+$ moon run examples/readme_demo
+built=59392 bytes
+MOONISO_DEMO
+/Docs	2048
+/Docs/note.md	7
+/link.txt	0
+read_file=7 bytes
+read_range=4 bytes
+validate: problems=0
+exit=0
+
+$ moon run examples/roundtrip
+built image: 59392 bytes
+volume_id=MOONISO_DEMO
+joliet=true  rock_ridge=true
+...
+validate: directories=2 files=2 problems=0
+exit=0
+```
+
+说明：干净 clone 是 `af2bb0b`，所以是 **149** 条；本轮新增的 12 条在未提交的工作树里，
+所以本地工作树是 161 条。README 已补：MoonBit 工具链、Node ≥ 22、Python ≥ 3.10 +
+`pycdlib`、`moon add LL728/mooniso` + `moonbitlang/x@0.5.7`。没有出现 README 未写但
+实际阻断的步骤。
+
+证据文件:行号：
+
+- `README.md:23-75`（安装段与工具链/运行时）
+- `README.md:7-21`（读写边界）
+- `README.md:322-337`（版本与 CI 口径）
+
+**判定：通过。**
+
+---
+
+## 5. CI 绿色 run 与 UDF 边界步骤
+
+push 到 `master` 的完整 run：
+
+```text
+https://github.com/LL728/mooniso/actions/runs/48344751573
+event = push, headBranch = master
+headSha = af2bb0b279527c098ccb2aba392d3e9dd91ed3af
+status = completed, conclusion = success
+jobs:
+  代码库自身门禁        success
+  单元测试 / js         success
+  单元测试 / wasm-gc    success
+  独立实现对拍          success
+```
+
+UDF 版本边界步骤（`独立实现对拍` job，step 名
+“UDF 版本边界 —— 不支持的布局必须显式拒绝”）日志：
+
+```text
+ok   udf-metadata-partition 被显式拒绝（退出码 1）
+ok   udf-virtual-partition 被显式拒绝（退出码 1）
+ok   udf-sparable-partition 被显式拒绝（退出码 1）
+ALL PASS
+...
+ok   udf-metadata-partition 被显式拒绝（退出码 1）
+ok   udf-virtual-partition 被显式拒绝（退出码 1）
+ok   udf-sparable-partition 被显式拒绝（退出码 1）
+ALL PASS
+```
+
+`tools/oracle/udf_bounds.py` 的断言不是“不 panic”，而是：
+
+- `udf-ls` 退出码必须为 `1`；
+- stdout 必须含 `[LAYOUT]`；
+- 必须含对应布局名（`udf-metadata-partition` / `udf-virtual-partition` /
+  `udf-sparable-partition`）；
+- `udf-cat` 退出码必须为 `1`；
+- 最后打印 `ALL PASS (3 layouts)`。
+
+证据文件:行号：
+
+- `tools/oracle/udf_bounds.py:96-102`（`udf-ls` 退出码 1 + `[LAYOUT]` + 布局名）
+- `tools/oracle/udf_bounds.py:104-106`（`udf-cat` 退出码 1）
+- `.github/workflows/ci.yml:128-129`、`:145-146`（两步 UDF 边界）
+- `docs/acceptance.md` A38（run 48344751573 四作业 success）
+
+**判定：通过（0.7.11 / 149 条）。** 本轮新增 161 条与 content_hash 两步尚未推送，
+所以没有对应的新 run；新 CI 状态未验证。
+
+---
+
+## 6. 正确性证据强化
+
+### 6.1 新增用例
+
+`impl/negative_wbtest.mbt`（10 条，新增 4 条）：
+
+- `:133 truncated in the middle of the primary descriptor is rejected` —
+  断言 `Truncated`。
+- `:148 root extent beyond the image is rejected with Truncated` — 断言 `Truncated`。
+- `:164 udf rejects an extended file entry (tag 266) with UnsupportedLayout` —
+  断言 `UnsupportedLayout("udf-extended-file-entry")`。
+- `:181 malformed SUSP PX entry with no payload is rejected with Truncated` —
+  断言 `Truncated`。
+
+`impl/acceptance_boundary_wbtest.mbt`（8 条）：
+
+- `:26 empty directory lists zero entries and validates clean` — 空目录 0 条、
+  `validate().problems.length()==0`。
+- `:60 file of exactly 2048 bytes ends on a block boundary without extra bytes` —
+  2048 B、首字节 0、末字节 `2047 % 251`。
+- `:74 file of 2049 bytes crosses one 2048 boundary and range reads stay exact` —
+  2049 B；`read_range(2047,2)` 返回 2 字节；`read_range(2048,1)` 返回 1 字节。
+- `:88 duplicate add_file reports iso9660-duplicate-path with the path` —
+  错误名含 `iso9660-duplicate-path` 与 `/A.TXT`。
+- `:103 case-only name collision without rock ridge reports iso9660-name-collision` —
+  错误名含 `iso9660-name-collision` 与 `/A.TXT`。
+- `:197 three multi-extent segments merge to one entry and concatenate in order` —
+  3 段 2+2+1，合并后 size 5，内容 `10 11 20 21 30`。
+- `:214 path table of exactly 254 bytes is accepted` — PVD 偏移 132 的 LE32 = 254，
+  `path_table().length()==17`，`validate` 0 问题。
+- `:226 path table of exactly 256 bytes is accepted` — 同上，256。
+
+路径表 255 B 的说明：根记录 10 B，子目录记录 `8 + len_di + 偶数补齐`，总长恒为偶数，
+**255 不可达**；因此测的是最近边界 254/256，而不是伪造一个 255。
+
+### 6.2 测试总数与双后端
+
+```text
+$ moon test --target wasm-gc
+Total tests: 161, passed: 161, failed: 0.
+$ moon test --target js
+Total tests: 161, passed: 161, failed: 0.
+$ python tools/oracle/test_inventory.py --target wasm-gc
+declared_total=161
+moon_test: total=161 passed=161 failed=0 target=wasm-gc
+ALL PASS: 161/161 cases across 36 files
+```
+
+逐文件计数（节选）：`negative_wbtest.mbt 10`、`acceptance_boundary_wbtest.mbt 8`、
+`e167_udf_wbtest.mbt 14`、`write_e119_wbtest.mbt 15`、`tree_wbtest.mbt 10`。
+
+### 6.3 pycdlib 内容哈希差分
+
+```text
+$ python tools/oracle/content_hash.py --target wasm-gc
+ok   minimal.iso    /HELLO.TXT                       17 B  sha256=897696d5fbac721f
+ok   minimal.iso    /SUB/INNER.TXT                   11 B  sha256=12178d1258007fad
+ok   files.iso      /BIG.BIN                       5000 B  sha256=34398b85297bf7d9
+ok   files.iso      /EMPTY.TXT                        0 B  sha256=e3b0c44298fc1c14
+ok   files.iso      /TEXT.TXT                        18 B  sha256=e9024f1a07d29d52
+ok   joliet.iso     /Hello.txt                       15 B  sha256=c16dc68f0a98e5ce
+ok   joliet.iso     /资料/...txt                      5 B  sha256=bbdbb75b415ee9a4
+ok   joliet.iso     /资料/说明.txt                   13 B  sha256=b3cb8a4ac6ae3c63
+ok   rockridge.iso  /Hello.txt                       19 B  sha256=2d033b8ff29fc3b9
+ok   rockridge.iso  /Docs/Note.txt                   10 B  sha256=9094abb655b0b183
+compared: images=4 dirs=7 files=10 skipped_symlinks=1 mismatches=0
+ALL PASS (content SHA256)
+```
+
+`BIG.BIN` 是 5000 B 的三段 multi-extent（2048+2048+904），内容哈希与 pycdlib 一致，
+不是“非空即过”。`--target js` 同样 10 文件、0 mismatch。UDF 视角不在本脚本：
+pycdlib 的 UDF 读接口与 ISO 视角不同；UDF 内容由 `e167_udf_wbtest.mbt` 与
+`udf_corpus.py` 清单覆盖。
+
+证据文件:行号：
+
+- `impl/negative_wbtest.mbt:133-178`
+- `impl/acceptance_boundary_wbtest.mbt:26-219`
+- `tools/oracle/content_hash.py:1-145`
+- `tools/oracle/test_inventory.py:1-63`
+- `.github/workflows/ci.yml:98-99`（CI 逐文件计数）、`:122-123`/`:139-140`
+  （CI 内容哈希）
+
+### 6.4 仍未满足的两条
+
+1. **畸形 SUSP 条目长度越过 area 末尾**：`impl/p1282_susp.mbt:81-84` 在
+   `len < 4 || i + len > area.length()` 时执行 `break`，不抛 `IsoError`。新增的
+   `malformed SUSP PX entry with no payload`（`negative_wbtest.mbt:181`）覆盖的是
+   `len=4`、`susp_u32_both` 越界，能报 `Truncated`；但“长度字段声称 20、area 只剩
+   10”这类条目仍被静默忽略。按“全部必须返回具体错误变体”判 **不通过**。
+2. **非法日期**：`date_validate_wbtest.mbt:48-60` / `:62-73` 断言的是
+   `ValidationReport.problems` 里的“月份越界”“日期越界”，不是 `IsoError` 变体；
+   CLI `verify` 退出码 1。若验收按字面要求 `IsoError`，判 **不通过**；若接受
+   “`verify` 结构化问题清单 + 非零退出码”，则可算通过。本报告按严格口径记为
+   **不通过**（但 161/161 与内容哈希本身通过）。
+
+**判定：不通过（两条未满足）。** 本地 161/161 + 内容哈希通过；上述两条未满足。
+CI 上的 161/161 与新差分步骤未验证（需推送）。
+
+---
+
+## 7. README 四个必需段落
+
+- 目标与覆盖范围：`README.md:7-21`，读写表 + “读支持 ISO 9660 / Joliet / RR /
+  El Torito / UDF 1.02（只读）；写支持 level 1/2/3 + Joliet + RR + El Torito；
+  UDF 只读”。
+- 安装：`README.md:23-75`，`moon add LL728/mooniso` + `moon add moonbitlang/x@0.5.7`
+  + `moon update`，并写了 MoonBit/Node/Python 版本。
+- CLI 十子命令：`README.md:106-207`，十个真实命令 + 真实输出（info/ls/tree/cat/
+  extract/extract-all/verify/udf-ls/udf-cat/create），含 `create out.iso ...`
+  的 `bootable=true`、`verify OK`。
+- 已知限制与明确不支持：`README.md:287-314`，逐条写“不支持”：UDF 1.50/2.00、
+  UDF 写、266、VAT/Sparable、>4 GiB 整文件、>2 GiB ISO `read_file`、稀疏文件、
+  zisofs/HFS/FFI/DOM。
+
+CLI 输出实测退出码均为 0；`extract` 父目录不存在时退出 1，这一行为已写进 README。
+`extract-all` 会创建目标目录并报告跳过数。
+
+**判定：通过。**
+
+---
+
+## 8. 最终自检
+
+### 8.1 HEAD / tag / mooncakes 是否同一份代码
+
+```text
+$ python tools/oracle/package_manifest.py \
+    --zip %USERPROFILE%/.moon/registry/cache/LL728/mooniso/0.7.11.zip \
+    --tag v0.7.11
+zip_sha256=844BFA14599917B909E8BB18E3EFF6DD7E7E95A10A9FC72B1BD294122FC15E7E
+zip_entries=109
+zip_version = "0.7.11"
+same=109 mismatched=0 extra_in_zip=0
+expected_not_shipped=['.github/workflows/ci.yml', '.gitignore']
+ALL PASS: zip 内容与 tag 逐文件一致
+```
+
+结论：tag `v0.7.11` 与 mooncakes 0.7.11 的 **109 个文件逐文件一致**（行尾按 LF
+归一；`.gitignore` 与 `.github/` 是仓库侧文件，mooncakes 不收录）。HEAD 即
+`v0.7.11`（`af2bb0b`）。`moon.mod` 版本：tag/包均为 `0.7.11`。
+
+### 8.2 干净 clone 与 mooncakes 版本各跑一遍
+
+- 干净 clone（`af2bb0b`）：149/149 wasm-gc、149/149 js；readme_demo 与 roundtrip
+  退出 0（见第 4 节）。
+- mooncakes 0.7.11 解压包：`moon update` 后 149/149 wasm-gc、149/149 js；
+  readme_demo 与 roundtrip 退出 0。
+- 全新空工程 `moon new` + `moon add LL728/mooniso@0.7.11`（自动带入
+  `moonbitlang/x@0.5.7`）+ 显式 `moon add moonbitlang/x@0.5.7`：两条 add 均 exit 0；
+  `moon run cmd/main` 输出 `volume_id=CONSUMER`、`read_file=20 bytes`、
+  `validate_problems=0`，退出 0。
+
+### 8.3 仓库产物排查
+
+```text
+$ git ls-files | Select-String '(^|/)_build/|(^|/)target/|\.mbti$|__pycache__|\.pyc$|\.class$|\.o$|\.wasm$'
+NONE
+$ git ls-files | Measure-Object -Line
+111
+$ git grep -n -I -E '<用户目录前缀>|<项目盘符前缀>|<手机号>|<姓名>|<主机名>'
+NONE
+```
+
+实际扫描模式包含本机用户目录前缀、项目盘符前缀、手机号、姓名与主机名；为避免把
+本机路径再写回仓库，这里用占位符代替，输出为 `NONE`。
+
+`_build/` 在磁盘上存在但被 `.gitignore` 覆盖，未进入 `git ls-files`；`*.mbti`、
+`target/`、`__pycache__` 同样未跟踪。本轮改动只涉及：
+`.github/workflows/ci.yml`、`CHANGELOG.md`、`README.md`、
+`THIRD_PARTY_NOTICES.md`、`impl/negative_wbtest.mbt`、新增
+`docs/scope-this-round.md`、`impl/acceptance_boundary_wbtest.mbt`、
+`tools/oracle/content_hash.py`、`tools/oracle/test_inventory.py`、
+`tools/oracle/package_manifest.py`。
+
+**判定：通过（代码一致性/产物）；远端 `v0.7.8` tag 仍未推送（见 1.2，不通过）。**
+
+---
+
+## 总表
+
+| 项 | 判定 | 关键缺口 |
+|---|---|---|
+| 1 申报书事实 | 不通过 | 远端缺 `v0.7.8` tag；本地已建，需 `git push origin v0.7.8` |
+| 2 本期范围 | 通过 | 无 |
+| 3 许可证 | 通过（文件存在） | 0.7.11 包内 NOTICES 文本仍是旧版；0.7.12 未发布 |
+| 4 干净复现 | 通过 | 无（新 12 条未提交，clone 仍 149） |
+| 5 CI run | 通过（0.7.11） | 161 条与新差分步骤未推送，无新 run |
+| 6 测试强化 | 不通过 | 161/161 + 内容哈希通过；畸形 SUSP 越界仍静默 break、非法日期不是 IsoError；CI 161 未验证 |
+| 7 README | 通过 | 无 |
+| 8 自检 | 不通过 | 远端 tag 缺失；包内 NOTICES 文本待 0.7.12 |

@@ -16,11 +16,32 @@
 
 条款级的「实现文件 / 判别用例 / 判据」三列对照见 [docs/conformance.md](docs/conformance.md)。
 
+**读写边界**：读支持 ISO 9660 / Joliet / Rock Ridge / El Torito / UDF 1.02（只读）；
+写支持 ISO 9660 level 1/2/3 + Joliet + Rock Ridge 1.09/1.12 + El Torito（BIOS/UEFI 双启动）。
+UDF 只读，不提供写入；UDF 1.50 / 2.00 不声明完整兼容，边界见下文「边界」与 [docs/conformance.md](docs/conformance.md)。
+
 ## 安装与最小示例
 
+工具链与运行时（本机 2026-12-12 实测；CI 见 `.github/workflows/ci.yml`）：
+
+- MoonBit CLI：本机 `moon 0.1.20261104` / `moonc v0.10.20+65efd5b93`；CI 用
+  `moonc v1.0.0-rc2+ca74ebe6d`（≥ 验收下限 `1.0.0-rc1`）。
+- Node.js ≥ 22（`--target js` 的测试与 CLI 需要；CI 用 Node 24）。
+- Python ≥ 3.10 + `pycdlib`（仅 `tools/oracle/*.py` 对拍脚本需要）。
+
+新建工程并安装：
+
 ```bash
+moon new mooniso-demo
+cd mooniso-demo
 moon add LL728/mooniso
+moon add moonbitlang/x@0.5.7
+moon update
 ```
+
+`moon.mod` 的 `import` 段应同时包含 `"LL728/mooniso"` 与 `"moonbitlang/x@0.5.7"`；
+`moon add LL728/mooniso` 会带入后者，显式写出是为了锁定版本。仓库内直接运行测试/示例时，
+在仓库根目录执行 `moon update` 即可（依赖已在 `moon.mod` 中）。
 
 ```moonbit
 // 读一张映像（bytes 由调用方提供，例如 @fs.read_file_to_bytes(path)）
@@ -84,7 +105,9 @@ let image = @mooniso.IsoImage::open(bytes)
 
 ## 命令行
 
-以下命令针对本仓库源码，需在仓库根目录执行（`cmd/main` 是相对路径）。
+以下命令针对本仓库源码，需在仓库根目录执行（`cmd/main` 是相对路径）。十个子命令都有真实可跑示例；
+输出为 2026-12-12 本机 `moon run --target wasm-gc cmd/main -- ...` 实测，退出码均为 0
+（`extract` 的父目录必须已存在，否则退出码 1，见下）。
 
 | 子命令 | 作用 |
 |---|---|
@@ -92,25 +115,102 @@ let image = @mooniso.IsoImage::open(bytes)
 | `ls <iso> [path]` | 列一级目录 |
 | `tree <iso> [path]` | 递归列出子树 |
 | `cat <iso> <path>` | 输出文件内容（按 UTF-8 解码） |
-| `extract <iso> <path> <out>` | 落盘单个文件（二进制安全） |
+| `extract <iso> <path> <out>` | 落盘单个文件（二进制安全；父目录须已存在） |
 | `extract-all <iso> <dir>` | 整树导出；跳过符号链接、不安全路径与写失败的成员，并分别报数 |
 | `verify <iso>` | 结构体检：目录数、文件数、字节数、问题清单 |
 | `udf-ls <iso> [path]` | 走 UDF 视角列目录 |
 | `udf-cat <iso> <path>` | 走 UDF 视角读文件 |
 | `create <out.iso> <dir>` | 从目录生成映像；`--boot` `--efi` `--link` `--level` `--rr` `--no-rr` `--boot-info-table` 可选 |
 
-退出码：`0` 成功，`1` 映像或 I/O 错误（**含 `verify` 发现结构问题**），`2` 用法错误。`moon run cmd/main -- --help` 打印全部子命令与参数形态（由命令表生成，不会与实现脱钩）；错误行末尾带规范编号，便于脚本判别，例如 `[E119-TRUNCATED]`、`[PATH-NOT-FOUND]`。
-
 ```bash
-# BIOS + UEFI 双启动映像，并写入一个 Rock Ridge 符号链接
-moon run cmd/main -- create out.iso ./rootfs --boot /boot.bin --efi /efi.img --link /vmlinuz=/boot/vmlinuz
+# info
+$ moon run --target wasm-gc cmd/main -- info tools/corpus/minimal.iso
+volume_id=MOONISO_TEST
+block_size=2048
+volume_space_size=24
+root_extent=20
+root_size=2048
+
+# ls
+$ moon run --target wasm-gc cmd/main -- ls tools/corpus/minimal.iso /
+HELLO.TXT	file	17	2026-01-02T03:04:05
+SUB	dir	2048	2026-01-02T03:04:05
+
+# tree
+$ moon run --target wasm-gc cmd/main -- tree tools/corpus/minimal.iso /
+/HELLO.TXT	file	17
+/SUB	dir	2048
+/SUB/INNER.TXT	file	11
+
+# cat
+$ moon run --target wasm-gc cmd/main -- cat tools/corpus/minimal.iso /HELLO.TXT
+Hello, ISO 9660!
+
+# extract（父目录须已存在；本例写到仓库根目录）
+$ moon run --target wasm-gc cmd/main -- extract tools/corpus/minimal.iso /HELLO.TXT hello.txt
+extracted /HELLO.TXT -> hello.txt (17 bytes)
+
+# extract-all（目录不存在时会创建）
+$ moon run --target wasm-gc cmd/main -- extract-all tools/corpus/minimal.iso out/all
+extracted 2 files to out/all (skipped 0 symlinks, 0 unsafe paths, 0 failed)
+
+# verify
+$ moon run --target wasm-gc cmd/main -- verify tools/corpus/minimal.iso
+directories=2
+files=2
+symlinks=0
+bytes=28
+joliet=false
+rock_ridge=false
+OK
+
+# udf-ls
+$ moon run --target wasm-gc cmd/main -- udf-ls tools/corpus/udf.iso /
+Docs	dir	140
+hello.txt	file	10
+
+# udf-cat
+$ moon run --target wasm-gc cmd/main -- udf-cat tools/corpus/udf.iso /hello.txt
+hello udf
+
+# create：BIOS + UEFI 双启动，RR 1.12，level 2；随后 info/verify
+$ moon run --target wasm-gc cmd/main -- create out.iso examples/release_demo/src --boot /boot.bin --efi /efi.img --rr 112 --level 2
+boot image: /boot.bin
+efi image: /efi.img
+created out.iso from examples/release_demo/src
+$ moon run --target wasm-gc cmd/main -- info out.iso
+volume_id=MOONISO
+block_size=2048
+volume_space_size=37
+root_extent=24
+root_size=2048
+bootable=true
+boot_platform=0
+boot_media=0
+boot_sectors=4
+boot_load_lba=28
+boot_entry_1=platform=239,sectors=4,load_lba=31
+$ moon run --target wasm-gc cmd/main -- verify out.iso
+directories=2
+files=6
+symlinks=0
+bytes=8556
+joliet=true
+rock_ridge=true
+OK
 ```
+
+退出码：`0` 成功，`1` 映像或 I/O 错误（**含 `verify` 发现结构问题**），`2` 用法错误。
+`moon run cmd/main -- --help` 打印全部子命令与参数形态（由命令表生成，不会与实现脱钩）；
+错误行末尾带规范编号，便于脚本判别，例如 `[E119-TRUNCATED]`、`[PATH-NOT-FOUND]`。
+`extract` 不会替调用方创建父目录（上例的 `hello.txt` 写在已存在的仓库根目录）；需要整树导出时用
+`extract-all`，它会创建目标目录并分别报告跳过的符号链接、不安全路径与写失败数。
 
 ## 这份实现凭什么可信
 
 五类互不相同的判据，任何一类失败都会让 CI 变红：
 
-1. **单元测试 139 个**，wasm-gc 与 js 双后端各 139/139。负例覆盖截断、魔数破坏、both-endian 不一致、非法记录长度、越界 extent、32 位回绕、目录环、分配覆盖不足、超 4 GiB 长度、数据源越界与短读，确保"读坏了会报错"而不是"读出错数据"。
+1. **单元测试 161 个**（0.7.11 包内 149；本轮新增 12 条边界/负向用例），wasm-gc 与 js 双后端各 161/161。负例覆盖截断、魔数破坏、both-endian 不一致、非法记录长度、越界 extent、32 位回绕、目录环、分配覆盖不足、超 4 GiB 长度、数据源越界与短读，确保"读坏了会报错"而不是"读出错数据"。
 2. **与 pycdlib 对拍**：读取侧对 Joliet / Rock Ridge / El Torito / UDF 共 6 个目录逐条比对名字、类型、大小；写入侧把生成的映像交回 pycdlib 读，比对目录树、启动项、UEFI 分节、符号链接目标。同一批对拍在 wasm-gc 与 js 两个后端各跑一遍（`--target` 可切换），避免只测一个后端、另一个后端漂移无人发现。
 3. **内核挂载**：CI 里用 Linux iso9660 驱动挂载我们自己生成的映像，按内容逐字节比对——驱动不认识我们的代码，只认识规范。
 4. **可复现性**：仓库内测试映像由 `tools/fixtures/build_corpus.py` 按规范构造，CI 每次重建并 `git diff --exit-code`，期望输出与代码行为不允许脱钩。
@@ -132,11 +232,11 @@ python tools/oracle/udf_bounds.py                # UDF 版本边界：元数据/
 ### 三行复现（2026-12-09 本机实测）
 
 ```bash
-# ① 任意空工程：安装当前已发布版本 0.7.10。
-#    0.7.11 已准备，执行 `moon publish` 后才可用 `moon add LL728/mooniso@0.7.11`。
-#    0.7.9 含 2026-12-04 的 UDF 空洞修复 c19cb17；0.7.7 及更早的发布包早于该提交。
-moon add LL728/mooniso@0.7.10
-# 本机输出应为：Using cached LL728/mooniso@0.7.10 / Using cached moonbitlang/x@0.5.7
+# ① 任意空工程：安装当前已发布版本 0.7.11。
+#    0.7.11 于 2026-12-09 发布；0.7.9 含 2026-12-04 的 UDF 空洞修复 c19cb17；
+#    0.7.7 及更早的发布包早于该提交。
+moon add LL728/mooniso@0.7.11
+# 本机输出应为：Using cached LL728/mooniso@0.7.11 / Using cached moonbitlang/x@0.5.7
 
 # ② 仓库根目录：单测（--target js 本机同为 149/149）
 moon test --target wasm-gc
@@ -148,14 +248,17 @@ python tools/oracle/pycdlib_read.py
 # ALL PASS (6 directories)
 ```
 
-本机为 Windows + `moonc v0.10.20+65efd5b93`；CI 用 `moonc v1.0.0-rc1+3c0520448`，0.7.8 发布提交
-d8f7dd9 的 [run 47512595450](https://github.com/LL728/mooniso/actions/runs/47512595450) 三个作业全部 success，
-`单元测试 / wasm-gc` 与 `单元测试 / js` 各有 `Total tests: 138, passed: 138, failed: 0.`，
-`独立实现对拍` 的两次 `pycdlib_read.py` 各有 `ALL PASS (6 directories)`。
+本机为 Windows + `moonc v0.10.20+65efd5b93`；CI 用 `moonc v1.0.0-rc2+ca74ebe6d`（≥ 验收下限
+`1.0.0-rc1`）。当前 `0.7.11` / `af2bb0b` 的
+[run 48344751573](https://github.com/LL728/mooniso/actions/runs/48344751573) 四个作业全部 success，
+`单元测试 / wasm-gc` 与 `单元测试 / js` 各有 `Total tests: 149, passed: 149, failed: 0.`
+（0.7.11 包内历史值；本轮新增 12 条后本地为 `161/161`，新 CI 待推送后复跑）；
+0.7.8 发布提交 d8f7dd9 的
+[run 47512595450](https://github.com/LL728/mooniso/actions/runs/47512595450) 三个作业全部 success，
+两个测试作业各为 `138/138`（历史值）。
 
-逐条断言的证据与提交号见 [docs/acceptance.md](docs/acceptance.md)（25 条断言台账）。mooncakes 包内的
-`docs/acceptance.md` 是 0.7.10 发布时的快照（其 A20 停在 0.7.9，A25 尚未存在），后续新增断言只在
-GitHub 仓库更新；对照时以仓库版本为准。
+逐条断言的证据与提交号见 [docs/acceptance.md](docs/acceptance.md)（A01–A39 台账）。mooncakes 包内的
+`docs/acceptance.md` 是 0.7.11 发布时的快照；后续新增断言只在 GitHub 仓库更新，对照时以仓库版本为准。
 
 ## 演示
 
@@ -183,6 +286,18 @@ python tools/demo/wasm_evidence.py     # wasm-gc 运行记录（txt + png）
 
 ## 边界
 
+**明确不支持（不是沉默）**：
+
+- **UDF 1.50 / 2.00 完整兼容**：不声明。解析器不按 NSR 版本字符串放行，而按结构拒绝；
+  扩展文件条目（tag 266）报 `UnsupportedLayout("udf-extended-file-entry")`。
+- **UDF 写入、UDF 2.50 / 2.60、元数据 / 虚拟 / Sparable 分区、VAT、多区段写入**：不支持；
+  检测到分区映射即报 `UnsupportedLayout`，退出码 1。
+- **单个文件 > 4 GiB（UDF）**：`read_range` 支持 64 位偏移分段读取；`read_file` 整文件
+  物化上限是 2 GiB−1，超出抛 `PayloadTooLarge`。
+- **单个文件 > 2 GiB（ISO 9660）**：`read_file` 返回 `Truncated`，请改用 `read_range`。
+- **稀疏文件**：不支持创建稀疏文件；读取 UDF 空洞 extent 时按零填充，不承诺保留宿主稀疏布局。
+- **zisofs、HFS / HFS+ 混合、FFI 绑定、浏览器 DOM 内运行**：不在范围。
+
 | 不做 | 依据 |
 |---|---|
 | UDF 写入 | 写入侧产出 ISO 9660 / Joliet / Rock Ridge；UDF 只提供读取 |
@@ -208,10 +323,11 @@ python tools/demo/wasm_evidence.py     # wasm-gc 运行记录（txt + png）
 
 完整版本演进（0.3.1 → 0.7.11，含 0.7.x 每项修复的提交号）见 [CHANGELOG.md](CHANGELOG.md)。
 
-仓库为 `0.7.11`（2026-12-09 发版准备，尚未执行 `moon publish`；mooncakes 当前仍为 0.7.10）。
+仓库为 `0.7.11`（2026-12-09 发布；mooncakes 当前为 0.7.11）。
 0.7.11 修单目录条目较多时 Rock Ridge 占位 extent 过小导致的静默丢文件，`verify` 增加目录
 声明尺寸/尾部填充/ISO 与 Joliet 根条目数交叉校验，读取侧对损坏目录记录长度返回
-`BadDescriptor`；单测 139→149。源码规模按原口径复测：库 5,286 行（`impl` 非测试 4,573 +
+`BadDescriptor`；单测 139→149。本轮（2026-12-12）再新增 12 条边界/负向用例，工作树 161/161。
+源码规模按原口径复测：库 5,286 行（`impl` 非测试 4,573 +
 `cmd/main` 691 + 根 `facade.mbt` 22），测试 3,103 行（36 个 `impl/*wbtest.mbt`），不含
 `examples`。
 

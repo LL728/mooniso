@@ -95,6 +95,9 @@ jobs:
       - name: 更新注册表索引
         run: moon update
 
+      - name: 测试清单与通过数（逐文件统计，161 条对账）
+        run: python3 tools/oracle/test_inventory.py --target wasm-gc
+
       - name: 安装 pycdlib（对拍用的另一种 ISO 实现）
         run: python3 -m pip install --quiet pycdlib
 
@@ -116,6 +119,9 @@ jobs:
       - name: 读取侧 —— 与 pycdlib 逐目录比对（Joliet / Rock Ridge / El Torito / UDF）
         run: python3 tools/oracle/pycdlib_read.py
 
+      - name: 读取侧 —— 逐文件内容 SHA256 比对（不是“非空即过”）
+        run: python3 tools/oracle/content_hash.py --target js
+
       - name: 写入侧 —— 生成的映像由 pycdlib 读回比对
         run: python3 tools/oracle/pycdlib_write.py --workdir /tmp/mooniso-rt
 
@@ -129,6 +135,9 @@ jobs:
 
       - name: 读取侧 —— 与 pycdlib 逐目录比对（wasm-gc）
         run: python3 tools/oracle/pycdlib_read.py --target wasm-gc
+
+      - name: 读取侧 —— 逐文件内容 SHA256 比对（wasm-gc）
+        run: python3 tools/oracle/content_hash.py --target wasm-gc
 
       - name: 写入侧 —— pycdlib 读回比对（wasm-gc）
         run: python3 tools/oracle/pycdlib_write.py --target wasm-gc --workdir /tmp/mooniso-wg

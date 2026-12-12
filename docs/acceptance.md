@@ -419,3 +419,23 @@ LL728/mooniso@0.7.10 (256 downloads)
 - 0.7.8：`moon view LL728/mooniso --versions` 依次列出 `0.7.10 / 0.7.9 / 0.7.8 / 0.7.7 …`；本地 registry index 中 0.7.8 的 `yanked` 为 `false`。`registry/cache/LL728/mooniso/0.7.8.zip` 与 `0.7.10.zip` 内 51 个代码/包声明文件（`impl/*.mbt` 44、`cmd/main/*`、`facade.mbt`、各 `moon.pkg`）逐文件 SHA256 全部相同，差集为 0。
 - 行数：`impl` 非测试 11 文件 4,380 行 + `cmd/main/main.mbt` 684 行 + 根 `facade.mbt` 22 行 = 5,086 行；测试 33 个 `impl/*wbtest.mbt` 共 2,912 行。`examples/` 两个示例另计 81 行（35 + 46），并入后为 5,167 行。
 - 0.7.11 复测（2026-12-09，同一 `wc -l` 口径，不含 examples）：库 5,286 行 = `impl` 非测试 4,573 + `cmd/main` 691 + 根 `facade.mbt` 22；测试 3,103 行 = 36 个 `impl/*wbtest.mbt`。旧值 5,086 / 2,912 是更早提交的口径，在当前 HEAD 上已不能直接复现；相对旧值增加库代码 200 行、测试 191 行，来自本轮 3 个测试文件 169 行、`tree.mbt` / `write_e119.mbt` 的边界检查与注释，以及 `moon fmt` 换行差异。测试文件数 33 → 36。
+
+## A39 本轮验收整改（2026-12-12）
+
+- 版本口径：`v0.7.8` = `d8f7dd9`（101 提交、138 单测）；`v0.7.11` = `af2bb0b`
+  （132 提交、149 单测）。本地 annotated tag `v0.7.8` 已建；远端仍只有 `v0.7.11`，
+  补推需 `git push origin v0.7.8`。
+- 本期范围：`d8f7dd9..HEAD` 31 提交、38 文件、+1919/−111；空提交 0、仅格式化 0。
+  详见 `docs/scope-this-round.md`。
+- 发布包：0.7.11 zip 109 条目，含 `LICENSE`（11,560 B）与
+  `THIRD_PARTY_NOTICES.md`（1,988 B），`tools/` 31 条目；zip 与 tag 逐文件一致
+  （`package_manifest.py`，109/109，0 mismatch）。包内 NOTICES 文本仍是 0.7.10
+  口径，仓库已改，0.7.12 未发布。
+- 新增 12 条用例：`acceptance_boundary_wbtest.mbt` 8 条 +
+  `negative_wbtest.mbt` 新增 4 条；本地 wasm-gc / js 各 161/161。
+- 新增内容哈希差分 `content_hash.py`：4 映像、7 目录、10 文件、0 mismatch；
+  `BIG.BIN` 5000 B 三段内容哈希与 pycdlib 一致。
+- 干净 clone（af2bb0b）149/149 双后端 + 两个示例退出 0；mooncakes 0.7.11 解压包
+  同样 149/149 + 示例退出 0；空工程 `moon add` 后示例退出 0。
+- README 已补安装/CLI 十命令真实输出/明确不支持清单。
+- 完整命令与输出见 `docs/acceptance-2026-12-12.md`。

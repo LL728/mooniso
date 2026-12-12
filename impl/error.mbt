@@ -25,4 +25,7 @@ pub(all) suberror IsoError {
   /// 参数是内容的真实字节数（UDF 信息长度是 64 位，可能远大于 2 GiB）。
   /// 读取大文件时改用 read_range 分块读取。
   PayloadTooLarge(Int64)
+  /// 目录记录/卷描述符里的日期字段非法（月不在 1..12、日不在 1..31、时分秒越界）。
+  /// 参数是出错的字段名，例如 "month"、"day"、"second"。
+  BadDate(String)
 }

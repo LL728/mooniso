@@ -178,6 +178,23 @@ pub fn parse_directory_record_in(
   let hour = reader.read_u8().reinterpret_as_int()
   let minute = reader.read_u8().reinterpret_as_int()
   let second = reader.read_u8().reinterpret_as_int()
+  // 日期字段合法性：ECMA-119 9.1.5 要求月 1..12、日 1..31、时 0..23、分/秒 0..59。
+  // 越界属于结构损坏，必须在解析处直接失败，而不是留给 validate() 记一条问题。
+  if month < 1 || month > 12 {
+    raise BadDate("month")
+  }
+  if day < 1 || day > 31 {
+    raise BadDate("day")
+  }
+  if hour > 23 {
+    raise BadDate("hour")
+  }
+  if minute > 59 {
+    raise BadDate("minute")
+  }
+  if second > 59 {
+    raise BadDate("second")
+  }
   let gmt_raw = reader.read_u8().reinterpret_as_int()
   // 时区偏移是 8 位补码，单位 15 分钟
   let gmt = if gmt_raw >= 128 { gmt_raw - 256 } else { gmt_raw }

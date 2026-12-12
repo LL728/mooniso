@@ -45,30 +45,78 @@ fn one_file_bytes() -> Bytes raise {
 }
 
 ///|
-test "validate rejects month 13" {
+test "month 13 fails with BadDate at parse" {
   // 记录日期字段从偏移 18 起：年(1) 月(1) 日(1) 时(1) 分(1) 秒(1) 偏移(1)
+  // 越界日期属于结构损坏，必须在解析处返回具体错误变体，而不是只在 validate() 里记一条问题。
   let mutated = patch_root_date(one_file_bytes(), 19, (13).to_byte())
-  let rep = IsoImage::open(mutated).validate()
-  let mut hit = false
-  for p in rep.problems {
-    if p.contains("月份越界") {
-      hit = true
-    }
+  let caught = try {
+    let _ = IsoImage::open(mutated).list_dir("/")
+    "no-error"
+  } catch {
+    BadDate(field) => field
+    _ => "other-error"
   }
-  assert_true(hit)
+  assert_eq(caught, "month")
 }
 
 ///|
-test "validate rejects day 32" {
+test "day 32 fails with BadDate at parse" {
   let mutated = patch_root_date(one_file_bytes(), 20, (32).to_byte())
-  let rep = IsoImage::open(mutated).validate()
-  let mut hit = false
-  for p in rep.problems {
-    if p.contains("日越界") {
-      hit = true
-    }
+  let caught = try {
+    let _ = IsoImage::open(mutated).list_dir("/")
+    "no-error"
+  } catch {
+    BadDate(field) => field
+    _ => "other-error"
   }
-  assert_true(hit)
+  assert_eq(caught, "day")
+}
+
+///|
+test "day 0 fails with BadDate at parse" {
+  // 下边界：日 0 在日历上不存在，同样必须报错
+  let mutated = patch_root_date(one_file_bytes(), 20, (0).to_byte())
+  let caught = try {
+    let _ = IsoImage::open(mutated).list_dir("/")
+    "no-error"
+  } catch {
+    BadDate(field) => field
+    _ => "other-error"
+  }
+  assert_eq(caught, "day")
+}
+
+///|
+test "month 1 and day 1 are accepted (lower boundary)" {
+  let a = patch_root_date(one_file_bytes(), 19, (1).to_byte())
+  let b = patch_root_date(a, 20, (1).to_byte())
+  assert_eq(IsoImage::open(b).validate().problems.length(), 0)
+}
+
+///|
+test "hour 24 fails with BadDate at parse" {
+  let mutated = patch_root_date(one_file_bytes(), 21, (24).to_byte())
+  let caught = try {
+    let _ = IsoImage::open(mutated).list_dir("/")
+    "no-error"
+  } catch {
+    BadDate(field) => field
+    _ => "other-error"
+  }
+  assert_eq(caught, "hour")
+}
+
+///|
+test "second 60 fails with BadDate at parse" {
+  let mutated = patch_root_date(one_file_bytes(), 23, (60).to_byte())
+  let caught = try {
+    let _ = IsoImage::open(mutated).list_dir("/")
+    "no-error"
+  } catch {
+    BadDate(field) => field
+    _ => "other-error"
+  }
+  assert_eq(caught, "second")
 }
 
 ///|

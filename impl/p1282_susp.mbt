@@ -80,8 +80,13 @@ pub fn parse_susp(
   let mut i = 0
   while i + 4 <= area.length() {
     let len = area[i + 2].to_uint().reinterpret_as_int()
-    if len < 4 || i + len > area.length() {
+    if len < 4 {
+      // len 为 0 或不足 4：SUSP 流结束/填充的常规标记，按流结束处理
       break
+    }
+    if i + len > area.length() {
+      // 条目声称的长度越过 area 末尾：这是截断，不能静默丢弃
+      raise Truncated
     }
     let sig0 = area[i].to_uint().reinterpret_as_int()
     let sig1 = area[i + 1].to_uint().reinterpret_as_int()
@@ -122,7 +127,8 @@ pub fn parse_susp(
           let cflags = body[p].to_uint().reinterpret_as_int()
           let clen = body[p + 1].to_uint().reinterpret_as_int()
           if p + 2 + clen > body.length() {
-            break
+            // 组件长度越过条目末尾：同样按截断处理
+            raise Truncated
           }
           let component = if (cflags & 8) != 0 {
             "/"
