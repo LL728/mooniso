@@ -855,8 +855,28 @@ run 48988351997  head=9a6506a  event=push  branch=master  conclusion=success
 ```
 
 另导出两份历史 run：`docs/ci-evidence-48981071890.txt`（head `fb33eb5`）、
-`docs/ci-evidence-48978468788.txt`（head `24f28ae`），三者结论一致。README 与
-`docs/ai-disclosure.md` 的 run 引用已改为当前整改提交对应的 `48988351997` + 离线文件。
+`docs/ci-evidence-48978468788.txt`（head `24f28ae`），三者结论一致。推送后的新 run 与
+README / `docs/ai-disclosure.md` 的现行引用见 15.4b。
+
+### 15.4b 本轮推送后的 CI（新 run）
+
+整改提交 `be44bc4` 已推送到 `origin/master`，触发
+[run 48992196408](https://github.com/LL728/mooniso/actions/runs/48992196408)（`event=push`）：
+
+```text
+$ gh run view 48992196408 --json jobs
+单元测试 / wasm-gc | success
+代码库自身门禁   | success
+单元测试 / js    | success
+独立实现对拍     | success
+
+$ gh run view 48992196408 --log | Select-String 'Total tests'
+单元测试 / wasm-gc  15:34:26Z  Total tests: 167, passed: 167, failed: 0.
+单元测试 / js       15:34:29Z  Total tests: 167, passed: 167, failed: 0.
+```
+
+离线导出：`docs/ci-evidence-48992196408.txt`（133 行，含四作业每步结论、`ALL PASS: 167/167
+cases across 36 files`、`compared=119 mismatched=0`）。
 
 ### 15.5 mooncakes 包页面（评审 5）
 

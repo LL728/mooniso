@@ -38,21 +38,24 @@ Total tests: 167, passed: 167, failed: 0.
 $ python tools/oracle/content_hash.py
 ALL PASS (content SHA256)
 $ python tools/oracle/package_manifest.py \
-    --zip %USERPROFILE%/.moon/registry/cache/LL728/mooniso/0.7.13.zip \
-    --tag v0.7.13
-zip_entries=115
-same=115 mismatched=0 extra_in_zip=0
+    --zip %USERPROFILE%/.moon/registry/cache/LL728/mooniso/0.7.14.zip \
+    --tag v0.7.14
+zip_sha256=D7F700B9C86E0491D2D993011CD048C2CE561F01E8FE868DF5A397B766466DD9
+zip_entries=117
+same=117 mismatched=0 extra_in_zip=0
 ALL PASS: zip 内容与 tag 逐文件一致
 ```
 
-CI：本次整改提交 `9a6506a` 的绿色 run 为
-https://github.com/LL728/mooniso/actions/runs/48988351997
+（0.7.13 时的同一条命令为 `zip_entries=115 same=115 mismatched=0`，属历史值，不再作为当前口径。）
+
+CI：本次整改提交 `be44bc4` 的绿色 run 为
+https://github.com/LL728/mooniso/actions/runs/48992196408
 （`event=push`、`headBranch=master`，代码库自身门禁 / 单元测试 wasm-gc / 单元测试 js /
 独立实现对拍四个 job 全部 success；两个测试 job 各 `Total tests: 167, passed: 167`）。
-拿不到 GitHub 时看离线导出 `docs/ci-evidence-48988351997.txt`（同一 run 的作业步骤结论与
-关键日志行，由 `tools/oracle/export_ci_evidence.py` 生成）。另两份历史 run 的导出为
-`docs/ci-evidence-48981071890.txt`（head `fb33eb5`）与 `docs/ci-evidence-48978468788.txt`
-（head `24f28ae`），三者结论一致。
+拿不到 GitHub 时看离线导出 `docs/ci-evidence-48992196408.txt`（同一 run 的作业步骤结论与
+关键日志行，由 `tools/oracle/export_ci_evidence.py` 生成）。另三份历史 run 的导出为
+`docs/ci-evidence-48988351997.txt`（head `9a6506a`）、`docs/ci-evidence-48981071890.txt`（head
+`fb33eb5`）与 `docs/ci-evidence-48978468788.txt`（head `24f28ae`），结论一致。
 
 ## 3. 是否含来源不明的第三方代码
 

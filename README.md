@@ -255,8 +255,8 @@ python tools/oracle/pycdlib_read.py
 本机为 Windows + `moonc v0.10.20+65efd5b93`；CI 用 `moonc v1.0.0-rc2+ca74ebe6d`（≥ 验收下限
 `1.0.0-rc1`）。当前发布点 `0.7.14` / `63739ae`；发布点之后 master 只追加文档、验收记录与
 测试工具，`impl/`、`cmd/`、`facade.mbt` 与 tag 逐字节一致（`git diff --stat 'v0.7.14^{}' HEAD
--- impl/ cmd/ facade.mbt` 为空）。本次整改提交 `9a6506a` 的
-[run 48988351997](https://github.com/LL728/mooniso/actions/runs/48988351997)
+-- impl/ cmd/ facade.mbt` 为空）。整改提交 `be44bc4` 的
+[run 48992196408](https://github.com/LL728/mooniso/actions/runs/48992196408)
 四个作业全部 success，`单元测试 / wasm-gc` 与 `单元测试 / js` 各有
 `Total tests: 167, passed: 167, failed: 0.`；该提交之后每个文档提交各自触发新 run，历史列表见
 仓库 Actions 页。0.7.8 发布提交 d8f7dd9 的
@@ -265,8 +265,9 @@ python tools/oracle/pycdlib_read.py
 
 **拿不到 GitHub 时看离线证据**（均由仓库脚本导出，内容为当次原始输出）：
 
-- CI：[docs/ci-evidence-48988351997.txt](docs/ci-evidence-48988351997.txt)（每个作业的步骤结论 +
-  关键日志行）、[docs/ci-evidence-48981071890.txt](docs/ci-evidence-48981071890.txt)、
+- CI：[docs/ci-evidence-48992196408.txt](docs/ci-evidence-48992196408.txt)（head `be44bc4`，
+  四作业步骤结论 + 关键日志行）、[docs/ci-evidence-48988351997.txt](docs/ci-evidence-48988351997.txt)
+  （head `9a6506a`）、[docs/ci-evidence-48981071890.txt](docs/ci-evidence-48981071890.txt)、
   [docs/ci-evidence-48978468788.txt](docs/ci-evidence-48978468788.txt)；重跑：
   `python tools/oracle/export_ci_evidence.py --run <runid>`。
 - mooncakes：[docs/evidence/mooncakes-evidence.txt](docs/evidence/mooncakes-evidence.txt)（页面可达性、

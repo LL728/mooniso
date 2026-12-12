@@ -20,7 +20,9 @@
   “章节号定位、原文待补”，删除 §13.1 里对章程条款的逐字复述（评审 3）。
 - `tools(oracle)`：新增 `export_ci_evidence.py`、`export_public_evidence.py`、
   `export_registry_evidence.py`，把 CI run、匿名可访问性/Issues/PR、mooncakes 包元数据导出为
-  离线可读文本 `docs/ci-evidence-*.txt` 与 `docs/evidence/*.txt`（评审 4、5、6、7）。
+  离线可读文本 `docs/ci-evidence-*.txt` 与 `docs/evidence/*.txt`（评审 4、5、6、7）。推送后
+  `be44bc4` 的 [run 48992196408](https://github.com/LL728/mooniso/actions/runs/48992196408)
+  四作业全 success，导出为 `docs/ci-evidence-48992196408.txt`。
 - `docs(notices)`：四个第三方组件补齐“名称 + 上游链接 + SPDX + 参考范围”四要素表，并把包内
   条目数从 115（0.7.13）更新为 117（0.7.14）（评审 9）。
 - `chore(gitignore)`：把 `out/`（`tools/demo/official.py` 的工作目录）加入忽略，避免演示渲染
