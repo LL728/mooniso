@@ -46,7 +46,7 @@ $ (Get-Content docs/demo/narration/manifest.json -Raw | ConvertFrom-Json)[7]
 index=7  text=一百六十七个测试，双后端全绿，读取侧与写入侧都经过独立实现对拍。  duration=9.118
 ```
 
-旁白从 0.7.8 时代的 138 更新到 167 的这次改动，落在 `tools/demo/narrate.ps1:24`（第 8 句
+旁白从 0.7.8 时代的 138 更新到 167 的这次改动，落在 `tools/demo/narrate.ps1:17`（第 8 句
 文本）与 `docs/demo/narration/manifest.json`（重生成）。
 
 ## 3. 画面里的第三方素材
@@ -78,8 +78,8 @@ index=7  text=一百六十七个测试，双后端全绿，读取侧与写入侧
 ## 5. 复核命令
 
 ```text
-$ git log -1 --format='%h %ad %s' --date=iso -- docs/demo/mooniso-demo-official.mp4
-8019e67 2026-12-07 23:01:40 +0800 demo: 旁白与画面测试数同步 138，修复 wav 时长估算导致的音画不同步
+$ git log -1 --format='%h %s' -- docs/demo/mooniso-demo-official.mp4
+053773c docs(acceptance): 闭环评审 9 项——场景口径、演示重录、章程定位与离线证据
 
 $ git log -1 --format='%h %ad %s' --date=iso -- docs/demo/mooniso-demo.mp4
 2ee2133 2026-12-07 23:27:27 +0800 docs(demo): 终端动画版视频单测数 57→138，重渲 mooniso-demo.mp4（42.10s）
