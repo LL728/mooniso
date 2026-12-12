@@ -4,6 +4,11 @@ mooniso 本体与 mooncakes 发布包（`LL728/mooniso`）均为 Apache-2.0 许�
 Apache-2.0 第 4(d) 项要求的 NOTICE 等价文件：它记录测试期使用的第三方组件、各自
 的许可证与版权行，并说明这些组件为什么没有进入仓库或发布包。
 
+> **版本说明**：本文件是 0.7.13 发布后补充的逐组件归属版本。0.7.13 发布包（mooncakes
+> `LL728/mooniso@0.7.13`）内为早期简版，包内代码与该 tag 逐文件一致，差异仅限随包文档，
+> 已由 `tools/oracle/package_manifest.py` 核对（115 条目，mismatched=0）。核对结论见
+> `docs/acceptance-2026-12-12.md` 的三方一致性表。
+
 **NOTICE 等价声明行**
 
 ```text

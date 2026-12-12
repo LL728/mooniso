@@ -663,5 +663,50 @@ ALL PASS
 ```
 
 该 run 的代码与 `v0.7.13` 的代码路径 diff 为空；本文件随后只追加 run 记录，不改实现。
+
+---
+
+## 13. 收尾：0.7.13 包内 NOTICES 口径与最终门禁 run（2026-12-12 22:30）
+
+### 13.1 决定：不新发 0.7.14
+
+0.7.13 发布包内的 `THIRD_PARTY_NOTICES.md` 是发布时文本，仓库侧已补齐逐组件归属
+（`THIRD_PARTY_NOTICES.md`，最后一次修改提交 `24f28ae`）。选择**不新发 0.7.14**：
+
+- `git diff --stat 'v0.7.13^{}' HEAD -- impl/ cmd/ facade.mbt` 无输出，包内代码与
+  tag 逐文件一致（`package_manifest.py`：115 条目，mismatched=0）；
+- 章程七（6）要求“在 README 或专门文档中注明原项目名称、链接、许可证和参考范围”，
+  该义务由仓库内的公开文件满足，评审可直接点开核对；
+- 仅为刷新随包文档而发版，会让包版本与验收锚点 `v0.7.13` 脱钩，反而增加三方一致性核对成本。
+
+配套动作：在 `THIRD_PARTY_NOTICES.md` 顶部加“版本说明”段，把“包内为早期简版、
+差异仅限随包文档”写成仓库内明文，避免评审把它读成遗漏。
+
+### 13.2 最终门禁（HEAD `943d0b7`）
+
+```text
+url: https://github.com/LL728/mooniso/actions/runs/48982515210
+event=push  headBranch=master  headSha=943d0b7476ff0bea607bfa827cc4e4f95ffc1960
+conclusion=success  workflow=规范符合性  jobs=4
+
+单元测试 / wasm-gc  Total tests: 167, passed: 167, failed: 0.
+单元测试 / js       Total tests: 167, passed: 167, failed: 0.
+独立实现对拍        ALL PASS: 167/167 cases across 36 files
+                    ok  pycdlib 逐文件 SHA256: compared=119 mismatched=0 symlinks_skipped=0
+代码库自身门禁      success
+```
+
+**run URL 滞后一跳是已知且不修的项**：每提交一次文档就会产生新 run，README 与本文
+引用的是提交当时的 run；判定口径统一为“以 `git rev-parse HEAD` 对应 run 为准”，
+不逐次回填历史 run 链接。
+
+### 13.3 已知项（不作为通过依据，仅登记）
+
+| 项 | 状态 | 说明 |
+| --- | --- | --- |
+| 0.7.13 包内 NOTICES 文本 | 已声明差异 | 包内为发布时简版；仓库侧为完整版；未发 0.7.14，`moon publish` 未执行 |
+| 申报书文件 | 仓库外，不受 CI 保护 | `D:\moonbit项目\mooniso-申报书.md` 及其备份在仓库外，数字改动无 git/CI 保护，核对需人工复核 |
+| `git diff --check` | 环境性失败，非门禁 | 因 `core.autocrlf=true` 与一处 EOF 空行 exit 2；有效门禁是 `moon fmt --check`，禁止全仓 `moon fmt` |
+
 2026-12-12 同日另有 `48978468788`（24f28ae）、`48979878418`（6a7298e）、`48980311655`（df27cf2）
 三个 run 同样四作业全绿、两个测试作业各 167/167；它们的目标都是验证同一份实现代码。
