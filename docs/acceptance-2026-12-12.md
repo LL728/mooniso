@@ -576,11 +576,11 @@ run `48973314647`（head `649e799`，push 到 master）：4 个 job 全 success�
 
 ```text
 $ git rev-parse HEAD
-9e6c4d33c075b70f4db8d64b1de4c2199b8bc1c2
+24f28aea57f86ea65432ee279ba8936a04378001
 $ git rev-parse 'v0.7.13^{}'
 8af0bde4c699e35037de0381ed2bc393a39f28ec
 $ git rev-list --count HEAD
-139
+140
 $ git rev-list --count 'v0.7.13^{}'
 136
 $ git diff --stat 'v0.7.13^{}' HEAD -- impl/ cmd/ facade.mbt
@@ -590,7 +590,7 @@ exit=0
 
 | 位置 | 哈希 | 提交数 | 单测数 | 与包是否同源 |
 | --- | --- | --- | --- | --- |
-| 默认分支 HEAD（`master`） | `9e6c4d33c075b70f4db8d64b1de4c2199b8bc1c2`（采集时；最终以 `git rev-parse HEAD` 为准） | 139（以 `git rev-list --count HEAD` 为准） | 167 | **代码同源**；`git diff --stat v0.7.13^{} HEAD -- impl/ cmd/ facade.mbt` 为空，tag 后的差异在 docs / README / NOTICES / CI / tools，不改实现 |
+| 默认分支 HEAD（`master`） | `24f28aea57f86ea65432ee279ba8936a04378001`（采集时；最终以 `git rev-parse HEAD` 为准） | 140（以 `git rev-list --count HEAD` 为准） | 167 | **代码同源**；`git diff --stat v0.7.13^{} HEAD -- impl/ cmd/ facade.mbt` 为空，tag 后的差异在 docs / README / NOTICES / CI / tools，不改实现 |
 | tag `v0.7.13` | `8af0bde4c699e35037de0381ed2bc393a39f28ec` | 136 | 167（wasm-gc 与 js 各 167/167） | **是**：`package_manifest.py` 对 0.7.13 zip 输出 `same=115 mismatched=0 extra_in_zip=0` |
 | mooncakes `0.7.13` 包 | zip SHA256 `FE94A398067FC299CF10CBF058B3052C071768068937432B738380ED387FC834` | 136（包内 `moon.mod` 版本 0.7.13；对应 tag `8af0bde`） | 167（解压包内 wasm-gc 与 js 各 167/167） | **是**：115 个条目与 tag 逐文件一致；包内 `THIRD_PARTY_NOTICES.md` 是 0.7.13 发布时文本 |
 
@@ -629,14 +629,36 @@ files=33 sum=138
 | --- | --- | --- |
 | 1 README 版本/数字 | 通过 | `README.md:213,235-247,256-266,330-338`；`Select-String README.md -Pattern '0\.7\.11\|161'` 无输出 |
 | 2 申报书/范围数字 | 通过 | `mooniso-申报书.md:7,55`；`docs/scope-this-round.md:1-14,186-190`；0.7.13 = 136 提交 / 167 单测 |
-| 3 HEAD/tag/包三方一致 | 通过 | 本节 `:574-596`；代码路径 diff 为空，包 115/115 |
+| 3 HEAD/tag/包三方一致 | 通过 | 本节 `:573-596`；代码路径 diff 为空，包 115/115 |
 | 4 第三方归属原文 | 通过（仓库侧） | `THIRD_PARTY_NOTICES.md:7-48,51-101`；0.7.13 包内仍是发布时文本，未发 0.7.14，包内侧未验证 |
 | 5 AI 声明 | 通过 | `docs/ai-disclosure.md:1-84`；`README.md:266` 已链接 |
-| 6 演示来源/授权 | 通过 | `docs/demo/README.md:1-72`；`README.md:291` 已链接 |
-| 7 v0.7.8 单测复验 | 通过 | 本节 `:600-617`；tag 上 wasm-gc / js 各 138/138 |
+| 6 演示来源/授权 | 通过 | `docs/demo/README.md:1-74`；`README.md:291` 已链接 |
+| 7 v0.7.8 单测复验 | 通过 | 本节 `:602-624`；tag 上 wasm-gc / js 各 138/138 |
 
 **第二轮 4 个阻断项（第 1–4 项）**：第 1–3 项已用本地命令与包内比对消除；第 4 项的
 仓库侧归属原文已补齐，0.7.13 发布包内的旧文本需要 0.7.14 才会更新，本次未执行
 `moon publish`，因此包内侧标为“未验证”，不写成已修复。
 
+### 12.4 本轮推送后的 CI run
 
+```text
+url: https://github.com/LL728/mooniso/actions/runs/48978468788
+event=push  headBranch=master  headSha=24f28aea57f86ea65432ee279ba8936a04378001
+conclusion=success  jobs=4
+独立实现对拍 success
+代码库自身门禁 success
+单元测试 / wasm-gc success
+单元测试 / js success
+
+单元测试 / wasm-gc  Total tests: 167, passed: 167, failed: 0.
+单元测试 / js       Total tests: 167, passed: 167, failed: 0.
+独立实现对拍        ALL PASS: 167/167 cases across 36 files
+
+UDF 版本边界：
+ok   udf-metadata-partition 被显式拒绝（退出码 1）
+ok   udf-virtual-partition 被显式拒绝（退出码 1）
+ok   udf-sparable-partition 被显式拒绝（退出码 1）
+ALL PASS
+```
+
+该 run 的代码与 `v0.7.13` 的代码路径 diff 为空；本文件随后只追加 run 记录，不改实现。

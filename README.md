@@ -254,8 +254,8 @@ python tools/oracle/pycdlib_read.py
 
 本机为 Windows + `moonc v0.10.20+65efd5b93`；CI 用 `moonc v1.0.0-rc2+ca74ebe6d`（≥ 验收下限
 `1.0.0-rc1`）。当前发布点 `0.7.13` / `8af0bde`；master 在发布点后只追加文档、验收记录与
-测试工具（2026-12-12 采集时 HEAD 为 `9e6c4d3`），`impl/`、`cmd/`、`facade.mbt` 无差异。`0.7.13` 的
-[run 48973314647](https://github.com/LL728/mooniso/actions/runs/48973314647) 四个作业全部 success，
+测试工具（2026-12-12 采集时 HEAD 为 `24f28ae`），`impl/`、`cmd/`、`facade.mbt` 无差异。`0.7.13` 的
+[run 48978468788](https://github.com/LL728/mooniso/actions/runs/48978468788) 四个作业全部 success，
 `单元测试 / wasm-gc` 与 `单元测试 / js` 各有 `Total tests: 167, passed: 167, failed: 0.`；
 0.7.8 发布提交 d8f7dd9 的
 [run 47512595450](https://github.com/LL728/mooniso/actions/runs/47512595450) 三个作业全部 success，
