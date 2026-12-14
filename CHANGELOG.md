@@ -20,7 +20,9 @@
   三处改为运行时取数 `TESTS = _test_count()`（跑 `moon test --target wasm-gc` 取
   `Total tests: N`，取不到即抛错，不退回旧值），并重渲
   `docs/demo/mooniso-demo-official.mp4`（1920×1080、62.37s、1,225,707 B）；抽帧复核 t=55s 正文与
-  t=61s 结尾页均为 167（评审 2 复查）。
+  t=61s 结尾页均为 167（评审 2 复查）。整改提交 `6b1cf08` 的
+  [run 49322099070](https://github.com/LL728/mooniso/actions/runs/49322099070) 四个作业全 success，
+  导出为 `docs/ci-evidence-49322099070.txt`。
 - `docs(charter)`：新增 `docs/charter-clauses.md`，把 4.3、5.1 阶段二/阶段三、七、九改为
   “章节号定位、原文待补”，删除 §13.1 里对章程条款的逐字复述（评审 3）。
 - `tools(oracle)`：新增 `export_ci_evidence.py`、`export_public_evidence.py`、

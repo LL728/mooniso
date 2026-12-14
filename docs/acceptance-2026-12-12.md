@@ -838,6 +838,11 @@ $ (cv2 抽帧) t=61s → 结尾页 “167 个单元测试（wasm-gc / js 双后�
 画面与字幕同为 167，写死点已消除。**改判：通过**（终端动画版 `mooniso-demo.mp4` 仍为
 2026-12-07 版本，见下）。
 
+整改提交 `6b1cf08` 推送到 `origin/master` 后触发
+[run 49322099070](https://github.com/LL728/mooniso/actions/runs/49322099070)：四个作业全 success，
+两个测试作业各 `Total tests: 167, passed: 167, failed: 0.`，对拍 `ALL PASS: 167/167 cases across 36 files`。
+离线导出：`docs/ci-evidence-49322099070.txt`（133 行）。
+
 终端动画版 `mooniso-demo.mp4` 仍为 2026-12-07 的 `2ee2133`，其脚本写死点已改为运行时取数，
 但视频本身未重渲（需 Pillow 渲染资源，本次未执行）。README 与 `docs/demo/README.md` 均已注明
 该版本为历史录制。
