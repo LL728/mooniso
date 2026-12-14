@@ -265,10 +265,11 @@ python tools/oracle/pycdlib_read.py
 
 **拿不到 GitHub 时看离线证据**（均由仓库脚本导出，内容为当次原始输出）：
 
-- CI：[docs/ci-evidence-48992196408.txt](docs/ci-evidence-48992196408.txt)（head `be44bc4`，
-  四作业步骤结论 + 关键日志行）、[docs/ci-evidence-48988351997.txt](docs/ci-evidence-48988351997.txt)
-  （head `9a6506a`）、[docs/ci-evidence-48981071890.txt](docs/ci-evidence-48981071890.txt)、
-  [docs/ci-evidence-48978468788.txt](docs/ci-evidence-48978468788.txt)；重跑：
+- CI：[docs/ci-evidence-48995331362.txt](docs/ci-evidence-48995331362.txt)（head `707659b`，当前
+  master 最新绿色 run）、[docs/ci-evidence-48992196408.txt](docs/ci-evidence-48992196408.txt)（head `be44bc4`）、
+  [docs/ci-evidence-48988351997.txt](docs/ci-evidence-48988351997.txt)（head `9a6506a`）、
+  [docs/ci-evidence-48981071890.txt](docs/ci-evidence-48981071890.txt)、
+  [docs/ci-evidence-48978468788.txt](docs/ci-evidence-48978468788.txt)；每份含四作业步骤结论 + 关键日志行；重跑：
   `python tools/oracle/export_ci_evidence.py --run <runid>`。
 - mooncakes：[docs/evidence/mooncakes-evidence.txt](docs/evidence/mooncakes-evidence.txt)（页面可达性、
   注册表 `created_at`/`checksum`、本地 zip SHA256 与 checksum 相等、`same=117 mismatched=0`）；

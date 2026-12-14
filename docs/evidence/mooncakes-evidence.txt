@@ -1,8 +1,8 @@
 mooncakes 发布证据（离线可读）
 
 == 1. 页面可达性（未登录 GET）==
-GET https://mooncakes.io/LL728/mooniso             -> status=200 bytes=58976
-GET https://mooncakes.io/docs/LL728/mooniso        -> status=200 bytes=322056
+GET https://mooncakes.io/LL728/mooniso             -> status=200 bytes=58976  title="Page not found - mooncakes.io"（SPA 壳页，不是包页面，勿作证据）
+GET https://mooncakes.io/docs/LL728/mooniso        -> status=200 bytes=322056  title="LL728/mooniso - mooncakes.io"（这才是可点开的包页面）
 GET https://mooncakes.io/api/v0/modules/LL728/mooniso -> status=200 bytes=2147
 
 == 2. 注册表元数据（API 原样字段）==

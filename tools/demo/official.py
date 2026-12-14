@@ -8,6 +8,7 @@
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -17,6 +18,24 @@ from PIL import Image, ImageDraw, ImageFont
 sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+def _test_count():
+    """画面里的单测数从 moon test 实跑输出取，不写死；取不到就显式失败，不退回旧数字。"""
+    import re
+    proc = subprocess.run(
+        ["moon", "test", "--target", "wasm-gc"],
+        cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace",
+    )
+    m = re.search(r"Total tests: (\d+)", proc.stdout or "")
+    if not m:
+        raise RuntimeError("moon test 没输出 'Total tests: N'，拒绝用写死的测试数渲染：%s"
+                           % ((proc.stdout or "") + (proc.stderr or ""))[-400:])
+    return m.group(1)
+
+
+TESTS = _test_count()
+
+
 def _resolve_ffmpeg():
     """优先 MOONISO_FFMPEG，其次 PATH；都不行就交给 subprocess 报错，不写死本机路径。"""
     env = os.environ.get("MOONISO_FFMPEG")
@@ -185,7 +204,7 @@ def collect_scenes():
     scenes.append({
         "title": "测试与对拍",
         "cmd": "moon test --target wasm-gc  →  python tools/oracle/pycdlib_read.py",
-        "out": "138 个测试，wasm-gc / js 双后端全绿\n读取侧对拍 pycdlib：Joliet / Rock Ridge / El Torito / UDF\n写入侧由 pycdlib 读回，并由内核挂载逐字节校验",
+        "out": "%s 个测试，wasm-gc / js 双后端全绿\n读取侧对拍 pycdlib：Joliet / Rock Ridge / El Torito / UDF\n写入侧由 pycdlib 读回，并由内核挂载逐字节校验" % TESTS,
     })
     return scenes
 
@@ -271,7 +290,7 @@ def render(scenes, manifest, out_path):
     draw.text((110, 340), "验证方式", font=ImageFont.truetype(FONT_CJK, 64), fill=GREEN)
     tail = ImageFont.truetype(FONT_CJK, 32)
     for i, text in enumerate([
-        "138 个单元测试（wasm-gc / js 双后端）",
+        "%s 个单元测试（wasm-gc / js 双后端）" % TESTS,
         "读取侧对拍 pycdlib：Joliet / Rock Ridge / El Torito / UDF",
         "写入侧由 pycdlib 读回比对，并由内核挂载逐字节校验",
         "github.com/LL728/mooniso",

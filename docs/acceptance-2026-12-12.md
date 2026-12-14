@@ -805,24 +805,42 @@ $ Select-String -Path '..\mooniso-申报书 .md' -Pattern 'Web / wasm'   （无�
 同时修掉仓库内最后一处旧措辞：`docs/acceptance.md:299` 的「S2 Web / wasm 列镜像取文件」
 改为「S2 wasm-gc 目标下的库/CLI 调用……不含浏览器 DOM 内运行」。
 
-### 15.2 演示旁白与视频（评审 2）
+### 15.2 演示旁白与视频（评审 2）—— 复查后改判，现为整改中
+
+**2026-12-12 首版判定“通过”不成立**，复查发现：本轮只改了旁白与字幕，视频正文与结尾页
+的文字仍来自写死的 `138`，同一画面里字幕说“一百六十七个测试”、正文说“138 个测试”。
+抽帧复核（2026-12-14）：
 
 ```text
-$ moon test --target wasm-gc   → Total tests: 167, passed: 167, failed: 0.   exit=0
-$ moon test --target js        → Total tests: 167, passed: 167, failed: 0.   exit=0
-$ pwsh -NoProfile -File tools/demo/narrate.ps1
-7 9.118s 一百六十七个测试，双后端全绿，读取侧与写入侧都经过独立实现对拍。
-$ $env:MOONISO_FFMPEG=<imageio-ffmpeg 的 ffmpeg-win-x86_64-v9.0.2.exe>; python tools/demo/official.py
-wrote docs/demo/mooniso-demo-official.mp4 (1.16 MB)
-$ ffmpeg -i docs/demo/mooniso-demo-official.mp4
-Duration: 00:01:02.37 ... Video: h264 1920x1080 30 fps ... Audio: aac 44100 Hz mono
-$ (manifest[7]) → text=一百六十七个测试…… duration=9.118
+$ (cv2 抽帧) t=55s → 画面正文 “138 个测试，wasm-gc / js 双后端全绿”；同帧字幕 “一百六十七个测试……”
+$ (cv2 抽帧) t=61s → 结尾页 “138 个单元测试（wasm-gc / js 双后端）”
+$ grep -n 138 tools/demo/official.py tools/demo/terminal_cast.py
+tools/demo/official.py:188  “138 个测试，wasm-gc / js 双后端全绿……”
+tools/demo/official.py:274  “138 个单元测试（wasm-gc / js 双后端）”
+tools/demo/terminal_cast.py:263  “138 个单元测试（wasm-gc / js 双后端）”
 ```
 
-文件：`tools/demo/narrate.ps1:17`（第 8 句文本）、`docs/demo/narration/manifest.json`、
-`docs/demo/mooniso-demo-official.mp4`（1,226,752 → 1,221,117 B）、`docs/demo/README.md:6-25`
-（录制日期、重录提交 `053773c`、ffmpeg 来源）。终端动画版 `mooniso-demo.mp4` 未重录，仍是
-2026-12-07 的 `2ee2133`，README 已注明。
+整改：三个写死点改为运行时取数——新增 `_test_count()`（跑 `moon test --target wasm-gc`，
+用 `Total tests: (\d+)` 取值，取不到就抛错，不退回旧数字），模块级 `TESTS = _test_count()`，
+两处 `official.py` 与一处 `terminal_cast.py` 的文本改为 `% TESTS` 填充。改后
+`python -m py_compile` 通过、`TESTS` 实跑为 167，两文件内已无 `138` 字面量。
+
+### 15.2b 重渲与抽帧复核（2026-12-14）
+
+```text
+$ MOONISO_FFMPEG=<ffmpeg-win-x86_64-v7.1.exe> python tools/demo/official.py
+wrote docs/demo/mooniso-demo-official.mp4 (1.17 MB)
+$ (cv2) size=1,225,707 B  fps=30  frames=1871  dur=62.37s
+$ (cv2 抽帧) t=55s → 正文 “167 个测试，wasm-gc / js 双后端全绿”；同帧字幕 “一百六十七个测试……”
+$ (cv2 抽帧) t=61s → 结尾页 “167 个单元测试（wasm-gc / js 双后端）”
+```
+
+画面与字幕同为 167，写死点已消除。**改判：通过**（终端动画版 `mooniso-demo.mp4` 仍为
+2026-12-07 版本，见下）。
+
+终端动画版 `mooniso-demo.mp4` 仍为 2026-12-07 的 `2ee2133`，其脚本写死点已改为运行时取数，
+但视频本身未重渲（需 Pillow 渲染资源，本次未执行）。README 与 `docs/demo/README.md` 均已注明
+该版本为历史录制。
 
 ### 15.3 章程原文（评审 3）—— 待补
 
@@ -973,7 +991,7 @@ NOTICES / tools / 演示资源，`impl/`、`cmd/`、`facade.mbt` 与 tag 逐字�
 | 编号 | 原结论 | 本次做法 | 证据 | 判定 |
 | --- | --- | --- | --- | --- |
 | 1（一-2 / 四-5） | 不通过 | 申报书场景②改为 wasm-gc 库/CLI 调用，逐字照抄 README:292-295，并修 `docs/acceptance.md:299` 旧措辞 | 本节 15.1；`mooniso-申报书 .md:13,16-21`；`README.md:292-295` | 通过（仓库侧）；申报书在仓库外，无 git 证据 |
-| 2（三-3） | 不通过 | 重录旁白（138→167）并重渲正式版视频 | 本节 15.2；`tools/demo/narrate.ps1:17`；`docs/demo/README.md:6-25` | 通过 |
+| 2（三-3） | 不通过（首版误判“通过”，复查改回） | 旁白重录（138→167）＋把 `official.py`/`terminal_cast.py` 三处写死的 `138` 改为运行时取数 `TESTS`，重渲正式版并抽帧复核 | 本节 15.2、15.2b；`tools/demo/official.py:36,207,293`；`tools/demo/terminal_cast.py:37,282` | **通过**（画面与字幕同为 167） |
 | 3（章程原文） | 待补 | 未取得原文；改为章节号定位并新增待补清单 | 本节 15.3；`docs/charter-clauses.md` | **待补**（阻塞在赛事方提供正文） |
 | 4（二-5 CI） | 待补 | 导出 3 个 run 的离线证据并更新引用 | 本节 15.4；`docs/ci-evidence-*.txt` | 通过 |
 | 5（三-2 包页面） | 待补 | 给出可点开 URL、发布时间、checksum 与逐文件一致性 | 本节 15.5；`docs/evidence/mooncakes-evidence.txt` | 通过 |

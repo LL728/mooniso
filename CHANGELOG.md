@@ -14,8 +14,13 @@
   （moonrun 执行 `main.wasm`），不含浏览器 DOM 内运行”，并补“浏览器内运行需先实现 moonrun
   私有文件系统宿主 ABI，不在本期范围”；同时补“申报类别：新项目”与 0.7.14 的交付数字
   （评审 1、8）。申报书在仓库外，改动不受 git 记录，证据为仓库内 `docs/acceptance-2026-12-12.md` §15.1。
-- `demo(narration)`：第 8 句旁白 138 → 167，按 `tools/demo/narrate.ps1` 重录旁白并重渲
-  `docs/demo/mooniso-demo-official.mp4`（1920×1080、00:01:02.37、1,221,117 B）（评审 2）。
+- `demo(narration)`：第 8 句旁白 138 → 167，按 `tools/demo/narrate.ps1` 重录旁白（评审 2）。
+- `fix(demo)`：首版重渲只换了旁白与字幕，`tools/demo/official.py:188,274` 与
+  `tools/demo/terminal_cast.py:263` 的画面文字仍是写死的 `138`，同一画面里字幕写 167、正文写 138。
+  三处改为运行时取数 `TESTS = _test_count()`（跑 `moon test --target wasm-gc` 取
+  `Total tests: N`，取不到即抛错，不退回旧值），并重渲
+  `docs/demo/mooniso-demo-official.mp4`（1920×1080、62.37s、1,225,707 B）；抽帧复核 t=55s 正文与
+  t=61s 结尾页均为 167（评审 2 复查）。
 - `docs(charter)`：新增 `docs/charter-clauses.md`，把 4.3、5.1 阶段二/阶段三、七、九改为
   “章节号定位、原文待补”，删除 §13.1 里对章程条款的逐字复述（评审 3）。
 - `tools(oracle)`：新增 `export_ci_evidence.py`、`export_public_evidence.py`、
