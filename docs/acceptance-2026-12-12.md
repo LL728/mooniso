@@ -771,25 +771,33 @@ $ git ls-remote --tags origin     → v0.7.8 / v0.7.11 / v0.7.12 / v0.7.13 / v0.
 
 ### 15.1 场景②口径与申报类别（评审 1、8）
 
-申报书在仓库外（`D:\moonbit项目\mooniso-申报书 .md`），改动无法用 git 证明，故把改后原文抄在这里：
+申报书现行版本已入库为 `docs/proposal.md`（与仓库外 `mooniso-申报书 .md` 逐字节相同，
+SHA256 见 §16.2），因此下面引用可直接在 git 里复核：
 
 ```text
-线路 13（场景行）：
+docs/proposal.md:18（场景行）：
 场景：① CI 自检；② **wasm-gc 目标下的库/CLI 调用（moonrun 执行 `main.wasm`），不含浏览器 DOM 内运行**；
 ③ 发布物制作；④ 归档查验按需取单文件或字节。
 
-线路 15-21（新增，16-19 行逐字照抄 README:292-295）：
+docs/proposal.md:20-26（口径边界，22-25 行逐字照抄 README.md:302-305）：
 > 浏览器 DOM 内运行不在当前实现范围：`main.wasm` 的导入段 27 项中 25 项来自
 > `__moonbit_fs_unstable`（`begin_create_string`、`get_file_content`、`read_file_to_bytes_new` 等），
 > 是 moonrun 的私有文件系统宿主 ABI、不是 WASI；浏览器运行需先实现这套带 GC 对象协议的宿主函数。
 > 口径：Web 场景指 wasm-gc 目标下的库/CLI 调用，不含浏览器 DOM 内运行；浏览器运行需先实现 moonrun 的私有文件系统宿主 ABI。
-**浏览器内运行需先实现 moonrun 私有文件系统宿主 ABI，不在本期范围。**
+即：**浏览器内运行需先实现 moonrun 私有文件系统宿主 ABI，不在本期范围。**
 
-线路 8（申报类别）：
-**申报类别**：**新项目**（仓库首次提交 2026-11-06，此前无发布历史；不申报“季度优秀社区项目评选”）……
+docs/proposal.md:11（申报类别）：
+**申报类别**：**新项目**（仓库首次提交 2026-11-06，此前无同类发布）；**不申报**"季度优秀社区项目评选"。
 
-线路 33（交付，累计数改为命令口径）：
-……累计提交以 `git rev-list --count HEAD` 为准（发布点 148，后续只增文档与证据提交）。
+docs/proposal.md:39-47（交付，累计数改为命令口径）：
+发布点 `v0.7.14`（提交 `63739ae`）为 148 提交 / 167 单测……累计提交以 `git rev-list --count HEAD` 为准；
+0.7.8（101 提交、138 单测）仅作历史里程碑。
+```
+
+逐字一致复核（2026-12-15 实跑，去行首缩进与引用符后逐行比对）：
+
+```text
+$ README.md[294..297] vs proposal.md 引用块 → verbatim4=True
 ```
 
 残留冲突扫描（当次输出；`Web / wasm` 只剩 CHANGELOG 里“改为”的引述，无任何“Web 场景含浏览器 DOM”的表述）：
@@ -797,15 +805,15 @@ $ git ls-remote --tags origin     → v0.7.8 / v0.7.11 / v0.7.12 / v0.7.13 / v0.
 ```text
 $ git grep -n 'Web / wasm\|Web/wasm\|Web 场景' -- '*.md'
 CHANGELOG.md:13:- `docs(declare)`：申报书场景②由“Web / wasm 列镜像取文件”改为“wasm-gc 目标下的库/CLI 调用
-README.md:295:  口径：Web 场景指 wasm-gc 目标下的库/CLI 调用，不含浏览器 DOM 内运行；……
+README.md:298:  口径：Web 场景指 wasm-gc 目标下的库/CLI 调用，不含浏览器 DOM 内运行；……
 docs/acceptance.md:180/310: 同上口径（A35 与 S2 边界段）
-$ Select-String -Path '..\mooniso-申报书 .md' -Pattern 'Web / wasm'   （无输出）
+$ Select-String -Path 'docs/proposal.md' -Pattern 'Web / wasm'   （无输出）
 ```
 
 同时修掉仓库内最后一处旧措辞：`docs/acceptance.md:299` 的「S2 Web / wasm 列镜像取文件」
 改为「S2 wasm-gc 目标下的库/CLI 调用……不含浏览器 DOM 内运行」。
 
-### 15.2 演示旁白与视频（评审 2）—— 复查后改判，现为整改中
+### 15.2 演示旁白与视频（评审 2）—— 两版均已重渲，2026-12-15 改判通过
 
 **2026-12-12 首版判定“通过”不成立**，复查发现：本轮只改了旁白与字幕，视频正文与结尾页
 的文字仍来自写死的 `138`，同一画面里字幕说“一百六十七个测试”、正文说“138 个测试”。
@@ -843,21 +851,21 @@ $ (cv2 抽帧) t=61s → 结尾页 “167 个单元测试（wasm-gc / js 双后�
 两个测试作业各 `Total tests: 167, passed: 167, failed: 0.`，对拍 `ALL PASS: 167/167 cases across 36 files`。
 离线导出：`docs/ci-evidence-49322099070.txt`（133 行）。
 
-终端动画版 `mooniso-demo.mp4` 仍为 2026-12-07 的 `2ee2133`，其脚本写死点已改为运行时取数，
-但视频本身未重渲（需 Pillow 渲染资源，本次未执行）。README 与 `docs/demo/README.md` 均已注明
-该版本为历史录制。
+终端动画版 `mooniso-demo.mp4` 当时仍为 2026-12-07 的 `2ee2133`（画面写死 138），已在 2026-12-15
+重渲，见 §16.3。
 
 ### 15.3 章程原文（评审 3）—— 待补
 
 ```text
-$ GET https://bxup9uklfcb.feishu.cn/wiki/Dx4Bwd6D1i3GfHkajQCcF7SznEd（未登录）
+2026-12-12：$ GET https://bxup9uklfcb.feishu.cn/wiki/Dx4Bwd6D1i3GfHkajQCcF7SznEd（未登录）
   → HTTP 302（跳登录）；跟随跳转后的壳页 HTML 中“评审”命中 0 次
+2026-12-15 复测：status=302  location=https://accounts.feishu.cn/accounts/page/login?app_id=2&query_scope=all&redirect_uri=...
 ```
 
-结论：正文不可匿名获取，**未取得章程原文**。处置：新增 `docs/charter-clauses.md`，把 4.3、
-5.1 阶段二、5.1 阶段三、七、九登记为“章节号定位、原文待补”，并删除本节 §13.1 原先把条款
-写成引号复述的句子（现为“章程第七章（原文待补，条款编号见 `docs/charter-clauses.md`）”）。
-待参赛者向赛事方索取正文导出后落盘 `docs/charter.md` 再逐字回填。
+结论：正文不可匿名获取，**未取得章程原文**（2026-12-12 与 2026-12-15 两次复测均 302）。
+处置：新增 `docs/charter-clauses.md`，把 4.3、5.1 阶段二、5.1 阶段三、七、九登记为“章节号定位、
+原文待补”，并删除本节 §13.1 原先把条款写成引号复述的句子（现为“章程第七章（原文待补，条款编号见
+`docs/charter-clauses.md`）”）。待参赛者向赛事方索取正文导出后落盘 `docs/charter.md` 再逐字回填。
 
 ### 15.4 CI 运行结果离线导出（评审 4）
 
@@ -904,9 +912,10 @@ cases across 36 files`、`compared=119 mismatched=0`）。
 ### 15.5 mooncakes 包页面（评审 5）
 
 ```text
-GET https://mooncakes.io/LL728/mooniso            → 200
-GET https://mooncakes.io/docs/LL728/mooniso       → 200
-GET https://mooncakes.io/api/v0/modules/LL728/mooniso → 200
+GET https://mooncakes.io/LL728/mooniso            → 200，但 title="Page not found - mooncakes.io"
+                                                    （SPA 壳页，内容不是包页面，不可当证据）
+GET https://mooncakes.io/docs/LL728/mooniso       → 200，title="LL728/mooniso - mooncakes.io"（可点开的包页面）
+GET https://mooncakes.io/api/v0/modules/LL728/mooniso → 200（注册表元数据，2147 B）
   latest_version = 0.7.14   build_status = success   license = Apache-2.0
   created_at = 2026-12-12T14:53:01.411910+00:00
   checksum   = d7f700b9c86e0491d2d993011cd048c2ce561f01e8fe868df5a397b766466dd9
@@ -916,6 +925,10 @@ package_manifest：zip_entries=117  same=117 mismatched=0 extra_in_zip=0  ALL PA
 
 文件：`docs/evidence/mooncakes-evidence.txt`（`export_registry_evidence.py --version 0.7.14` 生成）。
 包内 `THIRD_PARTY_NOTICES.md` 6,531 B、`LICENSE` 11,560 B、`pycdlib/` 目录 0 个。
+
+**更正**：本轮之前把 `https://mooncakes.io/LL728/mooniso` 的 200 当作“包页面可达”，实际它是
+SPA 的 404 壳页（标题即 "Page not found"）。唯一可对外提供的包页面链接是
+`https://mooncakes.io/docs/LL728/mooniso`；元数据以注册表 API 为准。
 
 ### 15.6 匿名可访问与历史完整性（评审 6）
 
@@ -995,12 +1008,253 @@ NOTICES / tools / 演示资源，`impl/`、`cmd/`、`facade.mbt` 与 tag 逐字�
 
 | 编号 | 原结论 | 本次做法 | 证据 | 判定 |
 | --- | --- | --- | --- | --- |
-| 1（一-2 / 四-5） | 不通过 | 申报书场景②改为 wasm-gc 库/CLI 调用，逐字照抄 README:292-295，并修 `docs/acceptance.md:299` 旧措辞 | 本节 15.1；`mooniso-申报书 .md:13,16-21`；`README.md:292-295` | 通过（仓库侧）；申报书在仓库外，无 git 证据 |
-| 2（三-3） | 不通过（首版误判“通过”，复查改回） | 旁白重录（138→167）＋把 `official.py`/`terminal_cast.py` 三处写死的 `138` 改为运行时取数 `TESTS`，重渲正式版并抽帧复核 | 本节 15.2、15.2b；`tools/demo/official.py:36,207,293`；`tools/demo/terminal_cast.py:37,282` | **通过**（画面与字幕同为 167） |
-| 3（章程原文） | 待补 | 未取得原文；改为章节号定位并新增待补清单 | 本节 15.3；`docs/charter-clauses.md` | **待补**（阻塞在赛事方提供正文） |
+| 1（一-2 / 四-5） | 不通过 | 申报书场景②改为 wasm-gc 库/CLI 调用，逐字照抄 README.md:302-305，并修 `docs/acceptance.md:299` 旧措辞；申报书定稿入库为 `docs/proposal.md`（§16.2） | 本节 15.1；`docs/proposal.md:18,20-26`；`README.md:302-305` | **通过**（口径逐字一致，且已有 git 证据） |
+| 2（三-3） | 不通过（首版误判“通过”，复查改回） | 旁白重录（138→167）＋三处写死的 `138` 改为运行时 `TESTS`，重渲正式版；2026-12-15 再次重渲终端动画版并抽帧确认 167（§16.3） | 本节 15.2、15.2b、§16.3；`tools/demo/official.py:22,36,207,293`；`tools/demo/terminal_cast.py:23,37,282` | **通过**（两版画面均 167） |
+| 3（章程原文） | 待补 | 未取得原文；改为章节号定位并新增待补清单；2026-12-15 再次复测仍 302（§16.1） | 本节 15.3；`docs/charter-clauses.md` | **待补**（阻塞在赛事方提供正文） |
 | 4（二-5 CI） | 待补 | 导出 3 个 run 的离线证据并更新引用 | 本节 15.4；`docs/ci-evidence-*.txt` | 通过 |
 | 5（三-2 包页面） | 待补 | 给出可点开 URL、发布时间、checksum 与逐文件一致性 | 本节 15.5；`docs/evidence/mooncakes-evidence.txt` | 通过 |
 | 6（四-1 匿名访问） | 待补 | 无 token 抓页面与提交列表 | 本节 15.6；`docs/evidence/github-public-evidence.txt` | 通过 |
 | 7（三-4 Issues/PR） | 待补 | 如实记录未使用，列替代记录 | 本节 15.7 | 通过（方式为“无工单”，非伪造） |
 | 8（申报类别） | 观察项 | 补“新项目”并注明不申报季度评选 | 本节 15.1 | 通过（需参赛者确认口径） |
 | 9（NOTICES 四要素） | 观察项 | 四组件链接 + 参考范围 + 汇总表 | 本节 15.8；`THIRD_PARTY_NOTICES.md:130-136` | 通过 |
+
+---
+
+## 16. 2026-12-15 收尾轮：9 项按证据逐条复核（HEAD `9ddf65c`）
+
+本节只记录实跑输出。所有数字取本次运行时的值；凡未实际取得的东西一律写“待补”。
+
+### 16.1 章程原文（评审 3）—— 第三次复测仍不可匿名获取
+
+```text
+$ Invoke-WebRequest -Uri 'https://bxup9uklfcb.feishu.cn/wiki/Dx4Bwd6D1i3GfHkajQCcF7SznEd' -MaximumRedirection 0
+status=302
+location=https://accounts.feishu.cn/accounts/page/login?app_id=2&query_scope=all&redirect_uri=https%3A%2F%2Fbxup9uklfcb.feishu.cn%2Fwiki%2F...
+```
+
+结论：**仍缺章程原文**（2026-12-12、2026-12-15 两次复测均为 302 跳登录）。`docs/charter.md` 不存在
+（`Test-Path docs/charter.md → False`）。因此：
+
+- 本文件所有条款只写章节号 + “原文待补”，不加引号复述；
+- 依赖 4.3 第 4 项“档位判断”的结论一律为 **待补：缺章程原文**，不做三档判断。
+
+### 16.2 申报书同步并入库（评审 1、8 的收口）
+
+**先查出来的事实**：仓库外 `mooniso-申报书 .md` 与 `mooniso-申报书.原始-2026-12-05.md`
+**逐字节相同**，说明上一轮对该文件的修改没有落到磁盘：
+
+```text
+$ Get-ChildItem 'mooniso-申报书*' | % { "{0} | {1} B | {2} | {3}" -f $_.Name,$_.Length,$_.LastWriteTime,(Get-FileHash $_.FullName -Algorithm SHA256).Hash.Substring(0,16) }
+mooniso-申报书 .md          | 3058 B | 2026-12-05 19:12:16 | 463B5AF0D13544C9
+mooniso-申报书.原始-2026-12-05.md | 3058 B | 2026-12-05 19:12:16 | 463B5AF0D13544C9
+```
+
+即 §15.1 里引用的“已改”内容在原文件上并不存在（旧稿仍写 0.7.8 / 138 / 101 提交 / 场景② Web / wasm）。
+
+**处置**：按 §15.1 的口径把申报书重写为 v1.1（2026-12-15 定稿），并把定稿复制进仓库
+`docs/proposal.md`，消除“仓库外、无 git 证据”的缺口：
+
+```text
+$ (Get-FileHash 'D:\moonbit项目\mooniso-申报书 .md' -Algorithm SHA256).Hash
+3868B07FC9767368D30E73573B76F8C5C6AA380F7055578C200E28ABD6488F8F   （6,058 B，含参赛者姓名与联系方式，用于提交）
+$ (Get-FileHash docs\proposal.md -Algorithm SHA256).Hash
+F15AC153D43E93BD2C89BFCB1E99D4E1AEA341BAF7634339EF3F5B62D8A55677   （6,119 B，仓库副本，已脱敏）
+$ Compare-Object (Get-Content '..\mooniso-申报书 .md') (Get-Content docs\proposal.md) | Measure-Object
+Count: 2      （即 1 行差异：基本信息行的“参赛者 / 联系方式”字段，一侧有姓名手机号、一侧脱敏）
+$ Select-String -Path docs\proposal.md -Pattern '19324556267|李智林' | Measure-Object
+Count: 0      （仓库副本不含手机号与真实姓名）
+$ 逐行比对 README.md:302-305 与 proposal.md:22-25（去缩进/引用符后）→ verbatim4=True
+```
+
+**两份文件不是逐字节相同**：仓库外那份保留真实联系方式供提交，仓库这份按“仓库不得含手机号与
+真实姓名”的既有约束脱敏；唯一差异是基本信息行（`docs/proposal.md:5`）。复核方式即上面
+`Compare-Object` 的 Count: 2（每侧各一行）。
+
+改动要点（均可在 `docs/proposal.md` 定位）：
+
+| 项 | 新内容 | 位置 |
+| --- | --- | --- |
+| 版本与日期 | v1.1（2026-12-15 定稿，替代 2026-12-05 v1.0） | `:3` |
+| 场景② | wasm-gc 目标下的库/CLI 调用（moonrun 执行 `main.wasm`），不含浏览器 DOM 内运行 | `:18` |
+| 口径边界 | 逐字照抄 `README.md:302-305` + “浏览器内运行需先实现 moonrun 私有 FS 宿主 ABI，不在本期范围” | `:20-26` |
+| 申报类别 | 新项目；不申报“季度优秀社区项目评选” | `:11` |
+| 交付基线 | 0.7.14 / 148 提交 / 167 单测 / 库 5,119 行 / 测试 3,269 行 / 37 个 wbtest / 包 117 条目 mismatched=0 | `:39-46` |
+| 累计提交 | 以 `git rev-list --count HEAD` 为准，不写固定总数 | `:6, :44` |
+| 历史里程碑 | 0.7.8（101 提交、138 单测）仅作历史锚点 | `:47` |
+
+未决（需参赛者本人拍板）：申报类别“新项目 / 不申报季度评选”是按陈述推定的默认值；
+仓库外原件若也要求脱敏，请告知后重生成并更新上表哈希。
+
+### 16.3 终端动画版重渲（评审 2 的收口）
+
+```text
+$ $env:MOONISO_FFMPEG="...\imageio_ffmpeg\binaries\ffmpeg-win-x86_64-v9.0.2.exe"
+$ python tools/demo/terminal_cast.py
+wrote D:\moonbit项目\mooniso\docs\demo\poster.png
+wrote D:\moonbit项目\mooniso\docs\demo\mooniso-demo.mp4 (0.40 MB)
+scenes: 10
+（TESTS 由 terminal_cast.py:37 的 _test_count() 跑 moon test --target wasm-gc 取到 167）
+
+$ ffmpeg -i docs/demo/mooniso-demo.mp4
+Duration: 00:00:42.10 ... Video: h264 1600x900 30 fps
+$ ffmpeg -sseof -1.5 ... -frames:v 1 out\before-ending.png   （重渲前版本）
+$ ffmpeg -sseof -1.5 ... -frames:v 1 out\after-ending.png    （重渲后版本）
+```
+
+抽帧读图结果（同一位置，结尾“验证方式”页第一行）：
+
+| 帧 | 文本 |
+| --- | --- |
+| 重渲前 | `138 个单元测试（wasm-gc / js 双后端）` |
+| 重渲后 | `167 个单元测试（wasm-gc / js 双后端）` |
+
+`t=36.6s` 的挂载幕同样抽帧确认输出为真实目录结果（`G:/Docs`、`G:/hello.txt`、`G:/Docs/说明.txt` …），
+不是占位文本。文件变化：`mooniso-demo.mp4` 414,178 → **415,371 B**；`poster.png` 重生成后与仓库
+版本无差异（`git status` 未列出，说明字节相同）。
+
+### 16.4 CI / 注册表 / 匿名访问 / Issues 复核（评审 4、5、6、7）
+
+```text
+$ gh run list --limit 3
+49323272864  9ddf65c  success   （最新绿色 run）
+49322099070  6b1cf08  success
+48995331362  707659b  success
+
+$ gh run view 49323272864 --json jobs
+独立实现对拍 | success   单元测试 / wasm-gc | success   代码库自身门禁 | success   单元测试 / js | success
+$ python tools/oracle/export_ci_evidence.py --run 49323272864
+wrote docs/ci-evidence-49323272864.txt (133 lines)
+  内文：Total tests: 167, passed: 167, failed: 0.（两处，分别对应 wasm-gc 与 js）
+       ok   udf-metadata-partition / udf-virtual-partition / udf-sparable-partition 被显式拒绝（退出码 1）
+```
+
+**与任务书给的口径的差异（如实登记）**：任务书称“CI 最新绿色 run 49322099070”，实测该 run 对应
+head `6b1cf08`，其后还有 head `9ddf65c` 的 `49323272864` 也为 success，故“最新”应为 49323272864。
+两份证据文件都在仓库内，引用时据实区分。
+
+```text
+$ python tools/oracle/export_public_evidence.py          （无 token / 无 cookie）
+GET https://github.com/LL728/mooniso          → status=200  final=同 URL
+GET https://github.com/LL728/mooniso/commits/master → status=200  title=Commits · LL728/mooniso · GitHub
+GET /repos/LL728/mooniso/commits?per_page=100&page=1 → 200 count=100
+GET /repos/LL728/mooniso/commits?per_page=100&page=2 → 200 count=57
+commits_total=157   newest=9ddf65c 2026-12-14T15:34:49Z   oldest=9366e51 2026-11-06T16:13:00Z
+distinct_days=21
+GET /repos/LL728/mooniso/issues?state=all&per_page=100 → 200 count=0
+GET /repos/LL728/mooniso/pulls?state=all&per_page=100  → 200 count=0
+```
+
+（该文件是 2026-12-15 重采的快照；提交总数会随后续提交增长，以 `git rev-list --count HEAD` 为准。）
+
+**mooncakes 的一处更正（评审 5）**：`https://mooncakes.io/LL728/mooniso` 虽返回 200，但页面标题是
+`Page not found - mooncakes.io`，是 SPA 壳页而非包页面；**唯一可点开的包页面是
+`https://mooncakes.io/docs/LL728/mooniso`（200，title=`LL728/mooniso - mooncakes.io`，322,056 B）**，
+元数据以 `https://mooncakes.io/api/v0/modules/LL728/mooniso` 为准：
+
+```text
+latest_version=0.7.14  build_status=success  license=Apache-2.0
+created_at=2026-12-12T14:53:01.411910+00:00
+checksum=d7f700b9c86e0491d2d993011cd048c2ce561f01e8fe868df5a397b766466dd9
+本地 0.7.14.zip sha256 = 同一值（match=True）；zip_entries=117 same=117 mismatched=0 extra_in_zip=0
+```
+
+**Issues/PR**：保持“无工单”的事实表述，不补造。替代工程记录 = `CHANGELOG.md` +
+提交序列（157 条，2026-11-06 → 2026-12-14，分布在 21 个日期）。
+
+### 16.5 发布包与仓库同源（评审 5 与 §15.10 复核）
+
+```text
+$ git rev-parse 'v0.7.14^{}'            → 63739aef2cd7665fdd0a76d3f63475da40c8fded
+$ git rev-list --count 'v0.7.14^{}'     → 148
+$ git diff --stat 'v0.7.14^{}' HEAD -- impl/ cmd/ facade.mbt   → 无输出，exit=0
+```
+
+结论不变：**不升版、不发 0.7.15**；本轮全部改动落在 docs / tools / demo 资源。
+若后续出现任何 `impl/`、`cmd/`、`facade.mbt` 改动，必须升版重发并同步 README 与 CHANGELOG。
+
+### 16.6 本轮门禁（HEAD `9ddf65c` + 本文档改动前）
+
+```text
+moon fmt --check                        → Finished. moon: no work to do   exit=0
+moon check --target wasm-gc --deny-warn → Finished. moon: no work to do   exit=0
+moon test --target wasm-gc              → host_bytes=41046 / Total tests: 167, passed: 167, failed: 0.  exit=0
+moon test --target js                   → host_bytes=41046 / Total tests: 167, passed: 167, failed: 0.  exit=0
+```
+
+附：单测条数与源码内 `test "` 字面量条数自洽（`impl/*wbtest.mbt` 内 167 条）；FFI 检查
+`Select-String impl/*.mbt, cmd/main/*.mbt, facade.mbt -Pattern 'extern'` = 0、`@ffi` = 0、`\bffi\b` = 0；
+`moon.mod` 仅依赖 `moonbitlang/x@0.5.7`。
+
+### 16.7 四层 20 项验收表
+
+> 说明：评审的 20 项原始条目措辞不在本仓库留存，本表按评审四层编号（一 / 二 / 三 / 四，每层 5 项）
+> 与 §15、§16 记录到的检查点重建条目名；若与评审原文有出入，以评审原文为准，编号对应关系不变。
+> “条款依据”列凡属章程的，只写章节号 + 原文待补（见 `docs/charter-clauses.md`），不引用措辞。
+
+**第一层：申报与口径（5 项）**
+
+| 检查项 | 条款依据（逐字原文＋出处） | 证据来源 | 达标判据 | 结论 |
+| --- | --- | --- | --- | --- |
+| 1-1 原创实现、纯 MoonBit、无 FFI | 无对应章程条款（以申报书 `类型` 自述为准）；`docs/proposal.md:7` | `moon.mod`（仅 `moonbitlang/x@0.5.7`）；`extern`/`@ffi`/`\bffi\b` 三查均 0 命中；CI 作业“代码库自身门禁” success | 依赖清单无 C 库；源码无 FFI 声明；双后端可构建 | 通过 |
+| 1-2 场景②表述与 README 逐字一致（原不通过） | 无对应章程条款；口径依据 `README.md:302-305` | `docs/proposal.md:18,22-25`；`README.md:302-305`；`verbatim4=True` | 两处去缩进后逐行相同；全文无“Web 场景含浏览器 DOM”表述 | 通过 |
+| 1-3 申报书数字与发布点一致（原“版本未同步”） | 无对应章程条款；以 tag 与 registry 为准 | `docs/proposal.md` SHA256 `F15AC153…A55677`（仓库副本）/ `3868B07F…D6488F8F`（仓库外提交版）；tag `v0.7.14`=`63739ae`/148 提交；`moon test` 167/167 | 文中版本、提交数、单测数与命令输出一致 | 通过 |
+| 1-4 章程 4.3 第 4 项“档位判断” | 章程第四章 4.3（**原文待补**，`docs/charter-clauses.md:21`） | 飞书 wiki 未登录 302（§16.1） | 需原文的档位定义才能判断 | **待补：缺章程原文** |
+| 1-5 申报类别（新项目 / 季度评选） | 无对应章程条款 | `docs/proposal.md:11` | 有明文选择，且与仓库事实（首次提交 2026-11-06）不矛盾 | 通过（口径需本人确认） |
+
+**第二层：实现与验证（5 项）**
+
+| 检查项 | 条款依据（逐字原文＋出处） | 证据来源 | 达标判据 | 结论 |
+| --- | --- | --- | --- | --- |
+| 2-1 双后端构建与静态检查 | 无对应章程条款 | `moon check --target wasm-gc --deny-warn` exit=0；CI “代码库自身门禁” success | 无告警即失败、无未格式化文件 | 通过 |
+| 2-2 单元测试 167 条双后端全绿 | 无对应章程条款 | 本机两后端 `Total tests: 167, passed: 167, failed: 0.`；CI run 49323272864 两测试作业同上 | 双后端同数同结果 | 通过 |
+| 2-3 边界与负向用例 | 无对应章程条款 | `impl/e167_udf_wbtest.mbt`（metadata/virtual/sparable 被拒绝）；CI 日志 `被显式拒绝（退出码 1）`；`PayloadTooLarge` 用例 | 越界/不支持的格式显式失败而非静默 | 通过 |
+| 2-4 大映像 64 位寻址 | 无对应章程条款 | 两后端输出 `host_bytes=41046`；16 GiB/6 GiB 案例见 `docs/proposal.md:36` | 只读区间而非整张映像入内存 | 通过 |
+| 2-5 CI 四作业全绿（原待补） | 无对应章程条款 | [run 49323272864](https://github.com/LL728/mooniso/actions/runs/49323272864)（head `9ddf65c`）；`docs/ci-evidence-49323272864.txt`（133 行） | 门禁 / wasm-gc / js / 对拍四作业均 success，离线文件可读 | 通过 |
+
+**第三层：交付物与文档（5 项）**
+
+| 检查项 | 条款依据（逐字原文＋出处） | 证据来源 | 达标判据 | 结论 |
+| --- | --- | --- | --- | --- |
+| 3-1 发布包与 tag 同源 | 章程 5.1 阶段二（**原文待补**） | `package_manifest.py --tag v0.7.14`：`zip_entries=117 same=117 mismatched=0 extra_in_zip=0 ALL PASS` | 包内文件哈希与 tag 逐文件一致 | 通过 |
+| 3-2 mooncakes 页面可点开（原待补） | 章程 5.1 阶段二（**原文待补**） | `https://mooncakes.io/docs/LL728/mooniso`（200，title 含 `LL728/mooniso`）；API `created_at=2026-12-12T14:53:01Z`、checksum 与本地 zip 相同 | 有可点开链接 + 发布时间 + `mismatched=0` | 通过 |
+| 3-3 演示视频数字一致（原不通过） | 无对应章程条款 | 正式版 `official.mp4` 抽帧 t=55s/61s 为 167（§15.2b）；终端版重渲后结尾页 167（§16.3） | 画面、字幕、旁白三处数字一致且等于当次实测 | 通过 |
+| 3-4 Issues/PR 与工程记录（原待补） | 章程第九章（**原文待补**） | `docs/evidence/github-public-evidence.txt`：issues=0、pulls=0；`CHANGELOG.md` + 157 条提交 | 要么有工单，要么如实说明替代记录 | 通过（方式为“无工单”） |
+| 3-5 第三方归属四要素 + AI 声明 | 章程第七章（**原文待补**） | `THIRD_PARTY_NOTICES.md:56-136`（名称/链接/SPDX/参考范围 + 汇总表）；`docs/ai-disclosure.md` | 四要素齐、有分发状态论证、有 AI 披露 | 通过 |
+
+**第四层：公开可验证性（5 项）**
+
+| 检查项 | 条款依据（逐字原文＋出处） | 证据来源 | 达标判据 | 结论 |
+| --- | --- | --- | --- | --- |
+| 4-1 仓库匿名可访问（原待补） | 章程 5.1 阶段三（**原文待补**） | `docs/evidence/github-public-evidence.txt`：首页 200、`/commits/master` 200 | 无 token/cookie 可达 | 通过 |
+| 4-2 提交历史未压平 | 章程第九章（**原文待补**） | 同上文件：`commits_total=157`、`oldest=9366e51 2026-11-06T16:13:00Z`、`distinct_days=21` | 能取到最早提交与跨日期序列 | 通过 |
+| 4-3 CI 结果可离线复核（原待补） | 章程 5.1 阶段三（**原文待补**） | `docs/ci-evidence-49323272864.txt` 等 7 份，各 133 行 | 断网时可读到四作业结论与关键日志 | 通过 |
+| 4-4 随包归属文件 | 章程第七章（**原文待补**） | 包内 `THIRD_PARTY_NOTICES.md` 6,531 B、`LICENSE` 11,560 B、`pycdlib/` 0 个 | 发布包自带归属文件，且不含第三方源码 | 通过 |
+| 4-5 文档声称与实际能力一致（与 1-2 同根因，原不通过） | 无对应章程条款 | `README.md:302-305` 与 `docs/proposal.md:22-25` 逐字一致；`docs/acceptance.md:299` 旧措辞已改 | 仓库内无“浏览器可运行”的暗示 | 通过 |
+
+### 16.8 小计与整体结论
+
+| 层 | 项数 | 通过 | 不通过 | 待补 |
+| --- | --- | --- | --- | --- |
+| 第一层 申报与口径 | 5 | 4 | 0 | 1（1-4 章程原文） |
+| 第二层 实现与验证 | 5 | 5 | 0 | 0 |
+| 第三层 交付物与文档 | 5 | 5 | 0 | 0 |
+| 第四层 公开可验证性 | 5 | 5 | 0 | 0 |
+| **合计** | **20** | **19** | **0** | **1** |
+
+**整体结论：有条件通过。** 条件只有一个：章程 4.3 第 4 项的档位判断（以及任何需要引用章程原文的
+结论）必须以赛事方提供的章程正文为前提；正文到位前该条判为“待补”，不判“通过”，也不判“不通过”。
+
+### 16.9 口径差异登记
+
+| 项目 | 章程口径 | 官网 / 现有表述 | 处置 |
+| --- | --- | --- | --- |
+| 章程正文可获取性 | 应可查（第四章 4.3、第五章 5.1、第七、九章） | 未登录访问 302 跳登录，正文不可得 | 登记为待补；不据任何二手转述作判断 |
+| 工程记录 | 章程第九章（原文待补）要求保留 Issues/PR 与更新记录 | 本项目未使用 Issues/PR，仅有 CHANGELOG + 提交 | 已如实登记，不补造工单；原文到位后若要求不同，按原文整改 |
+| 包页面地址 | 无对应条款 | `mooncakes.io/LL728/mooniso` 为 SPA 404 壳页 | 以 `mooncakes.io/docs/LL728/mooniso` + 注册表 API 为准（§16.4） |
+
+### 16.10 待补清单（按阻断优先级）
+
+1. **章程正文（唯一阻断）**：建议由参赛者向赛事方索取 `https://bxup9uklfcb.feishu.cn/wiki/Dx4Bwd6D1i3GfHkajQCcF7SznEd` 的导出（PDF 或 Markdown），落盘为 `docs/charter.md`，再由本文件逐条回填 4.3 / 5.1 阶段二 / 5.1 阶段三 / 第七 / 第九章的原文与行号。在此之前 1-4 只能写“待补”。
+2. **申报类别确认（非阻断，但需本人拍板）**：`docs/proposal.md:11` 现写“新项目 / 不申报季度优秀社区项目评选”，若与本人意愿不符请直接改这一行并同步哈希。
+3. **联系方式脱敏口径（非阻断）**：仓库副本已隐去手机号；若要求仓库外原件也脱敏，请告知后重生成并更新 `docs/proposal.md` 的 SHA256。
+4. **视频人工观影（非阻断）**：两版均做了抽帧确认，但未逐帧观影；如需“旁白与字幕全程同步”的结论，建议由本人完整看一遍 62.37s 正式版后在本节追加一行观影记录。

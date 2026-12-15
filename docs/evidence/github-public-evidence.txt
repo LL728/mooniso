@@ -5,31 +5,31 @@ GET https://github.com/LL728/mooniso
   status=200
   final=https://github.com/LL728/mooniso
   title=GitHub - LL728/mooniso: 纯 MoonBit 实现的 ISO 9660 光盘映像读写库：卷描述符、目录树、Joliet、Rock Ridge 与镜像生成 · GitHub
-  bytes=316470
+  bytes=320991
 GET https://github.com/LL728/mooniso/commits/master
   status=200
   final=https://github.com/LL728/mooniso/commits/master
   title=Commits · LL728/mooniso · GitHub
-  bytes=379803
+  bytes=379533
 
 == 2. 未登录 API：提交列表（历史是否被压平）==
 GET /repos/LL728/mooniso/commits?per_page=100&page=1 -> status=200 count=100
-GET /repos/LL728/mooniso/commits?per_page=100&page=2 -> status=200 count=50
-  commits_total=150
-  newest=9a6506a 2026-12-12T14:57:18Z
+GET /repos/LL728/mooniso/commits?per_page=100&page=2 -> status=200 count=57
+  commits_total=157
+  newest=9ddf65c 2026-12-14T15:34:49Z
   oldest=9366e51 2026-11-06T16:13:00Z
-  distinct_days=20
+  distinct_days=21
   page1_first_10:
+    9ddf65c 2026-12-14T15:34:49Z docs: 记录整改提交 6b1cf08 的绿色 run 49322099070 与离线证据
+    6b1cf08 2026-12-14T15:28:53Z fix(demo): 画面测试数改为运行时取数并重渲；补 run 48995331362 证据
+    707659b 2026-12-12T16:06:05Z docs(demo): 修正旁白脚本行号与视频最近提交记录
+    532cce3 2026-12-12T15:56:49Z docs(acceptance): 补 0.7.14 三方一致性表并修正申报书/README 行号引用
+    50d03b0 2026-12-12T15:41:12Z docs(ci): 引用推送后 run 48992196408 并附离线证据与包一致性实测
+    be44bc4 2026-12-12T15:34:49Z docs(acceptance): 补 §15 九项闭环台账与门禁实测、回填演示重录提交
+    053773c 2026-12-12T15:33:12Z docs(acceptance): 闭环评审 9 项——场景口径、演示重录、章程定位与离线证据
     9a6506a 2026-12-12T14:57:18Z docs(scope): 注明 0.7.14 仅改版本号与归属文本，区间数字不变
     76f4172 2026-12-12T14:56:28Z docs: 同步 0.7.14 版本口径并记录包内归属文本闭合
     63739ae 2026-12-12T14:53:37Z release: 0.7.14 让完整 THIRD_PARTY_NOTICES 随包发布
-    729e5db 2026-12-12T14:40:07Z docs(acceptance): 声明 0.7.13 包内 NOTICES 差异并记录最终门禁 run
-    943d0b7 2026-12-12T13:57:41Z docs(acceptance): 按最终 README 行号修正证据引用
-    ac95ed4 2026-12-12T13:50:42Z docs: run 引用指向 fb33eb5 的四作业绿色 run
-    fb33eb5 2026-12-12T13:42:08Z docs(readme): 按本机实跑顺序修正 0.7.13 安装输出
-    df27cf2 2026-12-12T13:34:03Z docs(acceptance): 修正 v0.7.8 证据行号
-    6a7298e 2026-12-12T13:29:36Z docs(scope): 统一累计提交数口径，移除旧 139
-    b79d0a3 2026-12-12T13:21:50Z docs(acceptance): 记录 24f28ae 绿色 run 与三方一致性
   last_5:
     c7fc826 2026-11-06T16:13:01Z 测试映像生成脚本、期望输出与端到端对拍
     354200b 2026-11-06T16:13:00Z IsoImage：路径解析、目录列举与命令行 info/ls

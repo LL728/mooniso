@@ -4,6 +4,27 @@
 `git show <hash>` 复核。「代码改动」指 `impl/` 或 `cmd/` 下的库与 CLI 行为变化；只改文档、
 测试、演示资源的版本标为「无（库 / CLI）」。
 
+## 未发布 — 2026-12-15 收尾（申报书入库、终端版重渲、证据重采，无代码改动）
+
+代码改动：无（`impl/`、`cmd/`、`facade.mbt` 与 tag `v0.7.14` 逐字节一致）。逐条证据见
+`docs/acceptance-2026-12-12.md` §16。
+
+- `docs(proposal)`：仓库外 `mooniso-申报书 .md` 与 2026-12-05 原始备份逐字节相同（上一轮改动未落盘），
+  本次重写为 v1.1（0.7.14 / 167 单测 / 以 `git rev-list --count HEAD` 为提交口径 / 场景②与
+  README 逐字一致 / 申报类别=新项目），并把定稿入库为 `docs/proposal.md`（仓库副本脱敏，
+  SHA256 `F15AC153…A55677`；仓库外提交版 `3868B07F…D6488F8F`）（评审 1、8）。
+- `demo(terminal)`：`docs/demo/mooniso-demo.mp4` 按运行时 `TESTS`（167）重渲，
+  1600×900 / 42.10s / 415,371 B；抽帧确认结尾页由 138 改为 167（评审 2）。
+- `docs(evidence)`：重采匿名访问证据（157 提交、最早 `9366e51` 2026-11-06、21 个日期）；
+  补导出 [run 49323272864](https://github.com/LL728/mooniso/actions/runs/49323272864) 的
+  `docs/ci-evidence-49323272864.txt`（head `9ddf65c`，四作业 success）（评审 4、6）。
+- `docs(mooncakes)`：更正包页面链接——`mooncakes.io/LL728/mooniso` 是 SPA 404 壳页，可点开的是
+  `mooncakes.io/docs/LL728/mooniso`；注册表 `created_at` 与 checksum 与本地 zip 一致（评审 5）。
+- `docs(charter)`：章程正文 2026-12-15 第三次复测仍 302 跳登录，维持“章节号定位、原文待补”，
+  不做 4.3 第 4 项档位判断（评审 3，唯一阻断）。
+- `docs(acceptance)`：新增 §16，含四层 20 项验收表（五列）、分层小计与整体结论（有条件通过）、
+  口径差异登记与按阻断优先级排序的待补清单。
+
 ## 未发布 — 2026-12-12 验收整改（文档、演示与证据，无代码改动）
 
 代码改动：无（库 / CLI 与 `v0.7.14` 逐字节一致）。

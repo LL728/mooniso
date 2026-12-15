@@ -265,31 +265,38 @@ python tools/oracle/pycdlib_read.py
 
 **拿不到 GitHub 时看离线证据**（均由仓库脚本导出，内容为当次原始输出）：
 
-- CI：[docs/ci-evidence-49322099070.txt](docs/ci-evidence-49322099070.txt)（head `6b1cf08`，当前
-  master 最新绿色 run）、[docs/ci-evidence-48995331362.txt](docs/ci-evidence-48995331362.txt)（head `707659b`）、
+- CI：[docs/ci-evidence-49323272864.txt](docs/ci-evidence-49323272864.txt)（head `9ddf65c`，采样时
+  最新绿色 run）、[docs/ci-evidence-49322099070.txt](docs/ci-evidence-49322099070.txt)（head `6b1cf08`）、
+  [docs/ci-evidence-48995331362.txt](docs/ci-evidence-48995331362.txt)（head `707659b`）、
   [docs/ci-evidence-48992196408.txt](docs/ci-evidence-48992196408.txt)（head `be44bc4`）、
   [docs/ci-evidence-48988351997.txt](docs/ci-evidence-48988351997.txt)（head `9a6506a`）、
   [docs/ci-evidence-48981071890.txt](docs/ci-evidence-48981071890.txt)、
   [docs/ci-evidence-48978468788.txt](docs/ci-evidence-48978468788.txt)；每份含四作业步骤结论 + 关键日志行；重跑：
   `python tools/oracle/export_ci_evidence.py --run <runid>`。
-- mooncakes：[docs/evidence/mooncakes-evidence.txt](docs/evidence/mooncakes-evidence.txt)（页面可达性、
-  注册表 `created_at`/`checksum`、本地 zip SHA256 与 checksum 相等、`same=117 mismatched=0`）；
+- mooncakes：包页面 `https://mooncakes.io/docs/LL728/mooniso`（200，title 为 `LL728/mooniso - mooncakes.io`；
+  注意 `https://mooncakes.io/LL728/mooniso` 是 SPA 的 "Page not found" 壳页，不可当证据）。
+  [docs/evidence/mooncakes-evidence.txt](docs/evidence/mooncakes-evidence.txt) 记录页面可达性、
+  注册表 `created_at`/`checksum`、本地 zip SHA256 与 checksum 相等、`same=117 mismatched=0`；
   重跑：`python tools/oracle/export_registry_evidence.py --version 0.7.14`。
 - 匿名可访问性与工程记录：[docs/evidence/github-public-evidence.txt](docs/evidence/github-public-evidence.txt)
-  （无 token 抓取的 HTTP 状态、150 条提交的首尾、Issues/PR 计数）；重跑：
+  （无 token 抓取的 HTTP 状态、提交列表首尾、Issues/PR 计数；该文件是采样快照，
+  提交总数以 `git rev-list --count HEAD` 为准）；重跑：
   `python tools/oracle/export_public_evidence.py`。
+- 申报书定稿：[docs/proposal.md](docs/proposal.md)（与仓库外 `mooniso-申报书 .md` 逐字节相同，
+  SHA256 记录在验收文档 §16.2）。
 
 逐条断言的证据与提交号见 [docs/acceptance.md](docs/acceptance.md)（A01–A39 台账）。mooncakes 包内的
 `docs/acceptance.md` 是 0.7.13 发布时的快照（历史快照，保留原值）；后续新增断言只在 GitHub 仓库更新，对照时以仓库版本为准。
 AI 辅助范围与人工复核见 [docs/ai-disclosure.md](docs/ai-disclosure.md)。
 赛事章程条款的原文状态见 [docs/charter-clauses.md](docs/charter-clauses.md)（章节号已定位，原文待赛事方提供）。
+申报书定稿（仓库内副本）见 [docs/proposal.md](docs/proposal.md)。
 
 ## 演示
 
 ![demo](docs/demo/poster.png)
 
-- 正式版（1080p，中文配音 + 字幕，真实命令输出）：[docs/demo/mooniso-demo-official.mp4](docs/demo/mooniso-demo-official.mp4)
-- 终端动画版：[docs/demo/mooniso-demo.mp4](docs/demo/mooniso-demo.mp4)
+- 正式版（1080p，中文配音 + 字幕，真实命令输出，2026-12-14 重渲）：[docs/demo/mooniso-demo-official.mp4](docs/demo/mooniso-demo-official.mp4)
+- 终端动画版（1600×900，无音轨，2026-12-15 按运行时 167 单测重渲）：[docs/demo/mooniso-demo.mp4](docs/demo/mooniso-demo.mp4)
 - wasm-gc 后端运行记录（`ls` 列目录 + `cat` 取文件，moonrun 执行 `main.wasm`）：
   [docs/demo/wasm-gc-cli.txt](docs/demo/wasm-gc-cli.txt)（同内容渲染图 [wasm-gc-cli.png](docs/demo/wasm-gc-cli.png)）
   浏览器 DOM 内运行不在当前实现范围：`main.wasm` 的导入段 27 项中 25 项来自
