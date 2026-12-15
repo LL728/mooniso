@@ -4,6 +4,20 @@
 `git show <hash>` 复核。「代码改动」指 `impl/` 或 `cmd/` 下的库与 CLI 行为变化；只改文档、
 测试、演示资源的版本标为「无（库 / CLI）」。
 
+## 未发布 — 2026-12-15 推送与 CI 闭环（run 49466276592，无代码改动）
+
+代码改动：无（`impl/`、`cmd/`、`facade.mbt` 与 tag `v0.7.14` 逐字节一致）。
+
+- `ci(run)`：整改提交 `856cc77` 推送成功（此前多轮 `github.com:443` 超时/重置，`api.github.com`
+  正常，属网络可达性问题；详见 `docs/acceptance-2026-12-12.md` §16.11）。该提交的
+  [run 49466276592](https://github.com/LL728/mooniso/actions/runs/49466276592) 四作业 success，
+  导出 `docs/ci-evidence-49466276592.txt`（133 行，两处 `Total tests: 167, passed: 167, failed: 0.`）。
+- `docs(proposal)`：两份申报书同步把 CI run 引用改为 `49466276592`（head `856cc77`）、累计提交
+  口径实测改为 158，哈希更新为仓库副本 `61B58847…EDDF404` / 仓库外提交版 `48B8B4D0…7AA0FA`。
+- `docs(demo)`：`docs/demo/README.md:112` 的提交号占位符 `<TREENEW>` 回填为 `856cc77`。
+- `docs(acceptance)`：§16.2 / §16.4 / §16.6 按新 run 更新，新增 §16.11（推送与 CI 闭环）；
+  验收表 1-3 / 2-2 / 2-5 / 4-3 改为指向新 run 与离线证据文件。
+
 ## 未发布 — 2026-12-15 收尾（申报书入库、终端版重渲、证据重采，无代码改动）
 
 代码改动：无（`impl/`、`cmd/`、`facade.mbt` 与 tag `v0.7.14` 逐字节一致）。逐条证据见
@@ -12,10 +26,11 @@
 - `docs(proposal)`：仓库外 `mooniso-申报书 .md` 与 2026-12-05 原始备份逐字节相同（上一轮改动未落盘），
   本次重写为 v1.1（0.7.14 / 167 单测 / 以 `git rev-list --count HEAD` 为提交口径 / 场景②与
   README 逐字一致 / 申报类别=新项目），并把定稿入库为 `docs/proposal.md`（仓库副本脱敏，
-  SHA256 `F15AC153…A55677`；仓库外提交版 `3868B07F…D6488F8F`）（评审 1、8）。
+  SHA256 `61B58847…EDDF404`；仓库外提交版 `48B8B4D0…7AA0FA`）（评审 1、8）。
 - `demo(terminal)`：`docs/demo/mooniso-demo.mp4` 按运行时 `TESTS`（167）重渲，
   1600×900 / 42.10s / 415,371 B；抽帧确认结尾页由 138 改为 167（评审 2）。
-- `docs(evidence)`：重采匿名访问证据（157 提交、最早 `9366e51` 2026-11-06、21 个日期）；
+- `docs(evidence)`：重采匿名访问证据（157 提交、最早 `9366e51` 2026-11-06、21 个日期；该快照随后在
+  推送成功后被 158 提交的快照替代）；
   补导出 [run 49323272864](https://github.com/LL728/mooniso/actions/runs/49323272864) 的
   `docs/ci-evidence-49323272864.txt`（head `9ddf65c`，四作业 success）（评审 4、6）。
 - `docs(mooncakes)`：更正包页面链接——`mooncakes.io/LL728/mooniso` 是 SPA 404 壳页，可点开的是

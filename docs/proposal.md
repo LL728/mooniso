@@ -42,7 +42,7 @@ iso 映像是软件分发的载体，但 MoonBit 读光盘只能走 FFI：wasm-g
 - 源码规模（2026-12-15 实测）：库 **5,119 行**（`impl` 非测试 4,433 + `cmd/main` 665 + 根 `facade.mbt` 21），测试 **3,269 行**，分布于 **37** 个 `impl/*wbtest.mbt`。
 - 发布状态：`LL728/mooniso@0.7.14` 已发布，注册表 `build_status=success`；包内 117 条目与 tag `v0.7.14` 逐文件一致（`zip_entries=117 same=117 mismatched=0 extra_in_zip=0`）。
 - 对拍：读侧对拍 pycdlib 6 目录 + 逐文件内容 SHA256（`compared=119 mismatched=0`），写侧 pycdlib 读回，内核挂载在 CI（本机无 WSL）；附 1080p 演示视频与示例。
-- CI：四作业（代码库自身门禁 / 单元测试 wasm-gc / 单元测试 js / 独立实现对拍）全绿的 run 见 `https://github.com/LL728/mooniso/actions/runs/49323272864`（head `9ddf65c`）。
+- CI：四作业（代码库自身门禁 / 单元测试 wasm-gc / 单元测试 js / 独立实现对拍）全绿的 run 见 `https://github.com/LL728/mooniso/actions/runs/49466276592`（head `856cc77`）。
 - 原创实现；规范依据 ECMA-119/167、El Torito、IEEE P1282；pycdlib 自动对拍，libarchive/CDFS 手工观察、内核 CI 挂载，只作 oracle、不随包分发（见 `THIRD_PARTY_NOTICES.md`）。
 - **历史里程碑**：0.7.8（101 提交、138 单测）是核心功能首次完整交付点，仅作历史锚点，不是当前基线。
 
@@ -51,7 +51,7 @@ iso 映像是软件分发的载体，但 MoonBit 读光盘只能走 FFI：wasm-g
 ```text
 git rev-parse 'v0.7.14^{}'                    → 63739aef2cd7665fdd0a76d3f63475da40c8fded
 git rev-list --count 'v0.7.14^{}'             → 148
-git rev-list --count HEAD                     → 以现场输出为准（定稿日实测 157）
+git rev-list --count HEAD                     → 以现场输出为准（定稿日实测 158）
 moon test --target wasm-gc                    → Total tests: 167, passed: 167, failed: 0.
 moon test --target js                         → Total tests: 167, passed: 167, failed: 0.
 python tools/oracle/package_manifest.py --zip %USERPROFILE%\.moon\registry\cache\LL728\mooniso\0.7.14.zip --tag v0.7.14

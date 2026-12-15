@@ -5,21 +5,22 @@ GET https://github.com/LL728/mooniso
   status=200
   final=https://github.com/LL728/mooniso
   title=GitHub - LL728/mooniso: 纯 MoonBit 实现的 ISO 9660 光盘映像读写库：卷描述符、目录树、Joliet、Rock Ridge 与镜像生成 · GitHub
-  bytes=320991
+  bytes=322568
 GET https://github.com/LL728/mooniso/commits/master
   status=200
   final=https://github.com/LL728/mooniso/commits/master
   title=Commits · LL728/mooniso · GitHub
-  bytes=379533
+  bytes=380883
 
 == 2. 未登录 API：提交列表（历史是否被压平）==
 GET /repos/LL728/mooniso/commits?per_page=100&page=1 -> status=200 count=100
-GET /repos/LL728/mooniso/commits?per_page=100&page=2 -> status=200 count=57
-  commits_total=157
-  newest=9ddf65c 2026-12-14T15:34:49Z
+GET /repos/LL728/mooniso/commits?per_page=100&page=2 -> status=200 count=58
+  commits_total=158
+  newest=856cc77 2026-12-15T04:43:53Z
   oldest=9366e51 2026-11-06T16:13:00Z
-  distinct_days=21
+  distinct_days=22
   page1_first_10:
+    856cc77 2026-12-15T04:43:53Z docs: 申报书入库 docs/proposal.md、终端动画版重渲 167、证据重采与四层 20 项验收表
     9ddf65c 2026-12-14T15:34:49Z docs: 记录整改提交 6b1cf08 的绿色 run 49322099070 与离线证据
     6b1cf08 2026-12-14T15:28:53Z fix(demo): 画面测试数改为运行时取数并重渲；补 run 48995331362 证据
     707659b 2026-12-12T16:06:05Z docs(demo): 修正旁白脚本行号与视频最近提交记录
@@ -29,7 +30,6 @@ GET /repos/LL728/mooniso/commits?per_page=100&page=2 -> status=200 count=57
     053773c 2026-12-12T15:33:12Z docs(acceptance): 闭环评审 9 项——场景口径、演示重录、章程定位与离线证据
     9a6506a 2026-12-12T14:57:18Z docs(scope): 注明 0.7.14 仅改版本号与归属文本，区间数字不变
     76f4172 2026-12-12T14:56:28Z docs: 同步 0.7.14 版本口径并记录包内归属文本闭合
-    63739ae 2026-12-12T14:53:37Z release: 0.7.14 让完整 THIRD_PARTY_NOTICES 随包发布
   last_5:
     c7fc826 2026-11-06T16:13:01Z 测试映像生成脚本、期望输出与端到端对拍
     354200b 2026-11-06T16:13:00Z IsoImage：路径解析、目录列举与命令行 info/ls

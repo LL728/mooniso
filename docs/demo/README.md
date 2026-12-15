@@ -109,7 +109,7 @@ $ git log -1 --format='%h %ad %s' --date=short -- docs/demo/mooniso-demo-officia
 6b1cf08 2026-12-14 fix(demo): 画面测试数改为运行时取数并重渲；补 run 48995331362 证据
 
 $ git log -1 --format='%h %ad %s' --date=short -- docs/demo/mooniso-demo.mp4
-<TREENEW> 2026-12-15 docs(demo): 终端动画版按运行时单测数重渲（138→167）
+856cc77 2026-12-15 docs: 申报书入库 docs/proposal.md、终端动画版重渲 167、证据重采与四层 20 项验收表
 
 $ Get-Content docs/demo/narration/manifest.json | ConvertFrom-Json | Measure-Object
 Count: 8

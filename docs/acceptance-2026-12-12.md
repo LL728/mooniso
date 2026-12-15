@@ -1056,9 +1056,9 @@ mooniso-申报书.原始-2026-12-05.md | 3058 B | 2026-12-05 19:12:16 | 463B5AF0
 
 ```text
 $ (Get-FileHash 'D:\moonbit项目\mooniso-申报书 .md' -Algorithm SHA256).Hash
-3868B07FC9767368D30E73573B76F8C5C6AA380F7055578C200E28ABD6488F8F   （6,058 B，含参赛者姓名与联系方式，用于提交）
+48B8B4D067B934CBB9361699452ED90F6BCE88F04B4BD9A58ADB337A487AA0FA   （6,058 B，含参赛者姓名与联系方式，用于提交）
 $ (Get-FileHash docs\proposal.md -Algorithm SHA256).Hash
-F15AC153D43E93BD2C89BFCB1E99D4E1AEA341BAF7634339EF3F5B62D8A55677   （6,119 B，仓库副本，已脱敏）
+61B58847175F264CB6B8A855F24A753D09725F8EFD195BA42FE588904EDDF404   （6,119 B，仓库副本，已脱敏）
 $ Compare-Object (Get-Content '..\mooniso-申报书 .md') (Get-Content docs\proposal.md) | Measure-Object
 Count: 2      （即 1 行差异：基本信息行的“参赛者 / 联系方式”字段，一侧有姓名手机号、一侧脱敏）
 $ Select-String -Path docs\proposal.md -Pattern '19324556267|李智林' | Measure-Object
@@ -1084,6 +1084,11 @@ $ 逐行比对 README.md:302-305 与 proposal.md:22-25（去缩进/引用符后�
 
 未决（需参赛者本人拍板）：申报类别“新项目 / 不申报季度评选”是按陈述推定的默认值；
 仓库外原件若也要求脱敏，请告知后重生成并更新上表哈希。
+
+**2026-12-15 04:54Z 的同步更新（推送成功后）**：两份文件同时把 CI run 引用改为 `49466276592`
+（head `856cc77`），并把 `git rev-list --count HEAD` 的“定稿日实测”由 157 改为 158；仓库外那份
+残留的 `README.md:295-298` 引用一并改为 `README.md:302-305`（与仓库副本对齐）。改动后
+`Compare-Object` 仍为 `Count: 2`（仅基本信息行差异），两份哈希见上文新值。
 
 ### 16.3 终端动画版重渲（评审 2 的收口）
 
@@ -1116,35 +1121,38 @@ $ ffmpeg -sseof -1.5 ... -frames:v 1 out\after-ending.png    （重渲后版本�
 
 ```text
 $ gh run list --limit 3
-49323272864  9ddf65c  success   （最新绿色 run）
+49466276592  856cc77  success   （本轮推送后的最新绿色 run）
+49323272864  9ddf65c  success
 49322099070  6b1cf08  success
-48995331362  707659b  success
 
-$ gh run view 49323272864 --json jobs
-独立实现对拍 | success   单元测试 / wasm-gc | success   代码库自身门禁 | success   单元测试 / js | success
-$ python tools/oracle/export_ci_evidence.py --run 49323272864
-wrote docs/ci-evidence-49323272864.txt (133 lines)
-  内文：Total tests: 167, passed: 167, failed: 0.（两处，分别对应 wasm-gc 与 js）
-       ok   udf-metadata-partition / udf-virtual-partition / udf-sparable-partition 被显式拒绝（退出码 1）
+$ gh run view 49466276592 --json status,conclusion,jobs
+completed success
+单元测试 / wasm-gc|success   单元测试 / js|success   代码库自身门禁|success   独立实现对拍|success
+$ python tools/oracle/export_ci_evidence.py --run 49466276592
+wrote docs/ci-evidence-49466276592.txt (133 lines)
+  内文：第 37 行 `Total tests: 167, passed: 167, failed: 0.`（wasm-gc 作业）
+        第 54 行 `Total tests: 167, passed: 167, failed: 0.`（js 作业）
+        第 107-109 行 `ALL PASS: 167/167 cases across 36 files` / `ALL PASS` / `ALL PASS (6 directories)`
 ```
 
 **与任务书给的口径的差异（如实登记）**：任务书称“CI 最新绿色 run 49322099070”，实测该 run 对应
-head `6b1cf08`，其后还有 head `9ddf65c` 的 `49323272864` 也为 success，故“最新”应为 49323272864。
-两份证据文件都在仓库内，引用时据实区分。
+head `6b1cf08`；其后先有 head `9ddf65c` 的 `49323272864`，再有本轮 head `856cc77` 的 `49466276592`，
+三者均 success。仓库内保留三份离线证据，引用时按 head 区分，当前“最新”指 49466276592。
 
 ```text
 $ python tools/oracle/export_public_evidence.py          （无 token / 无 cookie）
 GET https://github.com/LL728/mooniso          → status=200  final=同 URL
 GET https://github.com/LL728/mooniso/commits/master → status=200  title=Commits · LL728/mooniso · GitHub
 GET /repos/LL728/mooniso/commits?per_page=100&page=1 → 200 count=100
-GET /repos/LL728/mooniso/commits?per_page=100&page=2 → 200 count=57
-commits_total=157   newest=9ddf65c 2026-12-14T15:34:49Z   oldest=9366e51 2026-11-06T16:13:00Z
-distinct_days=21
+GET /repos/LL728/mooniso/commits?per_page=100&page=2 → 200 count=58
+commits_total=158   newest=856cc77 2026-12-15T04:43:53Z   oldest=9366e51 2026-11-06T16:13:00Z
+distinct_days=22
 GET /repos/LL728/mooniso/issues?state=all&per_page=100 → 200 count=0
 GET /repos/LL728/mooniso/pulls?state=all&per_page=100  → 200 count=0
 ```
 
-（该文件是 2026-12-15 重采的快照；提交总数会随后续提交增长，以 `git rev-list --count HEAD` 为准。）
+（该文件是 2026-12-15 推送成功后重采的快照，对应远端 `856cc77`；提交总数会随后续文档提交增长，
+以 `git rev-list --count HEAD` 为准。）
 
 **mooncakes 的一处更正（评审 5）**：`https://mooncakes.io/LL728/mooniso` 虽返回 200，但页面标题是
 `Page not found - mooncakes.io`，是 SPA 壳页而非包页面；**唯一可点开的包页面是
@@ -1159,7 +1167,7 @@ checksum=d7f700b9c86e0491d2d993011cd048c2ce561f01e8fe868df5a397b766466dd9
 ```
 
 **Issues/PR**：保持“无工单”的事实表述，不补造。替代工程记录 = `CHANGELOG.md` +
-提交序列（157 条，2026-11-06 → 2026-12-14，分布在 21 个日期）。
+提交序列（快照 158 条，2026-11-06 → 2026-12-15，分布在 22 个日期）。
 
 ### 16.5 发布包与仓库同源（评审 5 与 §15.10 复核）
 
@@ -1172,7 +1180,9 @@ $ git diff --stat 'v0.7.14^{}' HEAD -- impl/ cmd/ facade.mbt   → 无输出，e
 结论不变：**不升版、不发 0.7.15**；本轮全部改动落在 docs / tools / demo 资源。
 若后续出现任何 `impl/`、`cmd/`、`facade.mbt` 改动，必须升版重发并同步 README 与 CHANGELOG。
 
-### 16.6 本轮门禁（HEAD `9ddf65c` + 本文档改动前）
+### 16.6 本轮门禁（改动前后各一遍，均为 HEAD 所在工作区实跑）
+
+改动前（HEAD `9ddf65c` + 本文档改动未提交）：
 
 ```text
 moon fmt --check                        → Finished. moon: no work to do   exit=0
@@ -1180,6 +1190,22 @@ moon check --target wasm-gc --deny-warn → Finished. moon: no work to do   exit
 moon test --target wasm-gc              → host_bytes=41046 / Total tests: 167, passed: 167, failed: 0.  exit=0
 moon test --target js                   → host_bytes=41046 / Total tests: 167, passed: 167, failed: 0.  exit=0
 ```
+
+改动并推送后（HEAD `856cc77`，2026-12-15 04:52Z 实跑，输出写 `D:\g1.log`~`D:\g4.log`）：
+
+```text
+$ moon fmt --check ; "fmt=$LASTEXITCODE"                        → fmt=0
+$ moon check --target wasm-gc --deny-warn ; "check=$LASTEXITCODE" → check=0
+$ moon test --target wasm-gc
+host_bytes=41046
+Total tests: 167, passed: 167, failed: 0.                        → test_wasm=0
+$ moon test --target js
+host_bytes=41046
+Total tests: 167, passed: 167, failed: 0.                        → test_js=0
+```
+
+CI 侧同一提交的四作业结论（在线 + 离线双份）：见 §16.4 的 `49466276592`；
+本地与 CI 的 167/167 一致。
 
 附：单测条数与源码内 `test "` 字面量条数自洽（`impl/*wbtest.mbt` 内 167 条）；FFI 检查
 `Select-String impl/*.mbt, cmd/main/*.mbt, facade.mbt -Pattern 'extern'` = 0、`@ffi` = 0、`\bffi\b` = 0；
@@ -1197,7 +1223,7 @@ moon test --target js                   → host_bytes=41046 / Total tests: 167,
 | --- | --- | --- | --- | --- |
 | 1-1 原创实现、纯 MoonBit、无 FFI | 无对应章程条款（以申报书 `类型` 自述为准）；`docs/proposal.md:7` | `moon.mod`（仅 `moonbitlang/x@0.5.7`）；`extern`/`@ffi`/`\bffi\b` 三查均 0 命中；CI 作业“代码库自身门禁” success | 依赖清单无 C 库；源码无 FFI 声明；双后端可构建 | 通过 |
 | 1-2 场景②表述与 README 逐字一致（原不通过） | 无对应章程条款；口径依据 `README.md:302-305` | `docs/proposal.md:18,22-25`；`README.md:302-305`；`verbatim4=True` | 两处去缩进后逐行相同；全文无“Web 场景含浏览器 DOM”表述 | 通过 |
-| 1-3 申报书数字与发布点一致（原“版本未同步”） | 无对应章程条款；以 tag 与 registry 为准 | `docs/proposal.md` SHA256 `F15AC153…A55677`（仓库副本）/ `3868B07F…D6488F8F`（仓库外提交版）；tag `v0.7.14`=`63739ae`/148 提交；`moon test` 167/167 | 文中版本、提交数、单测数与命令输出一致 | 通过 |
+| 1-3 申报书数字与发布点一致（原“版本未同步”） | 无对应章程条款；以 tag 与 registry 为准 | `docs/proposal.md` SHA256 `61B58847…EDDF404`（仓库副本）/ `48B8B4D0…7AA0FA`（仓库外提交版）；tag `v0.7.14`=`63739ae`/148 提交；`moon test` 167/167；累计提交按 `git rev-list --count HEAD` 现场取值（定稿日 158） | 文中版本、单测数与命令输出一致，提交数不写死 | 通过 |
 | 1-4 章程 4.3 第 4 项“档位判断” | 章程第四章 4.3（**原文待补**，`docs/charter-clauses.md:21`） | 飞书 wiki 未登录 302（§16.1） | 需原文的档位定义才能判断 | **待补：缺章程原文** |
 | 1-5 申报类别（新项目 / 季度评选） | 无对应章程条款 | `docs/proposal.md:11` | 有明文选择，且与仓库事实（首次提交 2026-11-06）不矛盾 | 通过（口径需本人确认） |
 
@@ -1206,10 +1232,10 @@ moon test --target js                   → host_bytes=41046 / Total tests: 167,
 | 检查项 | 条款依据（逐字原文＋出处） | 证据来源 | 达标判据 | 结论 |
 | --- | --- | --- | --- | --- |
 | 2-1 双后端构建与静态检查 | 无对应章程条款 | `moon check --target wasm-gc --deny-warn` exit=0；CI “代码库自身门禁” success | 无告警即失败、无未格式化文件 | 通过 |
-| 2-2 单元测试 167 条双后端全绿 | 无对应章程条款 | 本机两后端 `Total tests: 167, passed: 167, failed: 0.`；CI run 49323272864 两测试作业同上 | 双后端同数同结果 | 通过 |
+| 2-2 单元测试 167 条双后端全绿 | 无对应章程条款 | 本机两后端 `Total tests: 167, passed: 167, failed: 0.`（2026-12-15 04:52Z，HEAD `856cc77`）；CI run 49466276592 两测试作业第 37/54 行同为该输出 | 双后端同数同结果 | 通过 |
 | 2-3 边界与负向用例 | 无对应章程条款 | `impl/e167_udf_wbtest.mbt`（metadata/virtual/sparable 被拒绝）；CI 日志 `被显式拒绝（退出码 1）`；`PayloadTooLarge` 用例 | 越界/不支持的格式显式失败而非静默 | 通过 |
 | 2-4 大映像 64 位寻址 | 无对应章程条款 | 两后端输出 `host_bytes=41046`；16 GiB/6 GiB 案例见 `docs/proposal.md:36` | 只读区间而非整张映像入内存 | 通过 |
-| 2-5 CI 四作业全绿（原待补） | 无对应章程条款 | [run 49323272864](https://github.com/LL728/mooniso/actions/runs/49323272864)（head `9ddf65c`）；`docs/ci-evidence-49323272864.txt`（133 行） | 门禁 / wasm-gc / js / 对拍四作业均 success，离线文件可读 | 通过 |
+| 2-5 CI 四作业全绿（原待补） | 无对应章程条款 | [run 49466276592](https://github.com/LL728/mooniso/actions/runs/49466276592)（head `856cc77`，completed success）；`docs/ci-evidence-49466276592.txt`（133 行）；历史 run 49323272864 证据一并保留 | 门禁 / wasm-gc / js / 对拍四作业均 success，离线文件可读 | 通过 |
 
 **第三层：交付物与文档（5 项）**
 
@@ -1218,7 +1244,7 @@ moon test --target js                   → host_bytes=41046 / Total tests: 167,
 | 3-1 发布包与 tag 同源 | 章程 5.1 阶段二（**原文待补**） | `package_manifest.py --tag v0.7.14`：`zip_entries=117 same=117 mismatched=0 extra_in_zip=0 ALL PASS` | 包内文件哈希与 tag 逐文件一致 | 通过 |
 | 3-2 mooncakes 页面可点开（原待补） | 章程 5.1 阶段二（**原文待补**） | `https://mooncakes.io/docs/LL728/mooniso`（200，title 含 `LL728/mooniso`）；API `created_at=2026-12-12T14:53:01Z`、checksum 与本地 zip 相同 | 有可点开链接 + 发布时间 + `mismatched=0` | 通过 |
 | 3-3 演示视频数字一致（原不通过） | 无对应章程条款 | 正式版 `official.mp4` 抽帧 t=55s/61s 为 167（§15.2b）；终端版重渲后结尾页 167（§16.3） | 画面、字幕、旁白三处数字一致且等于当次实测 | 通过 |
-| 3-4 Issues/PR 与工程记录（原待补） | 章程第九章（**原文待补**） | `docs/evidence/github-public-evidence.txt`：issues=0、pulls=0；`CHANGELOG.md` + 157 条提交 | 要么有工单，要么如实说明替代记录 | 通过（方式为“无工单”） |
+| 3-4 Issues/PR 与工程记录（原待补） | 章程第九章（**原文待补**） | `docs/evidence/github-public-evidence.txt`：issues=0、pulls=0；`CHANGELOG.md` + 提交序列（快照 158 条，2026-11-06 → 2026-12-15，分布在 22 个日期；总数以 `git rev-list --count HEAD` 为准） | 要么有工单，要么如实说明替代记录 | 通过（方式为“无工单”） |
 | 3-5 第三方归属四要素 + AI 声明 | 章程第七章（**原文待补**） | `THIRD_PARTY_NOTICES.md:56-136`（名称/链接/SPDX/参考范围 + 汇总表）；`docs/ai-disclosure.md` | 四要素齐、有分发状态论证、有 AI 披露 | 通过 |
 
 **第四层：公开可验证性（5 项）**
@@ -1226,8 +1252,8 @@ moon test --target js                   → host_bytes=41046 / Total tests: 167,
 | 检查项 | 条款依据（逐字原文＋出处） | 证据来源 | 达标判据 | 结论 |
 | --- | --- | --- | --- | --- |
 | 4-1 仓库匿名可访问（原待补） | 章程 5.1 阶段三（**原文待补**） | `docs/evidence/github-public-evidence.txt`：首页 200、`/commits/master` 200 | 无 token/cookie 可达 | 通过 |
-| 4-2 提交历史未压平 | 章程第九章（**原文待补**） | 同上文件：`commits_total=157`、`oldest=9366e51 2026-11-06T16:13:00Z`、`distinct_days=21` | 能取到最早提交与跨日期序列 | 通过 |
-| 4-3 CI 结果可离线复核（原待补） | 章程 5.1 阶段三（**原文待补**） | `docs/ci-evidence-49323272864.txt` 等 7 份，各 133 行 | 断网时可读到四作业结论与关键日志 | 通过 |
+| 4-2 提交历史未压平 | 章程第九章（**原文待补**） | 同上文件：`commits_total=158`（对应远端 `856cc77`）、`oldest=9366e51 2026-11-06T16:13:00Z`、`distinct_days=22` | 能取到最早提交与跨日期序列 | 通过 |
+| 4-3 CI 结果可离线复核（原待补） | 章程 5.1 阶段三（**原文待补**） | `docs/ci-evidence-49466276592.txt`（最新，133 行）+ `docs/ci-evidence-49323272864.txt` 等历史 7 份 | 断网时可读到四作业结论与关键日志 | 通过 |
 | 4-4 随包归属文件 | 章程第七章（**原文待补**） | 包内 `THIRD_PARTY_NOTICES.md` 6,531 B、`LICENSE` 11,560 B、`pycdlib/` 0 个 | 发布包自带归属文件，且不含第三方源码 | 通过 |
 | 4-5 文档声称与实际能力一致（与 1-2 同根因，原不通过） | 无对应章程条款 | `README.md:302-305` 与 `docs/proposal.md:22-25` 逐字一致；`docs/acceptance.md:299` 旧措辞已改 | 仓库内无“浏览器可运行”的暗示 | 通过 |
 
@@ -1258,3 +1284,43 @@ moon test --target js                   → host_bytes=41046 / Total tests: 167,
 2. **申报类别确认（非阻断，但需本人拍板）**：`docs/proposal.md:11` 现写“新项目 / 不申报季度优秀社区项目评选”，若与本人意愿不符请直接改这一行并同步哈希。
 3. **联系方式脱敏口径（非阻断）**：仓库副本已隐去手机号；若要求仓库外原件也脱敏，请告知后重生成并更新 `docs/proposal.md` 的 SHA256。
 4. **视频人工观影（非阻断）**：两版均做了抽帧确认，但未逐帧观影；如需“旁白与字幕全程同步”的结论，建议由本人完整看一遍 62.37s 正式版后在本节追加一行观影记录。
+
+### 16.11 推送与 CI 闭环（2026-12-15 04:43Z–04:54Z）
+
+本轮整改提交 `856cc77` 一度推不上去，原因是**域名侧问题**，不是凭据问题：
+
+```text
+$ gh auth status                      → Logged in to github.com account LL728 (Active account: true)
+$ gh api repos/LL728/mooniso/commits/master --jq .sha[0:7]
+9ddf65c                               （推送前远端 HEAD）
+$ git push origin master              → fatal: unable to access ... Recv failure: Connection was reset
+$ git push origin master              → fatal: ... Failed to connect to github.com:443 after 21112 ms
+$ Resolve-DnsName github.com -Type A  → 20.247.166.64（连采 5 次同值，非 GitHub 常用地址）
+$ Invoke-WebRequest https://api.github.com/repos/LL728/mooniso → 200（API 域名正常）
+```
+
+同一台机器上 `api.github.com` 正常而 `github.com:443` 反复超时/重置，故判定为网络可达性问题。
+分多轮重试后第 5 次成功：
+
+```text
+$ git push origin master
+   9ddf65c..856cc77  master -> master            （exit=0）
+$ gh api repos/LL728/mooniso/commits/master --jq .sha[0:7]+" "+.commit.committer.date
+856cc77 2026-12-15T04:43:53Z                     （远端 HEAD 已是本轮提交）
+$ gh run list --limit 1
+49466276592  docs: 申报书入库 docs/proposal.md、终端动画版重渲 167、证据重采与四层 20 项验收表  push  2026-12-15T04:51:04Z
+$ gh run view 49466276592 --json status,conclusion,jobs
+completed success ｜ 代码库自身门禁 success ｜ 单元测试 / wasm-gc success ｜ 单元测试 / js success ｜ 独立实现对拍 success
+（run 于 2026-12-15T04:54:23Z 结束）
+```
+
+**由此闭环的两件事**：
+
+1. 2-5 / 4-3 的“CI 四作业全绿”不再只有历史 run，本轮提交本身有成功 run 与离线导出
+   `docs/ci-evidence-49466276592.txt`（133 行，内含两处 `Total tests: 167, passed: 167, failed: 0.`
+   与对拍 `ALL PASS: 167/167 cases across 36 files`）。
+2. `docs/demo/README.md:112` 的提交号占位符 `<TREENEW>` 已回填为 `856cc77`（该文件 §5 复核命令段）。
+
+**仍未闭环**：本节之后若再提交纯文档改动，会再产生一次 run；这些 run 只影响 docs，
+不改变测试结论与包内容，引用时以“当前最新绿色 run”为准，不把旧 run 号写死到申报书正文。
+

@@ -265,8 +265,8 @@ python tools/oracle/pycdlib_read.py
 
 **拿不到 GitHub 时看离线证据**（均由仓库脚本导出，内容为当次原始输出）：
 
-- CI：[docs/ci-evidence-49323272864.txt](docs/ci-evidence-49323272864.txt)（head `9ddf65c`，采样时
-  最新绿色 run）、[docs/ci-evidence-49322099070.txt](docs/ci-evidence-49322099070.txt)（head `6b1cf08`）、
+- CI：[docs/ci-evidence-49466276592.txt](docs/ci-evidence-49466276592.txt)（head `856cc77`，本轮推送后最新绿色 run，四作业 success、两测试作业各
+  `Total tests: 167, passed: 167, failed: 0.`）、[docs/ci-evidence-49323272864.txt](docs/ci-evidence-49323272864.txt)（head `9ddf65c`）、[docs/ci-evidence-49322099070.txt](docs/ci-evidence-49322099070.txt)（head `6b1cf08`）、
   [docs/ci-evidence-48995331362.txt](docs/ci-evidence-48995331362.txt)（head `707659b`）、
   [docs/ci-evidence-48992196408.txt](docs/ci-evidence-48992196408.txt)（head `be44bc4`）、
   [docs/ci-evidence-48988351997.txt](docs/ci-evidence-48988351997.txt)（head `9a6506a`）、
