@@ -61,8 +61,14 @@ def main():
     lines.append("versions 全部 = %s" % ", ".join(v["version"] for v in meta.get("versions", [])))
     lines.append("")
 
+    home = os.path.expanduser("~")
+
+    def display(path):
+        # 证据落盘只记便携路径，不写本机盘符绝对路径或用户名
+        return path.replace(home, "~")
+
     lines.append("== 3. 本地 zip 与注册表 checksum ==")
-    lines.append("zip = %s" % zip_path)
+    lines.append("zip = %s" % display(zip_path))
     lines.append("zip_exists = %s" % os.path.isfile(zip_path))
     if os.path.isfile(zip_path):
         h = hashlib.sha256(open(zip_path, "rb").read()).hexdigest()
@@ -77,7 +83,8 @@ def main():
          "--zip", zip_path, "--tag", "v" + ver],
         capture_output=True, text=True, encoding="utf-8", errors="replace",
     )
-    lines.append(proc.stdout.strip() or proc.stderr.strip())
+    manifest_out = (proc.stdout.strip() or proc.stderr.strip()).replace(home, "~")
+    lines.append(manifest_out)
     lines.append("package_manifest_exit = %d" % proc.returncode)
 
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:

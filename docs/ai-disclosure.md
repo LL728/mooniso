@@ -59,16 +59,16 @@ https://github.com/LL728/mooniso/actions/runs/48992196408
 
 ## 3. 是否含来源不明的第三方代码
 
-**无。** 发布包 115 个条目中没有 `pycdlib/`、`libarchive/`、Linux 内核源码目录或 CDFS
+**无。** 发布包 117 个条目中没有 `pycdlib/`、`libarchive/`、Linux 内核源码目录或 CDFS
 二进制；第三方名称只出现在本仓库自己的脚本名里：
 
 ```text
-$ python -c "import zipfile; z=zipfile.ZipFile('.../0.7.13.zip'); n=z.namelist(); \
+$ python -c "import zipfile; z=zipfile.ZipFile('.../0.7.14.zip'); n=z.namelist(); \
   print('zip_entries=%d' % len(n)); \
   print('\n'.join(x for x in n if any(k in x.lower() for k in \
   ('pycdlib','libarchive','linux','kernel','cdfs')))); \
   print('pycdlib_package_entries=%d' % len([x for x in n if x.startswith('pycdlib/')]))"
-zip_entries=115
+zip_entries=117
 tools/fixtures/pycdlib_corpus.py
 tools/oracle/pycdlib_read.py
 tools/oracle/pycdlib_write.py

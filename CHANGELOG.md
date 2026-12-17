@@ -4,6 +4,26 @@
 `git show <hash>` 复核。「代码改动」指 `impl/` 或 `cmd/` 下的库与 CLI 行为变化；只改文档、
 测试、演示资源的版本标为「无（库 / CLI）」。
 
+## 未发布 — 2026-12-17 验收缺口复核与证据闭环（无代码改动）
+
+代码改动：无（`impl/`、`cmd/`、`facade.mbt` 与 tag `v0.7.14` 逐字节一致）。
+
+- `docs(proposal)`：按最终发布版本 0.7.14 口径复核提交数 / 单测数 / 行数 / 场景数；HEAD 提交
+  口径更新为 159（基线 tag 锚点 148）。仓库副本 `docs/proposal.md` SHA256
+  `EB7BE03C0FCB5C57D663407523651ABECB77959F689F35975700C2CDF473C774`（6,187 B，已脱敏）。
+- `docs(evidence)`：注册表证据重采，本地 zip 与 tag v0.7.14 逐文件一致（117 条目，
+  `same=117 mismatched=0`）；证据内路径改为便携写法，不写本机盘符绝对路径与用户名。新增
+  本地干净门禁记录 `docs/evidence/local-gate-2026-12-17.txt`（fmt / check / 双后端测试全绿）。
+- `docs(charter)`：`docs/charter-clauses.md` 由“章节号定位、原文待补”改为逐字原文索引
+  （条款 + `charter.md` 行号）；新增 `docs/official-site-snapshot.md` 落盘官网必读信息快照。
+- `docs(acceptance)`：§16.2 申报书哈希 / 差异行数按实测回填；§13.3 去掉本机绝对路径；
+  仓库副本脱敏核验改为通用模式。
+- `docs(index)`：新增 `docs/delivery-index.md`，集中 commit、CI run、发布页、演示链接、
+  功能证据表、场景复跑记录与未闭合事项。
+- `docs(ai-disclosure)`：发布包条目数口径 115 → 117（0.7.14）。
+- 门禁：`moon fmt --check`、`moon check --target wasm-gc --deny-warn`、`moon test`
+  wasm-gc / js 双后端全绿（167/167）；详见 `docs/delivery-index.md` §4。
+
 ## 未发布 — 2026-12-15 推送与 CI 闭环（run 49466276592，无代码改动）
 
 代码改动：无（`impl/`、`cmd/`、`facade.mbt` 与 tag `v0.7.14` 逐字节一致）。

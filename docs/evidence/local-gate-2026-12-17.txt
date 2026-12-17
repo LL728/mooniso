@@ -1,0 +1,21 @@
+mooniso 本地干净环境门禁记录（2026-12-17 Asia/Shanghai）
+
+## moon fmt --check
+exit=0 elapsed=1.511s
+Finished. moon: ran 58 tasks, now up to date
+
+## moon check --target wasm-gc --deny-warn
+exit=0 elapsed=0.735s
+Finished. moon: ran 19 tasks, now up to date
+
+## moon test --target wasm-gc
+exit=0 elapsed=2.512s
+
+Total tests: 167, passed: 167, failed: 0.
+
+
+## moon test --target js
+exit=0 elapsed=3.014s
+
+Total tests: 167, passed: 167, failed: 0.
+
