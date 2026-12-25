@@ -49,10 +49,15 @@
   `error: unexpected argument '--target' found`，exit 2；`fmt` 子命令不接受 `--target`。
   CI 用 `moon fmt --check`（`.github/workflows/ci.yml:39`），本地照此执行；`--target` 只用于
   `check` / `build` / `test`。
-- `gh` 不在 PATH，安装位置是 `E:\gh\bin\gh.exe`（`gh version 2.101.0 (2026-09-15)`，
-  `gh auth status` → `Logged in to github.com account LL728`）。`gh` 命令找不到不等于不可用，
-  用完整路径调用；查 CI 结论：
-  `E:\gh\bin\gh.exe run list --repo LL728/mooniso --limit 3`。
+- `gh` 不在 PATH 时需用完整安装路径调用（仓库不记录具体安装路径，避免把本机信息写进公开仓库）；
+  本机为 `gh version 2.101.0 (2026-09-15)`。`gh` 命令找不到不等于不可用。
+- **推送凭据与提交身份是两件事**：提交作者由仓库级 `user.name` / `user.email` 决定（本项目为
+  `LL728 <LL728@users.noreply.github.com>`），推送用的是全局
+  `credential.https://github.com.helper = gh auth git-credential` 所指向的 **gh 活跃账号**。
+  本机 `gh auth status` 同时登录多个 GitHub 账号，活跃账号对 `LL728/mooniso` 没有写权限时，
+  `git push` 会报 `remote: Permission to LL728/mooniso.git denied to <活跃账号>` 并以 HTTP 403 失败；
+  处理方式是 `gh auth switch --user LL728` 后重推，推完切回原账号（本轮 2026-12-25 即这样处理）。
+- 查 CI 结论：`gh run list --repo LL728/mooniso --limit 3`（`gh` 不在 PATH 时用完整路径）。
 
 ## git push 连不上 GitHub（解析到非官方地址）
 
