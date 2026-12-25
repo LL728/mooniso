@@ -58,6 +58,10 @@
   `git push` 会报 `remote: Permission to LL728/mooniso.git denied to <活跃账号>` 并以 HTTP 403 失败；
   处理方式是 `gh auth switch --user LL728` 后重推，推完切回原账号（本轮 2026-12-25 即这样处理）。
 - 查 CI 结论：`gh run list --repo LL728/mooniso --limit 3`（`gh` 不在 PATH 时用完整路径）。
+- **`cancelled` 不等于失败**：`.github/workflows/ci.yml:9-11` 设了
+  `concurrency: … cancel-in-progress: true`，同一分支上连续推送时，GitHub 会取消上一次尚未完成的
+  run，状态显示为 `cancelled`。判读顺序应为：看该提交**之后**是否还有提交，若有则被取消属预期；
+  找不到任何一个绿色 run 才算有问题（2026-12-25 推送两轮的 run 51740568697 即属此类）。
 
 ## git push 连不上 GitHub（解析到非官方地址）
 

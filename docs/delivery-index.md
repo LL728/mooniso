@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | 仓库 | https://github.com/LL728/mooniso （public，匿名 200） | 匿名 `GET /repos/LL728/mooniso`（`docs/evidence/github-public-evidence-2026-12-25.txt`） |
 | HEAD | `7edd551d9d16fc540cccbe4f7b374271f63edec1`（2026-12-25 14:2x 采集；“最新 run 回填”的补录提交会在此之后多一个纯文档提交，口径不变） | `git rev-parse HEAD`；`docs/evidence/github-public-evidence-2026-12-25.txt` |
-| 远端 / CI 基线 | HEAD 的绿色 run https://github.com/LL728/mooniso/actions/runs/51739621348 四作业全绿（含内核挂载三条）；上一绿色 run 51724474835（head `c45a074`）、51723517365（head `43fa723`）、49516990487（head `021f5b4`） | run 记录 + 匿名 API `/actions/runs` |
+| 远端 / CI 基线 | HEAD 的绿色 run https://github.com/LL728/mooniso/actions/runs/51740684216 四作业全绿；上一轮 51739621348（head `7edd551`，含内核挂载三条）、51724474835（head `c45a074`）、51723517365（head `43fa723`）、49516990487（head `021f5b4`） | run 记录 + 匿名 API `/actions/runs` |
 | 代码最后改动 | `649e799`（2026-12-12，`fix(parse): SUSP 越界条目与非法日期改为显式报错`）；其后 `git diff 649e799 HEAD -- impl cmd examples facade.mbt` 为空 | `git diff --name-status` |
 | 基线 tag | `v0.7.14` = `63739aef2cd7665fdd0a76d3f63475da40c8fded` | `git rev-parse 'v0.7.14^{}'`；匿名 API `/tags` |
 | tag 锚点提交数 | 148 | `git rev-list --count 'v0.7.14^{}'` |
@@ -29,15 +29,15 @@
 - 提交时间线：https://github.com/LL728/mooniso/commits/master
 - Issues（当前 0，记录方式说明见 README「工程记录」）：https://github.com/LL728/mooniso/issues
 - Pull Requests（当前 0，同上）：https://github.com/LL728/mooniso/pulls
-- CI run（四作业全绿，最新）：https://github.com/LL728/mooniso/actions/runs/51739621348 （head `7edd551`）
-- CI run（上一绿色）：https://github.com/LL728/mooniso/actions/runs/51724474835 （head `c45a074`）、https://github.com/LL728/mooniso/actions/runs/51723517365 、https://github.com/LL728/mooniso/actions/runs/49516990487
+- CI run（四作业全绿，最新）：https://github.com/LL728/mooniso/actions/runs/51740684216 （head `757eba2`）
+- CI run（上一轮，含内核挂载三条）：https://github.com/LL728/mooniso/actions/runs/51739621348 （head `7edd551`）；再上 https://github.com/LL728/mooniso/actions/runs/51724474835 （head `c45a074`）、https://github.com/LL728/mooniso/actions/runs/51723517365 、https://github.com/LL728/mooniso/actions/runs/49516990487
 - 注册表包页：https://mooncakes.io/LL728/mooniso （SPA 壳页，可能显示 “Page not found”）
 - 包文档页（可用）：https://mooncakes.io/docs/LL728/mooniso
 - 注册表 API：https://mooncakes.io/api/v0/modules/LL728/mooniso
 - 演示视频（官方版）：`docs/demo/mooniso-demo-official.mp4`（1,225,707 B）
 - 演示视频（终端动画版）：`docs/demo/mooniso-demo.mp4`（415,371 B）
 
-## 3. CI 三阶段核验（run 51739621348，head `7edd551`，2026-12-25）
+## 3. CI 三阶段核验（run 51740684216，head `757eba2`，2026-12-25）
 
 | 阶段 | 作业 | 结论 |
 | --- | --- | --- |
@@ -49,8 +49,13 @@
 离线转录：`docs/ci-evidence-51739621348.txt`（133 行：run 元信息、四作业逐步结论、
 14 处 `ALL PASS`、两处 `Total tests: 167, passed: 167, failed: 0.`、
 `compared=119 mismatched=0`、UDF 三种分区映射被显式拒绝、内核挂载 23/24/25 全 success）。
-上一轮为 `docs/ci-evidence-51724474835.txt`（head `c45a074`）。生成命令：
-`python tools/oracle/export_ci_evidence.py --run 51739621348`。
+最新 run 51740684216（head `757eba2`，仅 `docs/format-notes.md` 一处文档改动）四作业同样 success，
+结论可用匿名 API 复核：`GET /repos/LL728/mooniso/actions/runs/51740684216`。
+说明一个容易误读的现象：`fdf3696` 的 run 51740568697 状态是 **cancelled**，原因是
+`.github/workflows/ci.yml:9-11` 设了 `concurrency … cancel-in-progress: true`，同一分支连续推送会
+取消上一次尚未跑完的 run，**不是失败**；被取消的提交与 `7edd551` 内容差异只在文档。
+
+生成命令：`python tools/oracle/export_ci_evidence.py --run 51739621348`（最新一轮同参数换 run 号）。
 
 关于“run 对应的是文档提交”：run 51739621348 的 head `7edd551` 与 run 51724474835 的 head
 `c45a074` 都只改 `docs/`、`tools/oracle/`、`.gitattributes` 与演示映像，
