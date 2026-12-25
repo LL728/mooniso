@@ -9,12 +9,12 @@
 | 项 | 值 | 核验方式 |
 | --- | --- | --- |
 | 仓库 | https://github.com/LL728/mooniso （public，匿名 200） | 匿名 `GET /repos/LL728/mooniso`（`docs/evidence/github-public-evidence-2026-12-25.txt`） |
-| HEAD | `7edd551d9d16fc540cccbe4f7b374271f63edec1`（2026-12-25 14:2x 采集；“最新 run 回填”的补录提交会在此之后多一个纯文档提交，口径不变） | `git rev-parse HEAD`；`docs/evidence/github-public-evidence-2026-12-25.txt` |
+| HEAD | 以 `git rev-parse HEAD` 为准；本轮采集时的 HEAD 为 `757eba2`，其后的补录提交只改 `docs/`（基线表不随文档补录逐次改动） | `git rev-parse HEAD`；`docs/evidence/github-public-evidence-2026-12-25.txt` |
 | 远端 / CI 基线 | HEAD 的绿色 run https://github.com/LL728/mooniso/actions/runs/51740684216 四作业全绿；上一轮 51739621348（head `7edd551`，含内核挂载三条）、51724474835（head `c45a074`）、51723517365（head `43fa723`）、49516990487（head `021f5b4`） | run 记录 + 匿名 API `/actions/runs` |
 | 代码最后改动 | `649e799`（2026-12-12，`fix(parse): SUSP 越界条目与非法日期改为显式报错`）；其后 `git diff 649e799 HEAD -- impl cmd examples facade.mbt` 为空 | `git diff --name-status` |
 | 基线 tag | `v0.7.14` = `63739aef2cd7665fdd0a76d3f63475da40c8fded` | `git rev-parse 'v0.7.14^{}'`；匿名 API `/tags` |
 | tag 锚点提交数 | 148 | `git rev-list --count 'v0.7.14^{}'` |
-| HEAD 提交数 | **161**（空提交 0、仅格式化提交 0，27 个日期上有提交；统计快照为 2026-12-25 的 161，随后一次纯文档补录 +1，口径不变） | `git rev-list --count HEAD`；`python tools/oracle/commit_stats.py` |
+| HEAD 提交数 | 统计快照 **161**（2026-12-25 14:2x；空提交 0、仅格式化提交 0，27 个日期上有提交）；其后的补录提交均为纯文档改动，三项指标口径不变，实时总数以 `git rev-list --count HEAD` 为准 | `git rev-list --count HEAD`；`python tools/oracle/commit_stats.py` |
 | 单元测试 | wasm-gc 167/167、js 167/167 | 本地 `moon clean` 后复跑（`docs/evidence/local-gate-2026-12-25.txt`）+ CI run 51724474835 |
 | 源码规模（非空行） | 库 5,119 行（`impl` 非测试 4,433 + `cmd/main` 665 + `facade.mbt` 21）；测试 3,269 行；37 个 `impl/*wbtest.mbt` | `python tools/oracle/code_stats.py --ref HEAD --ref v0.7.8` |
 | 源码规模（含空行总行） | 库 5,322 行（4,609 + 691 + 22）；测试 3,483 行 | 同上工具的另一列 |
