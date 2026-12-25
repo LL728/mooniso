@@ -9,10 +9,12 @@
 代码改动：无。`git diff --name-status 649e799 HEAD -- impl cmd examples facade.mbt` 为空
 （最后一次实现改动是 2026-12-12 的 `649e799`），本轮只动文档、证据脚本与演示产物。
 
-- `docs(ci)`：最新绿色 run 回填为 [51724474835](https://github.com/LL728/mooniso/actions/runs/51724474835)
-  （head `c45a074`，四作业 success），导出 `docs/ci-evidence-51724474835.txt`（133 行，
-  两处 `Total tests: 167, passed: 167, failed: 0.`、`ALL PASS (6 directories)`、
-  `compared=119 mismatched=0`、UDF 三种分区映射被显式拒绝）。
+- `docs(ci)`：最新绿色 run 回填为 [51739621348](https://github.com/LL728/mooniso/actions/runs/51739621348)
+  （head `7edd551`，四作业 success，含内核挂载三条），导出 `docs/ci-evidence-51739621348.txt`
+  （133 行：14 处 `ALL PASS`、两处 `Total tests: 167, passed: 167, failed: 0.`、
+  `compared=119 mismatched=0`、UDF 三种分区映射被显式拒绝、步骤 23/24/25 内核挂载 success）；
+  上一轮为 [51724474835](https://github.com/LL728/mooniso/actions/runs/51724474835)（head `c45a074`），
+  离线转录 `docs/ci-evidence-51724474835.txt`。两次 run 的 head 都只改文档与证据脚本。
 - `docs(oracle)`：本机安装 pycdlib 1.23.0 后，四条对拍脚本在 js / wasm-gc 双后端各跑一轮全部
   通过，原始输出落盘 `docs/evidence/local-oracle-2026-12-25.txt`（8 个 `ALL PASS`、16 个 `exit=0`）。
 - `tools(oracle)`：新增 `code_stats.py`（按 git ref 统计总行 / 非空行 / 测试声明数）、

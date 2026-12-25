@@ -44,7 +44,7 @@ iso 映像是软件分发的载体，但 MoonBit 读光盘只能走 FFI：wasm-g
   同一工具给出**含空行总行数**：库 5,322 行（impl 非测试 4,609 + `cmd/main` 691 + `facade.mbt` 22）、测试 3,483 行。两种口径都能复算，引用时必须写明是哪一种；v1.0 申报书里的「库 5,086 行 / 测试 2,912 行」是 **0.7.8 的含空行总行数**（对应非空行 4,887 / 2,733），不是错数，只是基准版本与口径都不同。
 - 发布状态：`LL728/mooniso@0.7.14` 已发布，注册表 `build_status=success`；包内 117 条目与 tag `v0.7.14` 逐文件一致（`zip_entries=117 same=117 mismatched=0 extra_in_zip=0`）。
 - 对拍：读侧对拍 pycdlib 6 目录 + 逐文件内容 SHA256（`compared=119 mismatched=0`），写侧 pycdlib 读回，内核挂载在 CI；附 1080p 演示视频与示例。本地四条 oracle 脚本已于 2026-12-25 在 js / wasm-gc 双后端实跑通过（`docs/evidence/local-oracle-2026-12-25.txt`）。
-- CI：四作业（代码库自身门禁 / 单元测试 wasm-gc / 单元测试 js / 独立实现对拍）全绿的 run 见 `https://github.com/LL728/mooniso/actions/runs/51724474835`（head `c45a074`，2026-12-25；自 `649e799` 起只动文档与演示，`git diff 649e799 HEAD -- impl cmd examples facade.mbt` 为空）；上一绿色 run 为 49516990487（head `021f5b4`）。离线转录见 `docs/ci-evidence-51724474835.txt`。
+- CI：四作业（代码库自身门禁 / 单元测试 wasm-gc / 单元测试 js / 独立实现对拍）全绿的 run 见 `https://github.com/LL728/mooniso/actions/runs/51739621348`（head `7edd551`，2026-12-25，含内核挂载三条）；自 `649e799` 起只动文档、示例与演示，`git diff 649e799 HEAD -- impl cmd examples facade.mbt` 为空。上一绿色 run 为 51724474835（head `c45a074`）与 49516990487（head `021f5b4`）。离线转录见 `docs/ci-evidence-51739621348.txt`。
 - 原创实现；规范依据 ECMA-119/167、El Torito、IEEE P1282；pycdlib 自动对拍，libarchive/CDFS 手工观察、内核 CI 挂载，只作 oracle、不随包分发（见 `THIRD_PARTY_NOTICES.md`）。
 - **历史里程碑**：0.7.8（101 提交、138 单测）是核心功能首次完整交付点，仅作历史锚点，不是当前基线。
 

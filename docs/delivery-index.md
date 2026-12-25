@@ -9,12 +9,12 @@
 | 项 | 值 | 核验方式 |
 | --- | --- | --- |
 | 仓库 | https://github.com/LL728/mooniso （public，匿名 200） | 匿名 `GET /repos/LL728/mooniso`（`docs/evidence/github-public-evidence-2026-12-25.txt`） |
-| HEAD | `c45a0740bed1b5077b6c27f47e86ba0e63b21443`（2026-12-25，文档提交） | `git rev-parse HEAD` |
-| 远端 / CI 基线 | HEAD 的绿色 run https://github.com/LL728/mooniso/actions/runs/51724474835 四作业全绿；上一绿色 run 51723517365（head `43fa723`）、49516990487（head `021f5b4`） | run 记录 + 匿名 API `/actions/runs` |
+| HEAD | `7edd551d9d16fc540cccbe4f7b374271f63edec1`（2026-12-25 14:2x 采集；“最新 run 回填”的补录提交会在此之后多一个纯文档提交，口径不变） | `git rev-parse HEAD`；`docs/evidence/github-public-evidence-2026-12-25.txt` |
+| 远端 / CI 基线 | HEAD 的绿色 run https://github.com/LL728/mooniso/actions/runs/51739621348 四作业全绿（含内核挂载三条）；上一绿色 run 51724474835（head `c45a074`）、51723517365（head `43fa723`）、49516990487（head `021f5b4`） | run 记录 + 匿名 API `/actions/runs` |
 | 代码最后改动 | `649e799`（2026-12-12，`fix(parse): SUSP 越界条目与非法日期改为显式报错`）；其后 `git diff 649e799 HEAD -- impl cmd examples facade.mbt` 为空 | `git diff --name-status` |
 | 基线 tag | `v0.7.14` = `63739aef2cd7665fdd0a76d3f63475da40c8fded` | `git rev-parse 'v0.7.14^{}'`；匿名 API `/tags` |
 | tag 锚点提交数 | 148 | `git rev-list --count 'v0.7.14^{}'` |
-| HEAD 提交数 | **161**（空提交 0、仅格式化提交 0，27 个日期上有提交） | `git rev-list --count HEAD`；`python tools/oracle/commit_stats.py` |
+| HEAD 提交数 | **161**（空提交 0、仅格式化提交 0，27 个日期上有提交；统计快照为 2026-12-25 的 161，随后一次纯文档补录 +1，口径不变） | `git rev-list --count HEAD`；`python tools/oracle/commit_stats.py` |
 | 单元测试 | wasm-gc 167/167、js 167/167 | 本地 `moon clean` 后复跑（`docs/evidence/local-gate-2026-12-25.txt`）+ CI run 51724474835 |
 | 源码规模（非空行） | 库 5,119 行（`impl` 非测试 4,433 + `cmd/main` 665 + `facade.mbt` 21）；测试 3,269 行；37 个 `impl/*wbtest.mbt` | `python tools/oracle/code_stats.py --ref HEAD --ref v0.7.8` |
 | 源码规模（含空行总行） | 库 5,322 行（4,609 + 691 + 22）；测试 3,483 行 | 同上工具的另一列 |
@@ -29,15 +29,15 @@
 - 提交时间线：https://github.com/LL728/mooniso/commits/master
 - Issues（当前 0，记录方式说明见 README「工程记录」）：https://github.com/LL728/mooniso/issues
 - Pull Requests（当前 0，同上）：https://github.com/LL728/mooniso/pulls
-- CI run（四作业全绿，最新）：https://github.com/LL728/mooniso/actions/runs/51724474835
-- CI run（上一绿色）：https://github.com/LL728/mooniso/actions/runs/51723517365 、https://github.com/LL728/mooniso/actions/runs/49516990487
+- CI run（四作业全绿，最新）：https://github.com/LL728/mooniso/actions/runs/51739621348 （head `7edd551`）
+- CI run（上一绿色）：https://github.com/LL728/mooniso/actions/runs/51724474835 （head `c45a074`）、https://github.com/LL728/mooniso/actions/runs/51723517365 、https://github.com/LL728/mooniso/actions/runs/49516990487
 - 注册表包页：https://mooncakes.io/LL728/mooniso （SPA 壳页，可能显示 “Page not found”）
 - 包文档页（可用）：https://mooncakes.io/docs/LL728/mooniso
 - 注册表 API：https://mooncakes.io/api/v0/modules/LL728/mooniso
 - 演示视频（官方版）：`docs/demo/mooniso-demo-official.mp4`（1,225,707 B）
 - 演示视频（终端动画版）：`docs/demo/mooniso-demo.mp4`（415,371 B）
 
-## 3. CI 三阶段核验（run 51724474835，head `c45a074`，2026-12-25）
+## 3. CI 三阶段核验（run 51739621348，head `7edd551`，2026-12-25）
 
 | 阶段 | 作业 | 结论 |
 | --- | --- | --- |
@@ -46,12 +46,16 @@
 | 测试（wasm-gc / js 双后端） | `单元测试 / wasm-gc`、`单元测试 / js` | success，各 `Total tests: 167, passed: 167, failed: 0.` |
 | 独立实现对拍（pycdlib + 内核挂载） | `独立实现对拍` | success（含步骤 23/24/25 内核挂载三条） |
 
-离线转录：`docs/ci-evidence-51724474835.txt`（133 行，含 run 元信息、四作业逐步结论与关键日志行）；
-上一轮为 `docs/ci-evidence-49516990487.txt`。生成命令：`python tools/oracle/export_ci_evidence.py --run 51724474835`。
+离线转录：`docs/ci-evidence-51739621348.txt`（133 行：run 元信息、四作业逐步结论、
+14 处 `ALL PASS`、两处 `Total tests: 167, passed: 167, failed: 0.`、
+`compared=119 mismatched=0`、UDF 三种分区映射被显式拒绝、内核挂载 23/24/25 全 success）。
+上一轮为 `docs/ci-evidence-51724474835.txt`（head `c45a074`）。生成命令：
+`python tools/oracle/export_ci_evidence.py --run 51739621348`。
 
-关于“最新 run 对应的是文档提交”：run 51724474835 的 head `c45a074` 只改 `docs/`，
-`git diff 021f5b4 c45a074 -- impl cmd examples facade.mbt` 为空，因此这次 run 检验的仍是
-`649e799` 之后的同一份实现代码；测试数 167 与本地复跑一致，没有出现“文档提交把测试条件改了”的情况。
+关于“run 对应的是文档提交”：run 51739621348 的 head `7edd551` 与 run 51724474835 的 head
+`c45a074` 都只改 `docs/`、`tools/oracle/`、`.gitattributes` 与演示映像，
+`git diff 649e799 HEAD -- impl cmd examples facade.mbt` 为空，因此这些 run 检验的仍是
+`649e799`（2026-12-12）之后的同一份实现代码；测试数 167 与本地复跑一致。
 
 ## 4. 本地干净环境复跑（2026-12-25）
 
@@ -78,7 +82,8 @@
 | `python tools/oracle/udf_bounds.py --target js/wasm-gc` | UDF 版本边界：metadata/virtual/sparable 三种分区映射必须显式拒绝（退出码 1） | `ALL PASS` |
 
 本机无 WSL（`wsl --list --verbose` 返回未安装），因此**内核 `mount -o loop` 只在本机之外执行**，
-证据是 CI run 51724474835「独立实现对拍」作业的步骤 23/24/25（均为 success）。
+证据是 CI run 51739621348「独立实现对拍」作业的步骤 23/24/25（均为 success；
+上一轮 run 51724474835 的三条同样 success）。
 
 ## 5. 核心功能证据：源码位置 + 复现命令 + 本轮实测输出
 

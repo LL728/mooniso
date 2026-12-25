@@ -159,10 +159,10 @@ G:/Docs/deep/payload.dat
 ```
 
 - **CI 内核挂载**（Linux 内核 `mount -o loop`，不是第三方 ISO 库）：
-  run [`51724474835`](https://github.com/LL728/mooniso/actions/runs/51724474835) 的
+  run [`51739621348`](https://github.com/LL728/mooniso/actions/runs/51739621348) 的
   「独立实现对拍」作业步骤 **23 内核挂载 —— 读取侧**、**24 内核挂载 —— 写入侧**、
   **25 内核挂载 —— 单目录 300 文件（Rock Ridge 开启）** 均为 `success`，
-  离线转录见 `docs/ci-evidence-51724474835.txt`。
+  离线转录见 `docs/ci-evidence-51739621348.txt`（head `7edd551`，2026-12-25）。
 
 
 ## 3. 画面里的第三方素材
