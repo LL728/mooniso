@@ -190,3 +190,39 @@ git rev-list --count d8f7dd9..v0.7.13      # 35
 git diff --stat d8f7dd9..v0.7.13 | tail -1 # 49 files changed, 3924 insertions(+), 503 deletions(-)
 git rev-list --count HEAD                  # 以当前 HEAD 为准（2026-12-12 采集为 24f28ae / 140）
 ```
+
+## 全历史提交分布（截至 2026-12-25，HEAD `c45a074`，161 提交）
+
+前面的分析只看 0.7.8 → 0.7.13 区间。为了让"提交是否被拆得过碎"这件事在全历史上也能核验，
+这里按日期统计全部 161 个提交（`python tools/oracle/commit_stats.py`，原始输出见
+`docs/evidence/commit-distribution-2026-12-25.txt`）：
+
+| 日期 | 提交数 | 当天在做什么 |
+|---|---|---|
+| 2026-11-07 | 27 | 0.1.0 → 0.3.1 从零实现：卷描述符、目录树、Joliet、Rock Ridge、El Torito、CLI 与 CI 首次落地 |
+| 2026-11-30 | 26 | 0.7.6 → 0.7.8：UDF 1.02 读取、64 位大映像、多段文件合并、写侧目录树，0.7.8 发布 |
+| 2026-12-12 | 22 | 0.7.11 → 0.7.14 收尾与发布，以及 A37/A38 验收整改（解析器收紧、CI 300 文件挂载） |
+| 2026-12-07 | 14 | 0.7.9/0.7.10 发布元数据修正与 demonstrate 产物生成 |
+| 2026-11-12 | 11 | 0.3.x → 0.5.0：写侧骨架与 `create` 子命令 |
+| 2026-12-09 | 10 | 目录占位 extent 与 verify 边界修复（0.7.11） |
+
+其余 21 天共 62 个提交，是零散的单点修复与文档同步；27 个不同日期上有提交，
+**没有集中在某个瞬间灌入上百个提交**。
+
+三项"是否拆分/凑数"的核验（同一脚本）：
+
+```text
+$ python tools/oracle/commit_stats.py
+commits_total=161
+empty_commits=0                          # 树与父提交完全相同的提交：0 个
+commits_touching_mbt=54
+format_only_commits=0                    # 忽略空白差异后无实质变化的 .mbt 提交：0 个
+docs_only_commits=48                     # 只改 docs/ 或 README/CHANGELOG 的提交：48 个
+```
+
+口径说明：`empty_commits` 用 `git diff-tree --root` 取每个提交的文件清单（`--root` 让
+首个提交也列文件，避免把根提交误判为空）；`format_only_commits` 用
+`git diff -w` 比较每个改过 `.mbt` 的提交，忽略空白后无差异才算"仅格式化"。
+上述 27 / 26 / 22 的高峰对应的是三个发布里程碑（0.3.1 首次功能闭合、0.7.8 核心功能
+交付、0.7.14 发布 + 验收整改），不是把一次改动拆成多个提交：每个提交都有独立文件改动，
+里程碑日的提交里既有实现修复，也有与之配对的测试与验收记录（见上文"为什么不是机械生成"）。

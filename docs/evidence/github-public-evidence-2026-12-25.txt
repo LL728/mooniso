@@ -1,0 +1,46 @@
+mooniso 公开仓库匿名访问实测（未携带任何凭据）
+采集时间（本机）：2026-12-25 14:21 +0800
+采集方式：python urllib 直接请求 api.github.com，请求头只带 User-Agent，无 token
+
+== GET /repos/LL728/mooniso ==
+http_status=200
+private=False
+default_branch=master
+pushed_at=2026-12-25T04:27:26Z
+html_url=https://github.com/LL728/mooniso
+license=Apache-2.0
+
+== GET /repos/LL728/mooniso/commits?per_page=1 ==
+http_status=200
+latest_sha=c45a0740bed1b5077b6c27f47e86ba0e63b21443
+latest_committer_date=2026-12-25T04:27:55Z
+latest_committer_name=LL728
+commits_link_last=<https://api.github.com/repositories/1448473505/commits?per_page=1&page=161>; rel="last"
+
+== GET /repos/LL728/mooniso/issues?state=all ==
+http_status=200 returned=0
+
+== GET /repos/LL728/mooniso/pulls?state=all ==
+http_status=200 returned=0
+
+== GET /repos/LL728/mooniso/actions/runs?per_page=5 ==
+http_status=200
+run=51724474835 head=c45a074 conclusion=success created=2026-12-25T04:27:28Z event=push
+run=51723517365 head=43fa723 conclusion=success created=2026-12-25T04:19:47Z event=push
+run=49516990487 head=021f5b4 conclusion=success created=2026-12-15T10:18:02Z event=push
+run=49466276592 head=856cc77 conclusion=success created=2026-12-15T04:51:04Z event=push
+run=49323272864 head=9ddf65c conclusion=success created=2026-12-14T15:33:53Z event=push
+
+== GET /repos/LL728/mooniso/tags?per_page=5 ==
+http_status=200
+tag=v0.7.14 sha=63739aef2cd7665fdd0a76d3f63475da40c8fded
+tag=v0.7.13 sha=8af0bde4c699e35037de0381ed2bc393a39f28ec
+tag=v0.7.12 sha=c334928f603ca04645f080d5c4c22bf02d0dae1c
+tag=v0.7.11 sha=af2bb0b279527c098ccb2aba392d3e9dd91ed3af
+tag=v0.7.8 sha=d8f7dd9da4b9257d6c53a6988bd026efb21a88b1
+
+说明：以下地址可在浏览器无登录态直接打开验证
+https://github.com/LL728/mooniso
+https://github.com/LL728/mooniso/commits/master
+https://github.com/LL728/mooniso/issues
+https://github.com/LL728/mooniso/pulls

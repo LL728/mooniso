@@ -21,6 +21,12 @@ sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 NOT_SHIPPED = {".gitignore"}
 NOT_SHIPPED_PREFIX = (".github/",)
+HOME = os.path.expanduser("~")
+
+
+def portable(path):
+    """证据里只写便携路径：替换本机 home 为 ~，避免把盘符与用户名写进仓库。"""
+    return path.replace(HOME, "~")
 
 
 def norm(data):
@@ -50,7 +56,7 @@ def main():
     extra = []
     with zipfile.ZipFile(args.zip) as z:
         names = [n for n in z.namelist() if not n.endswith("/")]
-        print("zip=%s" % args.zip)
+        print("zip=%s" % portable(args.zip))
         print("tag=%s" % args.tag)
         print("zip_sha256=%s" % hashlib.sha256(open(args.zip, "rb").read()).hexdigest().upper())
         print("zip_entries=%d" % len(names))

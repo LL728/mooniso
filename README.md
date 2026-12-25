@@ -265,8 +265,9 @@ python tools/oracle/pycdlib_read.py
 
 **拿不到 GitHub 时看离线证据**（均由仓库脚本导出，内容为当次原始输出）：
 
-- CI：[docs/ci-evidence-49516990487.txt](docs/ci-evidence-49516990487.txt)（head `021f5b4`，2026-12-15 最新绿色 run，四作业 success、两测试作业各
-  `Total tests: 167, passed: 167, failed: 0.`）、[docs/ci-evidence-49466276592.txt](docs/ci-evidence-49466276592.txt)（head `856cc77`，上一轮）、[docs/ci-evidence-49323272864.txt](docs/ci-evidence-49323272864.txt)（head `9ddf65c`）、[docs/ci-evidence-49322099070.txt](docs/ci-evidence-49322099070.txt)（head `6b1cf08`）、
+- CI：[docs/ci-evidence-51724474835.txt](docs/ci-evidence-51724474835.txt)（head `c45a074`，2026-12-25 最新绿色 run，四作业 success、两测试作业各
+  `Total tests: 167, passed: 167, failed: 0.`；该提交只改文档，`git diff 649e799 HEAD -- impl cmd examples facade.mbt` 为空）、
+  [docs/ci-evidence-49516990487.txt](docs/ci-evidence-49516990487.txt)（head `021f5b4`，2026-12-15 绿色 run）、[docs/ci-evidence-49466276592.txt](docs/ci-evidence-49466276592.txt)（head `856cc77`，上一轮）、[docs/ci-evidence-49323272864.txt](docs/ci-evidence-49323272864.txt)（head `9ddf65c`）、[docs/ci-evidence-49322099070.txt](docs/ci-evidence-49322099070.txt)（head `6b1cf08`）、
   [docs/ci-evidence-48995331362.txt](docs/ci-evidence-48995331362.txt)（head `707659b`）、
   [docs/ci-evidence-48992196408.txt](docs/ci-evidence-48992196408.txt)（head `be44bc4`）、
   [docs/ci-evidence-48988351997.txt](docs/ci-evidence-48988351997.txt)（head `9a6506a`）、
@@ -278,10 +279,10 @@ python tools/oracle/pycdlib_read.py
   [docs/evidence/mooncakes-evidence.txt](docs/evidence/mooncakes-evidence.txt) 记录页面可达性、
   注册表 `created_at`/`checksum`、本地 zip SHA256 与 checksum 相等、`same=117 mismatched=0`；
   重跑：`python tools/oracle/export_registry_evidence.py --version 0.7.14`。
-- 匿名可访问性与工程记录：[docs/evidence/github-public-evidence.txt](docs/evidence/github-public-evidence.txt)
-  （无 token 抓取的 HTTP 状态、提交列表首尾、Issues/PR 计数；该文件是采样快照，
-  提交总数以 `git rev-list --count HEAD` 为准）；重跑：
-  `python tools/oracle/export_public_evidence.py`。
+- 匿名可访问性与工程记录：[docs/evidence/github-public-evidence-2026-12-25.txt](docs/evidence/github-public-evidence-2026-12-25.txt)
+  （2026-12-25 无凭据请求 GitHub API 的原始结果：`private=false`、最新提交 `c45a074`、
+  提交分页末页 161、Issues 0、PRs 0、最近 5 次 run 与 tag 列表；`docs/evidence/github-public-evidence.txt`
+  是 2026-12-17 的历史快照）；重跑：`python tools/oracle/anonymous_access_probe.py`。
 - 申报书定稿：[docs/proposal.md](docs/proposal.md)（仓库内脱敏副本；仓库外提交版保留参赛者
   身份字段，两者差异仅在身份与口径字段，SHA256 与逐行核对记录在验收文档 §16.2）。
 
@@ -345,6 +346,19 @@ python tools/demo/wasm_evidence.py     # wasm-gc 运行记录（txt + png）
 
 逐条条款见 [docs/conformance.md](docs/conformance.md)；按规范写仍会写错的字节级坑位见 [docs/format-notes.md](docs/format-notes.md)。
 
+## 工程记录
+
+本项目采用**直接提交 master + CHANGELOG 记账**的记录方式，不使用 feature 分支与 PR：
+
+- 提交历史：https://github.com/LL728/mooniso/commits/master（`git log --format='%h %ad %s' --date=short` 可复算全部 161 个提交）。
+- 更新记录：[CHANGELOG.md](CHANGELOG.md)，每个 0.7.x 修复条目都标了提交号，可与提交历史逐条对上。
+- 验收问题单与逐项证据：`docs/acceptance.md`（A01–A39 断言台账）、`docs/delivery-index.md`（可复现交付索引）、`docs/scope-this-round.md`（未拆分提交的说明）。
+- 因此仓库的 Issues 与 Pull Requests 计数为 0 是**记录方式的结果，不是没有记录**：每条验收要求的答复落在
+  CHANGELOG 条目 + 对应提交 + 验收台账条目上。若评审需要看"问题单"形态的记录，
+  `docs/acceptance.md` 的条目就是问题单（现象、断言、证据提交号、复跑命令四栏齐全）。
+- 提交质量的两个可复算指标（`python tools/oracle/commit_stats.py`）：空提交 0、仅格式化提交 0
+  （27 个日期上有提交，单日最多 27 个，集中在三个发布里程碑，说明见 `docs/scope-this-round.md`）。
+
 ## 来源与许可
 
 原创实现，未移植任何第三方源码。规范依据：ECMA-119、ECMA-167 / ISO 13346、El Torito Bootable CD-ROM Format Specification 1.0、IEEE P1282、Joliet Specification 1.0。行为仅对照 pycdlib（LGPL-2.1，自动化对拍）、Linux 内核 isofs（CI 挂载比对）；libarchive 与 Windows CDFS 只作手工观察、未纳入自动化对拍。全部只作测试判据，不随包分发。
@@ -360,9 +374,10 @@ python tools/demo/wasm_evidence.py     # wasm-gc 运行记录（txt + png）
 不改 `impl/`、`cmd/`、`facade.mbt`），
 包内同时含 `LICENSE` 与 `THIRD_PARTY_NOTICES.md`；单测 167/167 双后端全绿。0.7.14 之前的
 缺陷修复与测试增量见 [CHANGELOG.md](CHANGELOG.md)，本 README 不再重复过期数字。
-源码规模按原口径复测（2026-12-12）：库 5,119 行（`impl` 非测试 4,433 +
-`cmd/main` 665 + 根 `facade.mbt` 21），测试 3,269 行（37 个 `impl/*wbtest.mbt`），不含
-`examples`。
+源码规模（2026-12-25 用 `tools/oracle/code_stats.py --ref HEAD --ref v0.7.8` 复算，**非空行**）：
+库 5,119 行（`impl` 非测试 4,433 + `cmd/main` 665 + 根 `facade.mbt` 21），测试 3,269 行
+（37 个 `impl/*wbtest.mbt`），不含 `examples`。含空行的总行数为库 5,322 行、测试 3,483 行；
+0.7.8 的两种口径分别是 5,086 / 4,887（库）与 2,912 / 2,733（测试），引用时必须写明口径。
 
 0.7.10 为 2026-12-07 发布的文档版本：包内 README 的安装行从 `@0.7.8` 改为 `@0.7.10`；
 单测数 136→138 已在 0.7.9 完成。0.7.9 与 0.7.10 的代码均与
@@ -378,7 +393,7 @@ python tools/demo/wasm_evidence.py     # wasm-gc 运行记录（txt + png）
 0.6.1 相对 0.6.0：仅文档修正 —— README 最小示例改为可编译形态（`add_file` 传 `Bytes`、插值改用转义写法、补 `@utf8` import 说明），新增 `examples/readme_demo` 可运行等价示例；单测数同步为 80（含 15 条负例），0.6.0 发布日期更正为 2026-11-20。代码零改动。
 0.6.0 相对 0.5.1：UDF 读取补齐到完整 1.02 —— 64 位文件长度（不再排除 >4 GiB）、间接条目（259）、终止条目（260）、分配扩展描述符（258，修正 extent type 3 的语义）、逻辑块大小守卫；新增 `UdfImage::file_size` 返回 `Int64` 与 `read_range(offset: Int64, length)` 分块读取大文件，`read_file` 整文件物化超 2 GiB−1 时抛 `PayloadTooLarge`；`udf-cat` 支持可选 `[offset] [length]`；修分配描述符延续无环检测导致的栈溢出与覆盖不足时静默补 0。
 0.5.1 相对 0.5.0：区间读取（`read_range`）的越界判断改为全程 64 位比较，堵住 `offset + 超大 length` 的 32 位回绕；启动目录里出现非 0x90/0x91 的未知 section 头时显式报错，不再静默截断启动项；`validate` 同时解析并逐条比对 L / M 两份路径表，不一致即报出（此前 M 表只在 L 表缺失时才被读）。
-0.5.0 相对 0.4.0：UDF 单文件 >4 GiB 改为显式 `UnsupportedLayout`；读侧解析 L/M 路径表并在 `validate` 交叉校验；读侧验证 El Torito 校验项与 section 头校验和；写侧支持多启动 section（`IsoBuilder::add_boot_section`，`0x91` 续接 / `0x90` 收尾）与启动目录跨扇区解析；boot info table 改用启动映像真实字节长度；启动 section 超过 32 段显式拒绝；根目录 extent 守卫改全程 64 位。
+0.5.0 相对 0.4.0：UDF 单文件 >4 GiB 改为显式 `UnsupportedLayout`；读侧解析 L/M 路径表并在 `validate` 交叉校验；读侧验证 El Torito 校验项与 section 头校验和；写侧支持多启动 section（`IsoBuilder::add_boot_section`；当时把"最后一个 section"写成 `0x90`，`c68a4c5` 已按规范改为 `0x90` 续接 / `0x91` 收尾）与启动目录跨扇区解析；boot info table 改用启动映像真实字节长度；启动 section 超过 32 段显式拒绝；根目录 extent 守卫改全程 64 位。
 0.4.0 相对 0.3.3 新增两项功能：`IsoImage::read_range`（区间读取，length=0 读到结尾）与 `IsoBuilder::boot_info_table` / CLI `--boot-info-table`（给 BIOS 启动映像写 syslinux/isolinux 引导参数表）；并修 create 参数解析在无值 flag 排末尾时被跳过的缺陷。
 0.3.3 相对 0.3.2 只清理本机路径：演示脚本的 ffmpeg/字体路径改为环境变量与 PATH 回退，旁白 manifest 只存文件名；代码零改动。
 

@@ -1,0 +1,19 @@
+mooniso 发布包与 tag 一致性复验（干净 clone）
+记录时间（本机）：2026-12-25
+clone 来源：https://github.com/LL728/mooniso.git（HEAD c45a074，tag v0.7.14 = 63739ae）
+zip：~\\.moon\\registry\\cache\\LL728\\mooniso\\0.7.14.zip（1,712,183 B）
+
+命令：python tools/oracle/package_manifest.py --zip <zip> --tag v0.7.14
+输出：
+zip=~\.moon\registry\cache\LL728\mooniso\0.7.14.zip
+tag=v0.7.14
+zip_sha256=D7F700B9C86E0491D2D993011CD048C2CE561F01E8FE868DF5A397B766466DD9
+zip_entries=117
+zip_version = "0.7.14"
+same=117 mismatched=0 extra_in_zip=0
+expected_not_shipped=['.github/workflows/ci.yml', '.gitignore']
+ALL PASS: zip 内容与 tag 逐文件一致
+exit=0
+
+说明：脚本来自工作区同一版本（相对 clone 内提交只多了一处 portable() 路径折叠，比对逻辑未变）；
+zip 内容与 tag 逐文件一致，117 条目里只有 .github/workflows/ci.yml 与 .gitignore 按 mooncakes 约定不入包。

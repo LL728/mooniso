@@ -1,8 +1,13 @@
 # create 使用示例：从目录生成 BIOS + UEFI 双启动映像
 
-本文记录 2026-12-07 的一次真实运行：源目录 `examples/release_demo/src` → 映像
-`docs/demo/release-demo.iso`。环境为 Windows + `moonc v0.10.20+65efd5b93`，CLI 走 js 后端；
+本文记录源目录 `examples/release_demo/src` → 映像 `docs/demo/release-demo.iso` 的真实运行。
+输入字节与仓库内文件一致（LF），环境为 Windows + `moonc v0.10.20+65efd5b93`，CLI 走 js 后端；
 CI 的 `moonc v1.0.0-rc1+3c0520448` 上同一命令由 `tools/oracle/pycdlib_write.py` 覆盖。
+
+> 版本说明：2026-12-07 的初版产物由 `create` 生成时，El Torito 末尾 section header 写的是
+> `0x90`（当时的实现如此）；`c68a4c5`（2026-12-08）按规范改成「最后一个 section 用 `0x91`」，
+> 因此入库映像已于 2026-12-25 用当前实现重新生成。除第 36 扇区（启动目录）的 5 个字节外，
+> 新旧产物的布局、目录树与 `verify` 计数完全相同，差异原因见 `docs/demo/README.md` §2.2。
 
 ## 源目录
 
@@ -30,8 +35,10 @@ created docs/demo/release-demo.iso from examples/release_demo/src
 exit=0
 ```
 
-产物 `docs/demo/release-demo.iso`：**75,776 字节**，
-SHA256 `A4849E5744AB928197823B0B366F7BCA0292625ABA4CDC139FF016E225D090DC`。
+产物 `docs/demo/release-demo.iso`：**75,776 字节**（37 个 2048 B 扇区），
+SHA256 `163810DFD40B4EA5D4C70C2A6E6988C2656ABA4709701EE38E6E268C879EA57B`。
+同一输入连续生成两次逐字节一致；`.gitattributes` 对 `examples/release_demo/src/**` 声明
+`-text`，避免 Windows 检出把换行转成 CRLF 后文件长度变化（206→212 B）导致映像分叉。
 
 ## 读回验证
 

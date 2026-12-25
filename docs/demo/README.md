@@ -76,6 +76,95 @@ $ ffmpeg -ss 36.6 -i docs/demo/mooniso-demo.mp4 -frames:v 1 out/after-mount-end.
 
 重渲前的同一帧为 "138 个单元测试"，两帧对照已写入 `docs/acceptance-2026-12-12.md` §16.3。
 
+### 2.2 演示对应的 commit，以及"重建 ISO 不逐字节相同"的真因
+
+**演示对应哪个代码**：最后一次改动实现代码的提交是 `649e799`（2026-12-12，
+`fix(parse): SUSP 越界条目与非法日期改为显式报错`）。两个视频的重渲提交
+`6b1cf08`（12-14）、`856cc77`（12-15）只动 `docs/` 与 `tools/demo/`，没有改 `impl` / `cmd`：
+
+```text
+$ git diff --name-status 649e799 HEAD -- impl cmd examples facade.mbt
+（空）
+```
+
+所以录屏画面里的 `create` / `info` / `ls` / `cat` / `extract` / `udf-ls` / 挂载输出，
+反映的就是当前 HEAD 的实现行为，不是早期版本留下的画面。
+
+**时间戳不是变量**。写侧把 ISO 记录时间固定写 `2026-01-02 03:04:05 UTC`（见
+`impl/write_e119.mbt:411-418` 的注释与 `seven_digit_date` 调用），不读系统时钟：
+
+```text
+$ moon run --target js cmd/main -- create %TEMP%\a.iso examples/release_demo/src --boot /boot.bin --efi /efi.img --rr 112 --level 2
+$ moon run --target js cmd/main -- create %TEMP%\b.iso examples/release_demo/src --boot /boot.bin --efi /efi.img --rr 112 --level 2
+a.iso 75,776 B  SHA256 163810DFD40B4EA5D4C70C2A6E6988C2656ABA4709701EE38E6E268C879EA57B
+b.iso 75,776 B  SHA256 163810DFD40B4EA5D4C70C2A6E6988C2656ABA4709701EE38E6E268C879EA57B
+```
+
+**真正会让映像分叉的是输入字节，不是时间**。`examples/release_demo/src` 里的文本文件
+在 Windows 上按 `core.autocrlf=true` 检出会变成 CRLF，长度发生变化
+（`README.txt` 206→212 B、`Release-Notes-2026.txt` 73→74 B、`Docs/note.txt` 77→78 B），
+`create` 原样把工作区字节写进映像，于是 `verify` 的 `bytes` 从 8548 变成 8556，
+首个差异落在偏移 49,750（目录记录的文件大小字段）。仓库已加 `.gitattributes`
+对 `examples/release_demo/src/**` 声明 `-text`，禁止换行转换，检出即为 LF：
+
+```text
+$ python -c "import pathlib;[print(p, len(pathlib.Path(p).read_bytes())) for p in ('examples/release_demo/src/README.txt','examples/release_demo/src/Release-Notes-2026.txt','examples/release_demo/src/Docs/note.txt')]"
+examples/release_demo/src/README.txt 206
+examples/release_demo/src/Release-Notes-2026.txt 73
+examples/release_demo/src/Docs/note.txt 77
+```
+
+**入库产物为什么与旧版本差 5 个字节（不是时间戳）**。2026-12-07 生成入库 ISO 时的实现
+（`4267d64`）把 El Torito 末尾 section header 写成 `0x90`，并在 section ID 区残留
+`B9 AA 55 AA`；`c68a4c5`（2026-12-08）按规范改为"最后一个 section 用 `0x91`、不带校验项"。
+两者差 5 个字节，全部落在第 36 扇区（偏移 73,792 与 73,820–73,823）：
+
+```text
+$ cmp -l <旧入库件> <当前重建件>     # 旧件 SHA256 A4849E57…D090DC
+73793 220 221      # 0x90 → 0x91（section header id）
+73821 271 000      # 旧件残留 B9 AA 55 AA
+73822 252 000
+73823 125 000
+73824 252 000
+```
+
+布局、目录树、`verify` 计数（`directories=2 files=6 bytes=8548`）与新旧件完全一致，
+只是启动目录这 5 个字节被修正。入库件已于 2026-12-25 用当前实现重新生成，
+新 SHA256 为 `163810DFD40B4EA5D4C70C2A6E6988C2656ABA4709701EE38E6E268C879EA57B`
+（见 `docs/usage-examples.md`）。
+
+### 2.3 两处"真实挂载"证据的共同定位
+
+- **Windows 原生挂载**（终端动画版第 8 幕，`mooniso-demo.mp4` 的 `32.77s–37.10s`，
+  挂载结果行出现在 `36.6s` 之后）：
+
+```text
+$ ffmpeg -ss 36.6 -i docs/demo/mooniso-demo.mp4 -frames:v 1 out\mount.png
+（画面：$ Mount-DiskImage out.iso → dir /s /b，输出 G:/Docs、G:/big.bin、G:/hello.txt、G:/Docs/说明.txt …）
+```
+
+  本轮按 `tools/demo/terminal_cast.py` 的同一脚本重跑一次采集（2026-12-25），挂载输出
+  与画面一致（9 行）：
+
+```text
+G:/Docs
+G:/big.bin
+G:/boot.bin
+G:/empty.bin
+G:/hello.txt
+G:/Docs/deep
+G:/Docs/说明.txt
+G:/Docs/note.md
+G:/Docs/deep/payload.dat
+```
+
+- **CI 内核挂载**（Linux 内核 `mount -o loop`，不是第三方 ISO 库）：
+  run [`51724474835`](https://github.com/LL728/mooniso/actions/runs/51724474835) 的
+  「独立实现对拍」作业步骤 **23 内核挂载 —— 读取侧**、**24 内核挂载 —— 写入侧**、
+  **25 内核挂载 —— 单目录 300 文件（Rock Ridge 开启）** 均为 `success`，
+  离线转录见 `docs/ci-evidence-51724474835.txt`。
+
+
 ## 3. 画面里的第三方素材
 
 | 素材 | 来源 | 许可证/分发状态 |

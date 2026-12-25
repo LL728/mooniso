@@ -1,6 +1,7 @@
 # mooniso 项目申报书
 
 > 版本：v1.1（2026-12-15 定稿，替代 2026-12-05 的 v1.0）　数据采集：2026-12-15，命令见文末
+> 2026-12-25 数据复核：仅更新 CI run 链接与行数口径说明，结论与场景口径不变（实现代码自 2026-12-12 `649e799` 起未改动）
 > 仓库内副本：`docs/proposal.md`（SHA256 记录在 `docs/acceptance-2026-12-12.md` §16.2）
 
 ## 基本信息
@@ -39,10 +40,11 @@ iso 映像是软件分发的载体，但 MoonBit 读光盘只能走 FFI：wasm-g
 **交付（当前基线 0.7.14）**：
 
 - 发布点 `v0.7.14`（提交 `63739ae`）为 **148 提交 / 167 单测**（`moon test --target wasm-gc` 与 `--target js` 各 `Total tests: 167, passed: 167, failed: 0.`）。
-- 源码规模（2026-12-15 实测）：库 **5,119 行**（`impl` 非测试 4,433 + `cmd/main` 665 + 根 `facade.mbt` 21），测试 **3,269 行**，分布于 **37** 个 `impl/*wbtest.mbt`。
+- 源码规模（2026-12-25 用 `tools/oracle/code_stats.py` 实测，**口径为非空行**）：库 **5,119 行**（`impl` 非测试 4,433 + `cmd/main` 665 + 根 `facade.mbt` 21），测试 **3,269 行**，分布于 **37** 个 `impl/*wbtest.mbt`。
+  同一工具给出**含空行总行数**：库 5,322 行（impl 非测试 4,609 + `cmd/main` 691 + `facade.mbt` 22）、测试 3,483 行。两种口径都能复算，引用时必须写明是哪一种；v1.0 申报书里的「库 5,086 行 / 测试 2,912 行」是 **0.7.8 的含空行总行数**（对应非空行 4,887 / 2,733），不是错数，只是基准版本与口径都不同。
 - 发布状态：`LL728/mooniso@0.7.14` 已发布，注册表 `build_status=success`；包内 117 条目与 tag `v0.7.14` 逐文件一致（`zip_entries=117 same=117 mismatched=0 extra_in_zip=0`）。
-- 对拍：读侧对拍 pycdlib 6 目录 + 逐文件内容 SHA256（`compared=119 mismatched=0`），写侧 pycdlib 读回，内核挂载在 CI（本机无 WSL）；附 1080p 演示视频与示例。
-- CI：四作业（代码库自身门禁 / 单元测试 wasm-gc / 单元测试 js / 独立实现对拍）全绿的 run 见 `https://github.com/LL728/mooniso/actions/runs/49516990487`（head `021f5b4`；与 0.7.14 代码逐字节一致）。
+- 对拍：读侧对拍 pycdlib 6 目录 + 逐文件内容 SHA256（`compared=119 mismatched=0`），写侧 pycdlib 读回，内核挂载在 CI；附 1080p 演示视频与示例。本地四条 oracle 脚本已于 2026-12-25 在 js / wasm-gc 双后端实跑通过（`docs/evidence/local-oracle-2026-12-25.txt`）。
+- CI：四作业（代码库自身门禁 / 单元测试 wasm-gc / 单元测试 js / 独立实现对拍）全绿的 run 见 `https://github.com/LL728/mooniso/actions/runs/51724474835`（head `c45a074`，2026-12-25；自 `649e799` 起只动文档与演示，`git diff 649e799 HEAD -- impl cmd examples facade.mbt` 为空）；上一绿色 run 为 49516990487（head `021f5b4`）。离线转录见 `docs/ci-evidence-51724474835.txt`。
 - 原创实现；规范依据 ECMA-119/167、El Torito、IEEE P1282；pycdlib 自动对拍，libarchive/CDFS 手工观察、内核 CI 挂载，只作 oracle、不随包分发（见 `THIRD_PARTY_NOTICES.md`）。
 - **历史里程碑**：0.7.8（101 提交、138 单测）是核心功能首次完整交付点，仅作历史锚点，不是当前基线。
 
@@ -56,4 +58,6 @@ moon test --target wasm-gc                    → Total tests: 167, passed: 167,
 moon test --target js                         → Total tests: 167, passed: 167, failed: 0.
 python tools/oracle/package_manifest.py --zip %USERPROFILE%\.moon\registry\cache\LL728\mooniso\0.7.14.zip --tag v0.7.14
                                               → zip_entries=117 same=117 mismatched=0 extra_in_zip=0 ALL PASS
+python tools/oracle/code_stats.py --ref HEAD --ref v0.7.8
+                                              → HEAD 库 5,322 总行 / 5,119 非空行；v0.7.8 库 5,086 总行 / 4,887 非空行
 ```

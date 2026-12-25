@@ -1,0 +1,97 @@
+mooniso 本地独立实现对拍（pycdlib）记录
+日期：2026-12-25 Asia/Shanghai；pycdlib 1.23.0；CLI 后端 js 与 wasm-gc 各跑一轮
+说明：本记录为本机实跑原样输出；pycdlib 仅作测试期 oracle，不随包分发。
+
+## python tools/oracle/pycdlib_read.py --target js
+exit=0
+target=js
+ok   joliet.iso / (2 entries)
+ok   joliet.iso /资料 (2 entries)
+ok   rockridge.iso / (2 entries)
+ok   rockridge.iso /Docs (2 entries)
+ok   udf.iso / (2 entries)
+ok   udf.iso /Docs (2 entries)
+ok   boot.iso boot catalog matches pycdlib
+ALL PASS (6 directories)
+
+## python tools/oracle/content_hash.py --target js
+exit=0
+target=js
+ok   minimal.iso    /HELLO.TXT                       17 B  sha256=897696d5fbac721f
+ok   minimal.iso    /SUB/INNER.TXT                   11 B  sha256=12178d1258007fad
+ok   files.iso      /BIG.BIN                       5000 B  sha256=34398b85297bf7d9
+ok   files.iso      /EMPTY.TXT                        0 B  sha256=e3b0c44298fc1c14
+ok   files.iso      /TEXT.TXT                        18 B  sha256=e9024f1a07d29d52
+ok   joliet.iso     /Hello.txt                       15 B  sha256=c16dc68f0a98e5ce
+ok   joliet.iso     /资料/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.txt      5 B  sha256=bbdbb75b415ee9a4
+ok   joliet.iso     /资料/说明.txt                       13 B  sha256=b3cb8a4ac6ae3c63
+ok   rockridge.iso  /Hello.txt                       19 B  sha256=2d033b8ff29fc3b9
+ok   rockridge.iso  /Docs/Note.txt                   10 B  sha256=9094abb655b0b183
+compared: images=4 dirs=7 files=10 skipped_symlinks=1 mismatches=0
+ALL PASS (content SHA256)
+
+## python tools/oracle/pycdlib_write.py --target js
+exit=0
+target=js
+ok   created out.iso (77824 bytes)
+ok   pycdlib 读回的目录树一致（9 个条目）
+ok   UEFI section header（平台 0xEF）被试独立实现识别
+ok   可启动映像的 El Torito 启动项与 pycdlib 一致
+ok   Rock Ridge 符号链接被试独立实现识别
+ok   300 个文件经 pycdlib 逐文件读回，数量与内容一致
+ALL PASS
+
+## python tools/oracle/udf_bounds.py --target js
+exit=0
+target=js
+ok   udf-metadata-partition 被显式拒绝（退出码 1）
+ok   udf-virtual-partition 被显式拒绝（退出码 1）
+ok   udf-sparable-partition 被显式拒绝（退出码 1）
+ALL PASS
+
+## python tools/oracle/pycdlib_read.py --target wasm-gc
+exit=0
+target=wasm-gc
+ok   joliet.iso / (2 entries)
+ok   joliet.iso /资料 (2 entries)
+ok   rockridge.iso / (2 entries)
+ok   rockridge.iso /Docs (2 entries)
+ok   udf.iso / (2 entries)
+ok   udf.iso /Docs (2 entries)
+ok   boot.iso boot catalog matches pycdlib
+ALL PASS (6 directories)
+
+## python tools/oracle/content_hash.py --target wasm-gc
+exit=0
+target=wasm-gc
+ok   minimal.iso    /HELLO.TXT                       17 B  sha256=897696d5fbac721f
+ok   minimal.iso    /SUB/INNER.TXT                   11 B  sha256=12178d1258007fad
+ok   files.iso      /BIG.BIN                       5000 B  sha256=34398b85297bf7d9
+ok   files.iso      /EMPTY.TXT                        0 B  sha256=e3b0c44298fc1c14
+ok   files.iso      /TEXT.TXT                        18 B  sha256=e9024f1a07d29d52
+ok   joliet.iso     /Hello.txt                       15 B  sha256=c16dc68f0a98e5ce
+ok   joliet.iso     /资料/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.txt      5 B  sha256=bbdbb75b415ee9a4
+ok   joliet.iso     /资料/说明.txt                       13 B  sha256=b3cb8a4ac6ae3c63
+ok   rockridge.iso  /Hello.txt                       19 B  sha256=2d033b8ff29fc3b9
+ok   rockridge.iso  /Docs/Note.txt                   10 B  sha256=9094abb655b0b183
+compared: images=4 dirs=7 files=10 skipped_symlinks=1 mismatches=0
+ALL PASS (content SHA256)
+
+## python tools/oracle/pycdlib_write.py --target wasm-gc
+exit=0
+target=wasm-gc
+ok   created out.iso (77824 bytes)
+ok   pycdlib 读回的目录树一致（9 个条目）
+ok   UEFI section header（平台 0xEF）被试独立实现识别
+ok   可启动映像的 El Torito 启动项与 pycdlib 一致
+ok   Rock Ridge 符号链接被试独立实现识别
+ok   300 个文件经 pycdlib 逐文件读回，数量与内容一致
+ALL PASS
+
+## python tools/oracle/udf_bounds.py --target wasm-gc
+exit=0
+target=wasm-gc
+ok   udf-metadata-partition 被显式拒绝（退出码 1）
+ok   udf-virtual-partition 被显式拒绝（退出码 1）
+ok   udf-sparable-partition 被显式拒绝（退出码 1）
+ALL PASS

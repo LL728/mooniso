@@ -1,0 +1,18 @@
+mooniso 本地门禁实测（干净环境）
+记录时间（本机）：2026-12-25
+仓库 HEAD：c45a0740bed1b5077b6c27f47e86ba0e63b21443（161 提交）
+工作区：仅本轮待提交的文档/工具改动（见 git status）
+工具链：moon 0.1.20261104 (940aa18 2026-11-04)；pycdlib 1.23.0（本轮已 pip 安装）
+
+步骤：moon clean → fmt --check → check --deny-warn → test --target wasm-gc → test --target js
+
+命令                                              退出码  耗时     结果
+moon clean                                        0       -        清理构建产物
+moon fmt --check                                  0       1.78 s   格式无差异
+moon check --target wasm-gc --deny-warn           0       0.85 s   无告警（告警即错误）
+moon test --target wasm-gc                        0       2.60 s   Total tests: 167, passed: 167, failed: 0.
+moon test --target js                             0       3.61 s   Total tests: 167, passed: 167, failed: 0.
+
+失败点：无。
+本机无 WSL，内核挂载（mount -o loop）只在 CI 执行，见 run 51724474835 的
+「独立实现对拍」作业步骤 23/24/25；本机 oracle 对拍见 local-oracle-2026-12-25.txt。

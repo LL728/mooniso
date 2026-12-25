@@ -4,6 +4,39 @@
 `git show <hash>` 复核。「代码改动」指 `impl/` 或 `cmd/` 下的库与 CLI 行为变化；只改文档、
 测试、演示资源的版本标为「无（库 / CLI）」。
 
+## 未发布 — 2026-12-25 验收缺口逐项补齐（无实现代码改动）
+
+代码改动：无。`git diff --name-status 649e799 HEAD -- impl cmd examples facade.mbt` 为空
+（最后一次实现改动是 2026-12-12 的 `649e799`），本轮只动文档、证据脚本与演示产物。
+
+- `docs(ci)`：最新绿色 run 回填为 [51724474835](https://github.com/LL728/mooniso/actions/runs/51724474835)
+  （head `c45a074`，四作业 success），导出 `docs/ci-evidence-51724474835.txt`（133 行，
+  两处 `Total tests: 167, passed: 167, failed: 0.`、`ALL PASS (6 directories)`、
+  `compared=119 mismatched=0`、UDF 三种分区映射被显式拒绝）。
+- `docs(oracle)`：本机安装 pycdlib 1.23.0 后，四条对拍脚本在 js / wasm-gc 双后端各跑一轮全部
+  通过，原始输出落盘 `docs/evidence/local-oracle-2026-12-25.txt`（8 个 `ALL PASS`、16 个 `exit=0`）。
+- `tools(oracle)`：新增 `code_stats.py`（按 git ref 统计总行 / 非空行 / 测试声明数）、
+  `commit_stats.py`（按日期分布、空提交、仅格式化提交）、`anonymous_access_probe.py`
+  （无凭据请求 GitHub API 并落盘证据）；`package_manifest.py` 新增 `portable()`，zip 路径
+  折叠为 `~`，不再把家目录写进证据。
+- `docs(numbers)`：统一行数口径——库 5,322 总行 / 5,119 非空行、测试 3,483 / 3,269；
+  更正 `delivery-index` 里 `minimal.iso` 的 `root_extent` 24 → **20**；场景③的
+  `verify bytes` 8556 → **8548**（真因是 `core.autocrlf` 把示例文本转成 CRLF，不是时间戳）。
+- `build(demo)`：新增 `.gitattributes`，对 `examples/release_demo/src/**` 声明 `-text`，
+  让示例输入跨平台保持 LF；用当前实现重生成 `docs/demo/release-demo.iso`
+  （SHA256 `163810DF…EA57B`）。旧入库件与当前实现的差异只有 5 个字节，全部在第 36 扇区
+  （El Torito section header `0x90`→`0x91` + 残留 `B9 AA 55 AA`），根因是 `c68a4c5` 的规范修正，
+  与时间戳无关；原因与复现命令见 `docs/demo/README.md` §2.2。
+- `docs(demo)`：补 §2.2 / §2.3——演示对应 `649e799` 之后的实现、两次重建 SHA256 相同、
+  Windows 原生挂载在 `mooniso-demo.mp4` 的 `32.77s–37.10s`、CI 内核挂载对应 run 51724474835
+  的步骤 23/24/25。
+- `docs(scope)`：`docs/scope-this-round.md` 新增全历史提交分布（11-07 27 / 11-30 26 / 12-12 22，
+  27 个日期上有提交），并由 `commit_stats.py` 实测**空提交 0、仅格式化提交 0**。
+- `docs(readme)`：新增「工程记录」一节，说明记录方式为「直接提交 master + CHANGELOG 记账」，
+  Issues / PR 为 0 是记录方式的结果；更新 CI 证据指针与源码规模口径。
+- `docs(index)`：`docs/delivery-index.md` 按本轮实测重写基线表、CI 表、本地门禁、本机 oracle、
+  发布包复验（§5.1）与未闭合事项状态。
+
 ## 未发布 — 2026-12-17 验收缺口复核与证据闭环（无代码改动）
 
 代码改动：无（`impl/`、`cmd/`、`facade.mbt` 与 tag `v0.7.14` 逐字节一致）。

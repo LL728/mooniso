@@ -1,0 +1,8 @@
+# 演示源文件是 `create` 的直接输入：这些字节会原样进入 ISO 映像。
+# 若按文本做换行转换（core.autocrlf=true 时 Windows 检出为 CRLF），
+# 同一提交在不同平台重建出的映像会因文件长度不同而分叉。
+# 因此这里声明按二进制处理，禁止换行转换，保证跨平台重建一致。
+examples/release_demo/src/** -text
+
+# 本文件必须是 LF：含 CR 的规则行在部分工具链下匹配不上。
+/.gitattributes -text
