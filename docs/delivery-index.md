@@ -8,12 +8,12 @@
 | 项 | 值 | 核验方式 |
 | --- | --- | --- |
 | 仓库 | https://github.com/LL728/mooniso （public，匿名 200） | 匿名 `GET /repos/LL728/mooniso` |
-| 本地新提交 | 2026-12-17 文档闭环提交，未推送；SHA 以 `git rev-parse HEAD` 为准并在推送后回填；作者/提交者均为 LL728 <LL728@users.noreply.github.com> | `git log -1 --format='%H %an <%ae>'` |
-| 远端 / CI 基线 | `021f5b4`（CI run 49516990487 的 `head_sha`；推送后以远端 HEAD 为准） | CI run 记录 |
+| 本地新提交 | 2026-12-17 文档闭环提交 `1d26f4c`（已推送；GitHub API 回执 commit `43fa7231da8f0928bdc67f91634bdbac7450ee23`，树与本地 `HEAD^{tree}` `fcb7065` 逐字节一致）；作者/提交者均为 LL728 <LL728@users.noreply.github.com> | `git log -1 --format='%H %an <%ae>'`；`gh api repos/LL728/mooniso/commits/master` |
+| 远端 / CI 基线 | `43fa723`（新 CI run https://github.com/LL728/mooniso/actions/runs/51723517365 四作业全绿）；上一绿色 run 49516990487 的 head 为 `021f5b4` | CI run 记录 |
 | 基线 tag | `v0.7.14` = `63739aef2cd7665fdd0a76d3f63475da40c8fded` | `git rev-parse 'v0.7.14^{}'` |
 | tag 锚点提交数 | 148 | `git rev-list --count 'v0.7.14^{}'` |
-| HEAD 提交数 | 159 | `git rev-list --count HEAD`（2026-12-17 实测） |
-| 单元测试 | wasm-gc 167/167、js 167/167 | 本地复跑 + CI run 49516990487 |
+| HEAD 提交数 | 160 | `git rev-list --count HEAD`（2026-12-17 实测 160；远端 master 同数） |
+| 单元测试 | wasm-gc 167/167、js 167/167 | 本地复跑 + CI run https://github.com/LL728/mooniso/actions/runs/51723517365（49516990487 亦全绿） |
 | 源码规模（非空行） | 库 5,119 行（`impl` 非测试 4,433 + `cmd/main` 665 + `facade.mbt` 21）；测试 3,269 行；37 个 `impl/*wbtest.mbt` | 2026-12-17 实测 |
 | 发布版本 | `LL728/mooniso@0.7.14`，Apache-2.0，`build_status=success` | 注册表 API 实测 |
 | 发布时间 | 2026-12-12T14:53:01.411910+00:00（UTC），即北京时间 2026-12-12 22:53 | 注册表 `metadata.created_at` |
@@ -25,14 +25,15 @@
 - 提交时间线：https://github.com/LL728/mooniso/commits/master
 - Issues（当前 0）：https://github.com/LL728/mooniso/issues
 - Pull Requests（当前 0）：https://github.com/LL728/mooniso/pulls
-- CI run（四作业全绿）：https://github.com/LL728/mooniso/actions/runs/49516990487
+- CI run（四作业全绿，最新）：https://github.com/LL728/mooniso/actions/runs/51723517365
+- CI run（上一绿色）：https://github.com/LL728/mooniso/actions/runs/49516990487
 - 注册表包页：https://mooncakes.io/LL728/mooniso
 - 包文档页：https://mooncakes.io/docs/LL728/mooniso
 - 注册表 API：https://mooncakes.io/api/v0/modules/LL728/mooniso
 - 演示视频（官方版）：`docs/demo/mooniso-demo-official.mp4`（1,225,707 B）
 - 演示视频（终端动画版）：`docs/demo/mooniso-demo.mp4`（415,371 B）
 
-## 3. CI 三阶段核验（run 49516990487）
+## 3. CI 三阶段核验（run 51723517365；run 49516990487 为上一绿色基线）
 
 | 阶段 | 作业 | 结论 |
 | --- | --- | --- |
@@ -42,6 +43,8 @@
 | 独立实现对拍（pycdlib） | `oracle-pycdlib` | success |
 
 离线转录：`docs/ci-evidence-49516990487.txt`（含作业步骤结论与关键日志行）。
+
+最新 run 51723517365 的四作业实测（2026-12-25 查询）：`代码库自身门禁` success、`单元测试 / wasm-gc` success、`单元测试 / js` success、`独立实现对拍` success。
 
 ## 4. 本地干净环境复跑（2026-12-17）
 
@@ -55,7 +58,7 @@
 | `moon test --target js` | 0 | 3.014 s | Total 167, passed 167, failed 0 |
 
 失败点：无。说明：本机未安装 `pycdlib`，四条 oracle 对拍脚本本轮未在本地重跑，以 CI
-run 49516990487 的 `oracle-pycdlib` 作业为准；工具链 `moon 0.1.20261104`。
+run 49516990487 与 run 51723517365 的 `独立实现对拍`（oracle-pycdlib）作业均为 success；工具链 `moon 0.1.20261104`。
 
 ## 5. 核心功能证据：源码位置 + 复现命令 + 本轮实测输出
 
