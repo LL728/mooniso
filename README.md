@@ -294,7 +294,7 @@ python tools/oracle/pycdlib_read.py
 - 申报书定稿：[docs/proposal.md](docs/proposal.md)（仓库内脱敏副本；仓库外提交版保留参赛者
   身份字段，两者差异仅在身份与口径字段，SHA256 与逐行核对记录在验收文档 §16.2）。
 
-逐条断言的证据与提交号见 [docs/acceptance.md](docs/acceptance.md)（A01–A39 台账）。mooncakes 包内的
+逐条断言的证据与提交号见 [docs/acceptance.md](docs/acceptance.md)（A01–A40 台账）。mooncakes 包内的
 `docs/acceptance.md` 是 0.7.13 发布时的快照（历史快照，保留原值）；后续新增断言只在 GitHub 仓库更新，对照时以仓库版本为准。
 AI 辅助范围与人工复核见 [docs/ai-disclosure.md](docs/ai-disclosure.md)。
 赛事章程原文（2026-12-15 匿名取全文）落盘为 [docs/charter.md](docs/charter.md)；条款逐字原文索引见 [docs/charter-clauses.md](docs/charter-clauses.md)。

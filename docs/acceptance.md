@@ -439,3 +439,23 @@ LL728/mooniso@0.7.10 (256 downloads)
   同样 149/149 + 示例退出 0；空工程 `moon add` 后示例退出 0。
 - README 已补安装/CLI 十命令真实输出/明确不支持清单。
 - 完整命令与输出见 `docs/acceptance-2026-12-12.md`。
+
+## A40 工具链验收下限收紧至 1.0.0-rc3（2026-12-29）
+
+- 改动：README 与 ci.yml 三处把工具链下限由 `1.0.0-rc1/rc2` 统一为 `1.0.0-rc3`；
+  spec-gate 新增「工具链版本门禁」步骤：先 `moon version --all` 留证，再由 python3 解析
+  moonc 版本，低于 `1.0.0-rc3` 则 `exit 1`；后端矩阵与对拍作业保留 `moon version --all`
+  留证步骤。
+- 本地：工具链升级至 latest（`moon 0.1.20261218` / `moonc v1.0.0-rc3+59b6157b9`）；
+  `moon fmt --check`、`moon check --target wasm-gc --deny-warn`、`moon build --target wasm-gc`、
+  `moon test --target wasm-gc`、`moon test --target js` 均 exit 0，双后端
+  `Total tests: 167, passed: 167, failed: 0.`；`moon run --target js examples/roundtrip`、
+  `moon run --target wasm-gc examples/readme_demo` 退出 0。
+- CI：run [52533768243](https://github.com/LL728/mooniso/actions/runs/52533768243)，
+  head `1737ce0`，四作业（代码库自身门禁 / 单元测试 wasm-gc / 单元测试 js / 独立实现对拍）
+  全部 success；spec-gate 日志 `moonc v1.0.0-rc3+59b6157b9 (2026-12-22)`，门禁结论
+  `moonc 1.0.0-rc3 验收下限 1.0.0-rc3 -> 满足`；两测试作业各
+  `Total tests: 167, passed: 167, failed: 0.`。
+- 范围：仅 README.md / ci.yml / docs 改动；`moon.mod` 版本仍 `0.7.14`，`impl/`、`cmd/`、
+  `facade.mbt` 与 tag v0.7.14 逐字节一致；mooncakes 未重新发布，`moon view LL728/mooniso`
+  仍 `Latest: 0.7.14`。
