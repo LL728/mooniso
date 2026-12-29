@@ -4,6 +4,13 @@
 
 现成的路线只有两条：挂 C 库或调 `mount`/`isoinfo`——wasm-gc 下不成立、CI 里要提权；或者移植 libcdio 一类 LGPL 实现——许可传染。本条路线是自己按规范解析字节，第三方实现只在测试期当判据。
 
+## 快速入口
+
+- 安装：`moon add LL728/mooniso`，最小读写示例见 [安装与最小示例](#安装与最小示例)。
+- 命令行：`moon run --target wasm-gc cmd/main -- ...`，十个子命令与真实输出见 [命令行](#命令行)。
+- 测试：`moon test --target wasm-gc`、`moon test --target js`（双后端 167/167），复现步骤见 [这份实现凭什么可信](#这份实现凭什么可信)。
+- 逐条验收断言、证据与提交号：[docs/acceptance.md](docs/acceptance.md)。
+
 ## 覆盖范围
 
 | 规范 | 读 | 写 | 独立判据 |
@@ -22,10 +29,10 @@ UDF 只读，不提供写入；UDF 1.50 / 2.00 不声明完整兼容，边界见
 
 ## 安装与最小示例
 
-工具链与运行时（本机 2026-12-12 实测；CI 见 `.github/workflows/ci.yml`）：
+工具链与运行时（本机 2026-12-29 实测；CI 见 `.github/workflows/ci.yml`）：
 
-- MoonBit CLI：本机 `moon 0.1.20261104` / `moonc v0.10.20+65efd5b93`；CI 用
-  `moonc v1.0.0-rc2+ca74ebe6d`（≥ 验收下限 `1.0.0-rc1`）。
+- MoonBit CLI：本机 `moon 0.1.20261218` / `moonc v1.0.0-rc3+59b6157b9`；CI 安装
+  latest 通道工具链（≥ 验收下限 `1.0.0-rc3`，spec-gate 版本门禁步骤解析 moonc 版本并校验）。
 - Node.js ≥ 22（`--target js` 的测试与 CLI 需要；CI 用 Node 24）。
 - Python ≥ 3.10 + `pycdlib`（仅 `tools/oracle/*.py` 对拍脚本需要）。
 
@@ -252,8 +259,8 @@ python tools/oracle/pycdlib_read.py
 # ALL PASS (6 directories)
 ```
 
-本机为 Windows + `moonc v0.10.20+65efd5b93`；CI 用 `moonc v1.0.0-rc2+ca74ebe6d`（≥ 验收下限
-`1.0.0-rc1`）。当前发布点 `0.7.14` / `63739ae`；发布点之后 master 只追加文档、验收记录与
+本机为 Windows + `moonc v1.0.0-rc3+59b6157b9`；CI 安装 latest 通道工具链（≥ 验收下限
+`1.0.0-rc3`，spec-gate 版本门禁步骤解析 moonc 版本并校验）。当前发布点 `0.7.14` / `63739ae`；发布点之后 master 只追加文档、验收记录与
 测试工具，`impl/`、`cmd/`、`facade.mbt` 与 tag 逐字节一致（`git diff --stat 'v0.7.14^{}' HEAD
 -- impl/ cmd/ facade.mbt` 为空）。整改提交 `be44bc4` 的
 [run 48992196408](https://github.com/LL728/mooniso/actions/runs/48992196408)

@@ -29,8 +29,30 @@ jobs:
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
 
-      - name: 工具链版本（验收要求 moonc >= 1.0.0-rc1，此步留证）
-        run: moon version --all
+      - name: 工具链版本门禁（moonc >= 1.0.0-rc3，留证并校验）
+        run: |
+          moon version --all
+          python3 -c '
+          import re, subprocess, sys
+          out = subprocess.run(["moon", "version", "--all"], capture_output=True, text=True, check=True).stdout
+          print(out, end="")
+          m = re.search(r"^moonc\s+v?(\d+\.\d+\.\d+)(?:-([0-9A-Za-z.-]+))?", out, re.M)
+          if not m:
+              print("未解析到 moonc 版本行"); sys.exit(1)
+          core, pre = m.group(1), m.group(2)
+          def core_key(s): return tuple(int(x) for x in s.split("."))
+          def pre_key(p):
+              if not p: return (1,)
+              mm = re.match(r"^([A-Za-z]+)(\d+)", p)
+              return (0, mm.group(1), int(mm.group(2))) if mm else (0, p)
+          if core_key(core) > (1, 0, 0): ok = True
+          elif core_key(core) < (1, 0, 0): ok = False
+          else: ok = pre_key(pre) >= (0, "rc", 3)
+          label = core + ("-" + pre if pre else "")
+          msg = "满足" if ok else "不满足"
+          print("moonc %s 验收下限 1.0.0-rc3 -> %s" % (label, msg))
+          sys.exit(0 if ok else 1)
+          '
 
       - name: 更新注册表索引
         run: moon update
@@ -64,7 +86,7 @@ jobs:
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
 
-      - name: 工具链版本（验收要求 moonc >= 1.0.0-rc1，此步留证）
+      - name: 工具链版本（验收要求 moonc >= 1.0.0-rc3，此步留证）
         run: moon version --all
 
       - name: 更新注册表索引
@@ -89,7 +111,7 @@ jobs:
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
 
-      - name: 工具链版本（验收要求 moonc >= 1.0.0-rc1，此步留证）
+      - name: 工具链版本（验收要求 moonc >= 1.0.0-rc3，此步留证）
         run: moon version --all
 
       - name: 更新注册表索引
