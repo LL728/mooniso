@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | 仓库 | https://github.com/LL728/mooniso （public，匿名 200） | 匿名 `GET /repos/LL728/mooniso`（`docs/evidence/github-public-evidence-2026-12-25.txt`） |
 | HEAD | 以 `git rev-parse HEAD` 为准；本轮采集时的 HEAD 为 `757eba2`，其后的补录提交只改 `docs/`（基线表不随文档补录逐次改动） | `git rev-parse HEAD`；`docs/evidence/github-public-evidence-2026-12-25.txt` |
-| 远端 / CI 基线 | HEAD 的绿色 run https://github.com/LL728/mooniso/actions/runs/51740684216 四作业全绿；上一轮 51739621348（head `7edd551`，含内核挂载三条）、51724474835（head `c45a074`）、51723517365（head `43fa723`）、49516990487（head `021f5b4`） | run 记录 + 匿名 API `/actions/runs` |
+| 远端 / CI 基线 | 历史基线 run（截至 2026-12-25；当前 HEAD 以 Actions 页为准）：https://github.com/LL728/mooniso/actions/runs/51740684216 四作业全绿；上一轮 51739621348（head `7edd551`，含内核挂载三条）、51724474835（head `c45a074`）、51723517365（head `43fa723`）、49516990487（head `021f5b4`） | run 记录 + 匿名 API `/actions/runs` |
 | 代码最后改动 | `649e799`（2026-12-12，`fix(parse): SUSP 越界条目与非法日期改为显式报错`）；其后 `git diff 649e799 HEAD -- impl cmd examples facade.mbt` 为空 | `git diff --name-status` |
 | 基线 tag | `v0.7.14` = `63739aef2cd7665fdd0a76d3f63475da40c8fded` | `git rev-parse 'v0.7.14^{}'`；匿名 API `/tags` |
 | tag 锚点提交数 | 148 | `git rev-list --count 'v0.7.14^{}'` |

@@ -272,7 +272,7 @@ python tools/oracle/pycdlib_read.py
 
 **拿不到 GitHub 时看离线证据**（均由仓库脚本导出，内容为当次原始输出）：
 
-- CI：[docs/ci-evidence-51739621348.txt](docs/ci-evidence-51739621348.txt)（head `7edd551`，2026-12-25 最新绿色 run，四作业 success、两测试作业各
+- CI：[docs/ci-evidence-51739621348.txt](docs/ci-evidence-51739621348.txt)（head `7edd551`，2026-12-25 历史绿色 run 快照（离线证据），最新 HEAD 的 CI 状态以 GitHub Actions 页为准，四作业 success、两测试作业各
   `Total tests: 167, passed: 167, failed: 0.`、内核挂载 23/24/25 全 success；该提交只改文档与证据脚本，`git diff 649e799 HEAD -- impl cmd examples facade.mbt` 为空）、
   [docs/ci-evidence-51724474835.txt](docs/ci-evidence-51724474835.txt)（head `c45a074`）、
   [docs/ci-evidence-49516990487.txt](docs/ci-evidence-49516990487.txt)（head `021f5b4`，2026-12-15 绿色 run）、[docs/ci-evidence-49466276592.txt](docs/ci-evidence-49466276592.txt)（head `856cc77`，上一轮）、[docs/ci-evidence-49323272864.txt](docs/ci-evidence-49323272864.txt)（head `9ddf65c`）、[docs/ci-evidence-49322099070.txt](docs/ci-evidence-49322099070.txt)（head `6b1cf08`）、
@@ -293,6 +293,8 @@ python tools/oracle/pycdlib_read.py
   是 2026-12-17 的历史快照）；重跑：`python tools/oracle/anonymous_access_probe.py`。
 - 申报书定稿：[docs/proposal.md](docs/proposal.md)（仓库内脱敏副本；仓库外提交版保留参赛者
   身份字段，两者差异仅在身份与口径字段，SHA256 与逐行核对记录在验收文档 §16.2）。
+  申报书与 `docs/proposal.md` 中的提交数（161 / 159）均为 2026-12-25 前后的数据快照，
+  当前提交数以 `git rev-list --count HEAD` 为准。
 
 逐条断言的证据与提交号见 [docs/acceptance.md](docs/acceptance.md)（A01–A40 台账）。mooncakes 包内的
 `docs/acceptance.md` 是 0.7.13 发布时的快照（历史快照，保留原值）；后续新增断言只在 GitHub 仓库更新，对照时以仓库版本为准。
@@ -358,7 +360,7 @@ python tools/demo/wasm_evidence.py     # wasm-gc 运行记录（txt + png）
 
 本项目采用**直接提交 master + CHANGELOG 记账**的记录方式，不使用 feature 分支与 PR：
 
-- 提交历史：https://github.com/LL728/mooniso/commits/master（`git log --format='%h %ad %s' --date=short` 可复算全部 161 个提交）。
+- 提交历史：https://github.com/LL728/mooniso/commits/master（提交数以 `git rev-list --count HEAD` 实时为准）。
 - 更新记录：[CHANGELOG.md](CHANGELOG.md)，每个 0.7.x 修复条目都标了提交号，可与提交历史逐条对上。
 - 验收问题单与逐项证据：`docs/acceptance.md`（A01–A39 断言台账）、`docs/delivery-index.md`（可复现交付索引）、`docs/scope-this-round.md`（未拆分提交的说明）。
 - 因此仓库的 Issues 与 Pull Requests 计数为 0 是**记录方式的结果，不是没有记录**：每条验收要求的答复落在
