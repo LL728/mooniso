@@ -52,10 +52,10 @@ CI：本次整改提交 `be44bc4` 的绿色 run 为
 https://github.com/LL728/mooniso/actions/runs/48992196408
 （`event=push`、`headBranch=master`，代码库自身门禁 / 单元测试 wasm-gc / 单元测试 js /
 独立实现对拍四个 job 全部 success；两个测试 job 各 `Total tests: 167, passed: 167`）。
-拿不到 GitHub 时看离线导出 `docs/ci-evidence-48992196408.txt`（同一 run 的作业步骤结论与
+拿不到 GitHub 时看离线导出 `docs/archive/ci-evidence-48992196408.txt`（同一 run 的作业步骤结论与
 关键日志行，由 `tools/oracle/export_ci_evidence.py` 生成）。另三份历史 run 的导出为
-`docs/ci-evidence-48988351997.txt`（head `9a6506a`）、`docs/ci-evidence-48981071890.txt`（head
-`fb33eb5`）与 `docs/ci-evidence-48978468788.txt`（head `24f28ae`），结论一致。
+`docs/archive/ci-evidence-48988351997.txt`（head `9a6506a`）、`docs/archive/ci-evidence-48981071890.txt`（head
+`fb33eb5`）与 `docs/archive/ci-evidence-48978468788.txt`（head `24f28ae`），结论一致。
 
 ## 3. 是否含来源不明的第三方代码
 

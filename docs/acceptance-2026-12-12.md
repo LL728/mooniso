@@ -848,7 +848,7 @@ $ (cv2 抽帧) t=61s → 结尾页 “167 个单元测试（wasm-gc / js 双后�
 整改提交 `6b1cf08` 推送到 `origin/master` 后触发
 [run 49322099070](https://github.com/LL728/mooniso/actions/runs/49322099070)：四个作业全 success，
 两个测试作业各 `Total tests: 167, passed: 167, failed: 0.`，对拍 `ALL PASS: 167/167 cases across 36 files`。
-离线导出：`docs/ci-evidence-49322099070.txt`（133 行）。
+离线导出：`docs/archive/ci-evidence-49322099070.txt`（133 行）。
 
 终端动画版 `mooniso-demo.mp4` 当时仍为 2026-12-07 的 `2ee2133`（画面写死 138），已在 2026-12-15
 重渲，见 §16.3。
@@ -870,7 +870,7 @@ $ (cv2 抽帧) t=61s → 结尾页 “167 个单元测试（wasm-gc / js 双后�
 
 ```text
 $ python tools/oracle/export_ci_evidence.py --run 48988351997
-wrote docs/ci-evidence-48988351997.txt (133 lines)
+wrote docs/archive/ci-evidence-48988351997.txt (133 lines)
 ```
 
 导出内容（离线可读，逐作业步骤结论 + 关键日志行）：
@@ -884,8 +884,8 @@ run 48988351997  head=9a6506a  event=push  branch=master  conclusion=success
 独立实现对拍        ALL PASS: 167/167 cases across 36 files；compared=119 mismatched=0
 ```
 
-另导出两份历史 run：`docs/ci-evidence-48981071890.txt`（head `fb33eb5`）、
-`docs/ci-evidence-48978468788.txt`（head `24f28ae`），三者结论一致。推送后的新 run 与
+另导出两份历史 run：`docs/archive/ci-evidence-48981071890.txt`（head `fb33eb5`）、
+`docs/archive/ci-evidence-48978468788.txt`（head `24f28ae`），三者结论一致。推送后的新 run 与
 README / `docs/ai-disclosure.md` 的现行引用见 15.4b。
 
 ### 15.4b 本轮推送后的 CI（新 run）
@@ -905,7 +905,7 @@ $ gh run view 48992196408 --log | Select-String 'Total tests'
 单元测试 / js       15:34:29Z  Total tests: 167, passed: 167, failed: 0.
 ```
 
-离线导出：`docs/ci-evidence-48992196408.txt`（133 行，含四作业每步结论、`ALL PASS: 167/167
+离线导出：`docs/archive/ci-evidence-48992196408.txt`（133 行，含四作业每步结论、`ALL PASS: 167/167
 cases across 36 files`、`compared=119 mismatched=0`）。
 
 ### 15.5 mooncakes 包页面（评审 5）
@@ -1010,7 +1010,7 @@ NOTICES / tools / 演示资源，`impl/`、`cmd/`、`facade.mbt` 与 tag 逐字�
 | 1（一-2 / 四-5） | 不通过 | 申报书场景②改为 wasm-gc 库/CLI 调用，逐字照抄 README.md:302-305，并修 `docs/acceptance.md:299` 旧措辞；申报书定稿入库为 `docs/proposal.md`（§16.2） | 本节 15.1；`docs/proposal.md:18,20-26`；`README.md:302-305` | **通过**（口径逐字一致，且已有 git 证据） |
 | 2（三-3） | 不通过（首版误判“通过”，复查改回） | 旁白重录（138→167）＋三处写死的 `138` 改为运行时 `TESTS`，重渲正式版；2026-12-15 再次重渲终端动画版并抽帧确认 167（§16.3） | 本节 15.2、15.2b、§16.3；`tools/demo/official.py:22,36,207,293`；`tools/demo/terminal_cast.py:23,37,282` | **通过**（两版画面均 167） |
 | 3（章程原文） | 待补 | 未取得原文；改为章节号定位并新增待补清单；2026-12-15 再次复测仍 302（§16.1） | 本节 15.3；`docs/charter-clauses.md` | **待补**（阻塞在赛事方提供正文） |
-| 4（二-5 CI） | 待补 | 导出 3 个 run 的离线证据并更新引用 | 本节 15.4；`docs/ci-evidence-*.txt` | 通过 |
+| 4（二-5 CI） | 待补 | 导出 3 个 run 的离线证据并更新引用 | 本节 15.4；`docs/archive/ci-evidence-*.txt` | 通过 |
 | 5（三-2 包页面） | 待补 | 给出可点开 URL、发布时间、checksum 与逐文件一致性 | 本节 15.5；`docs/evidence/mooncakes-evidence.txt` | 通过 |
 | 6（四-1 匿名访问） | 待补 | 无 token 抓页面与提交列表 | 本节 15.6；`docs/evidence/github-public-evidence.txt` | 通过 |
 | 7（三-4 Issues/PR） | 待补 | 如实记录未使用，列替代记录 | 本节 15.7 | 通过（方式为“无工单”，非伪造） |
@@ -1117,7 +1117,7 @@ $ gh run view 49516990487 --json status,conclusion,jobs
 completed success
 代码库自身门禁|success   单元测试 / wasm-gc|success   单元测试 / js|success   独立实现对拍|success
 $ python tools/oracle/export_ci_evidence.py --run 49516990487
-wrote docs/ci-evidence-49516990487.txt (133 lines)
+wrote docs/archive/ci-evidence-49516990487.txt (133 lines)
   内文：第 57 行 `Total tests: 167, passed: 167, failed: 0.`（wasm-gc 作业）
         第 127 行 `Total tests: 167, passed: 167, failed: 0.`（js 作业）
         第 90-110 行 `ALL PASS: 167/167 cases across 36 files` 等对拍结论
@@ -1228,7 +1228,7 @@ moon run --target wasm-gc cmd/main -- info/ls/cat tools/corpus/minimal.iso → �
 | 1-1 核心功能逐条实现＋演示 | 章程 5.1 阶段三 3（`docs/charter.md:110`）：“源代码结构清晰，能够完成声明的核心功能；” | `docs/proposal.md:29-31`（读/写/CLI 十子命令/UDF 1.02）；`README.md:7-21`；`docs/usage-examples.md`；本机实测 `moon run --target wasm-gc cmd/main -- info/ls/cat tools/corpus/minimal.iso` 正常输出；`examples/readme_demo`、`examples/roundtrip` exit=0 | 申报书声明的每一项核心功能都有可复现演示或测试 | 通过 |
 | 1-2 至少 3 个使用场景可重跑 | 章程 5.1 阶段一 4（`docs/charter.md:70`）：“4. 至少3个完整的预期使用场景；” | `docs/proposal.md:18` 列 ①–④ 四个场景；`docs/usage-examples.md` 与 `README.md:23-76` 的可运行示例；本机三组 CLI 实测（info/ls/cat）通过 | 场景有可运行代码/命令支撑，不只文字描述 | 通过 |
 | 1-3 交付范围与边界/未完成事项交代 | 章程 4.3 第 1 项“优秀”（`docs/charter.md:46`）：“……范围变化和未完成事项交代清楚……” | `docs/scope-this-round.md`；`README.md:319-347`“边界”；`docs/proposal.md:20-27`（浏览器 DOM、UDF 1.50+/2.00+ 明确不做）；`docs/ai-disclosure.md` | 仓库有明文的不做清单与未完成事项 | 通过 |
-| 1-4 示例可运行性 | 章程 5.1 阶段三 6（`docs/charter.md:113`）：“提供至少一个可运行示例或最小使用样例；” | `examples/readme_demo`（本机 `moon run --target wasm-gc examples/readme_demo`：“built=59392 bytes … read_file=7 bytes … validate: problems=0”，exit=0）；`examples/roundtrip`（“validate: directories=2 files=2 problems=0”，exit=0）；CI 作业“最小示例可运行（examples/roundtrip） -> success”（`docs/ci-evidence-49516990487.txt:82`） | 示例在干净环境可运行并给出预期输出 | 通过 |
+| 1-4 示例可运行性 | 章程 5.1 阶段三 6（`docs/charter.md:113`）：“提供至少一个可运行示例或最小使用样例；” | `examples/readme_demo`（本机 `moon run --target wasm-gc examples/readme_demo`：“built=59392 bytes … read_file=7 bytes … validate: problems=0”，exit=0）；`examples/roundtrip`（“validate: directories=2 files=2 problems=0”，exit=0）；CI 作业“最小示例可运行（examples/roundtrip） -> success”（`docs/archive/ci-evidence-49516990487.txt:82`） | 示例在干净环境可运行并给出预期输出 | 通过 |
 | 1-5 非空壳/非预设路径 | 章程 6.1 基础激励限制（`docs/charter.md:144`）：“- 项目无法运行、无法复现或与申报内容明显不符；” | 52 个 `.mbt`（`impl` 11 个非测试文件 4,433 行、`cmd/main/main.mbt` 665 行、`facade.mbt` 21 行、37 个 wbtest 3,269 行）；167 条单测逐条来自真实路径；提交历史 159 条、非根提交 0 条空提交（`git rev-list` 逐条核过） | 功能由真实实现支撑，非空壳或预设输出 | 通过 |
 
 **第二层：实现与验证（5 项）**
@@ -1239,7 +1239,7 @@ moon run --target wasm-gc cmd/main -- info/ls/cat tools/corpus/minimal.iso → �
 | 2-2 关键实现可理解 | 章程 4.3 第 2 项“良好”（`docs/charter.md:49`）：“方案合理，能解释关键选型、MoonBit 运用和实际解决的技术难点；移植项目能完整移植功能” | `README.md:209-293`“这份实现凭什么可信”；`docs/format-notes.md`；`docs/proposal.md:37`（规范级坑与取舍）；模块按 ECMA-119/167、SUSP、El Torito、UDF、写入器分文件 | 有关键选型说明与可读的模块划分 | 通过 |
 | 2-3 干净环境构建测试复现 | 章程 5.1 阶段三 4（`docs/charter.md:111`）：“4. 提供 README，说明项目目标、安装方式、使用方法和示例，并可复现；” | 本机 HEAD `021f5b4` 复跑：`moon fmt --check` exit=0、`moon check --target wasm-gc --deny-warn` exit=0、`moon test --target wasm-gc` 与 `--target js` 各 `Total tests: 167, passed: 167, failed: 0.`；CI run 49516990487 四作业 success；`README.md:23-76` 安装与最小示例 | 干净环境按 README 可复现构建与测试 | 通过 |
 | 2-4 测试覆盖核心功能路径 | 章程 5.1 阶段三 7（`docs/charter.md:114`）：“7. 提供完整测试，覆盖核心功能路径；” | 37 个 wbtest、167 条 `test "` 声明（与 `moon test` 167/167 对账）；`impl/e167_udf_wbtest.mbt` 等负例（metadata/virtual/sparable 被拒绝，退出码 1）；CI 对拍 `ALL PASS: 167/167 cases across 36 files` | 核心读/写/边界均有测试，负例显式失败 | 通过 |
-| 2-5 CI 覆盖检查/构建/测试 | 章程 5.1 阶段三 5（`docs/charter.md:112`）：“5. 使用持续集成工具并且覆盖检查、构建、测试流程；” | `.github/workflows/ci.yml` 四作业（代码库自身门禁 / 单元测试 wasm-gc / js / 独立实现对拍）；[run 49516990487](https://github.com/LL728/mooniso/actions/runs/49516990487)（head `021f5b4`）四作业 success；`docs/ci-evidence-49516990487.txt`（133 行，第 57/127 行两处 167/167，第 90-110 行对拍） | 检查（fmt/check）、构建、测试、对拍均有 CI 记录且最新绿色 | 通过 |
+| 2-5 CI 覆盖检查/构建/测试 | 章程 5.1 阶段三 5（`docs/charter.md:112`）：“5. 使用持续集成工具并且覆盖检查、构建、测试流程；” | `.github/workflows/ci.yml` 四作业（代码库自身门禁 / 单元测试 wasm-gc / js / 独立实现对拍）；[run 49516990487](https://github.com/LL728/mooniso/actions/runs/49516990487)（head `021f5b4`）四作业 success；`docs/archive/ci-evidence-49516990487.txt`（133 行，第 57/127 行两处 167/167，第 90-110 行对拍） | 检查（fmt/check）、构建、测试、对拍均有 CI 记录且最新绿色 | 通过 |
 
 **第三层：交付物与文档（5 项）**
 
@@ -1327,7 +1327,7 @@ completed success ｜ 代码库自身门禁 success ｜ 单元测试 / wasm-gc s
 
 **随后 10:18Z 的推送**：提交 `021f5b4`（闭环推送与 CI run 49466276592、更新申报书哈希与匿名证据快照）
 触发 [run 49516990487](https://github.com/LL728/mooniso/actions/runs/49516990487)，created 2026-12-15T10:18:02Z，
-updated 10:22:58Z，completed success，四作业均 success，离线导出 `docs/ci-evidence-49516990487.txt`（133 行）。
+updated 10:22:58Z，completed success，四作业均 success，离线导出 `docs/archive/ci-evidence-49516990487.txt`（133 行）。
 2-5 与 4-3 的“CI 四作业全绿”以该 run 为当前最新。
 
 **仍未闭环**：本节之后若再提交纯文档改动，会再产生一次 run；这些 run 只影响 docs，

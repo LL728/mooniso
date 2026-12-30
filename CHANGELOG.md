@@ -14,7 +14,7 @@
   （133 行：14 处 `ALL PASS`、两处 `Total tests: 167, passed: 167, failed: 0.`、
   `compared=119 mismatched=0`、UDF 三种分区映射被显式拒绝、步骤 23/24/25 内核挂载 success）；
   上一轮为 [51724474835](https://github.com/LL728/mooniso/actions/runs/51724474835)（head `c45a074`），
-  离线转录 `docs/ci-evidence-51724474835.txt`。两次 run 的 head 都只改文档与证据脚本。
+  离线转录 `docs/archive/ci-evidence-51724474835.txt`。两次 run 的 head 都只改文档与证据脚本。
 - `docs(oracle)`：本机安装 pycdlib 1.23.0 后，四条对拍脚本在 js / wasm-gc 双后端各跑一轮全部
   通过，原始输出落盘 `docs/evidence/local-oracle-2026-12-25.txt`（8 个 `ALL PASS`、16 个 `exit=0`）。
 - `tools(oracle)`：新增 `code_stats.py`（按 git ref 统计总行 / 非空行 / 测试声明数）、
@@ -66,7 +66,7 @@
 - `ci(run)`：整改提交 `856cc77` 推送成功（此前多轮 `github.com:443` 超时/重置，`api.github.com`
   正常，属网络可达性问题；详见 `docs/acceptance-2026-12-12.md` §16.11）。该提交的
   [run 49466276592](https://github.com/LL728/mooniso/actions/runs/49466276592) 四作业 success，
-  导出 `docs/ci-evidence-49466276592.txt`（133 行，两处 `Total tests: 167, passed: 167, failed: 0.`）。
+  导出 `docs/archive/ci-evidence-49466276592.txt`（133 行，两处 `Total tests: 167, passed: 167, failed: 0.`）。
 - `docs(proposal)`：两份申报书同步把 CI run 引用改为 `49466276592`（head `856cc77`）、累计提交
   口径实测改为 158，哈希更新为仓库副本 `61B58847…EDDF404` / 仓库外提交版 `48B8B4D0…7AA0FA`。
 - `docs(demo)`：`docs/demo/README.md:112` 的提交号占位符 `<TREENEW>` 回填为 `856cc77`。
@@ -87,7 +87,7 @@
 - `docs(evidence)`：重采匿名访问证据（157 提交、最早 `9366e51` 2026-11-06、21 个日期；该快照随后在
   推送成功后被 158 提交的快照替代）；
   补导出 [run 49323272864](https://github.com/LL728/mooniso/actions/runs/49323272864) 的
-  `docs/ci-evidence-49323272864.txt`（head `9ddf65c`，四作业 success）（评审 4、6）。
+  `docs/archive/ci-evidence-49323272864.txt`（head `9ddf65c`，四作业 success）（评审 4、6）。
 - `docs(mooncakes)`：更正包页面链接——`mooncakes.io/LL728/mooniso` 是 SPA 404 壳页，可点开的是
   `mooncakes.io/docs/LL728/mooniso`；注册表 `created_at` 与 checksum 与本地 zip 一致（评审 5）。
 - `docs(charter)`：章程正文 2026-12-15 第三次复测仍 302 跳登录，维持“章节号定位、原文待补”，
@@ -113,14 +113,14 @@
   `docs/demo/mooniso-demo-official.mp4`（1920×1080、62.37s、1,225,707 B）；抽帧复核 t=55s 正文与
   t=61s 结尾页均为 167（评审 2 复查）。整改提交 `6b1cf08` 的
   [run 49322099070](https://github.com/LL728/mooniso/actions/runs/49322099070) 四个作业全 success，
-  导出为 `docs/ci-evidence-49322099070.txt`。
+  导出为 `docs/archive/ci-evidence-49322099070.txt`。
 - `docs(charter)`：新增 `docs/charter-clauses.md`，把 4.3、5.1 阶段二/阶段三、七、九改为
   “章节号定位、原文待补”，删除 §13.1 里对章程条款的逐字复述（评审 3）。
 - `tools(oracle)`：新增 `export_ci_evidence.py`、`export_public_evidence.py`、
   `export_registry_evidence.py`，把 CI run、匿名可访问性/Issues/PR、mooncakes 包元数据导出为
-  离线可读文本 `docs/ci-evidence-*.txt` 与 `docs/evidence/*.txt`（评审 4、5、6、7）。推送后
+  离线可读文本 `docs/ci-evidence-*.txt`、`docs/archive/ci-evidence-*.txt` 与 `docs/evidence/*.txt`（评审 4、5、6、7）。推送后
   `be44bc4` 的 [run 48992196408](https://github.com/LL728/mooniso/actions/runs/48992196408)
-  四作业全 success，导出为 `docs/ci-evidence-48992196408.txt`。
+  四作业全 success，导出为 `docs/archive/ci-evidence-48992196408.txt`。
 - `docs(notices)`：四个第三方组件补齐“名称 + 上游链接 + SPDX + 参考范围”四要素表，并把包内
   条目数从 115（0.7.13）更新为 117（0.7.14）（评审 9）。
 - `chore(gitignore)`：把 `out/`（`tools/demo/official.py` 的工作目录）加入忽略，避免演示渲染

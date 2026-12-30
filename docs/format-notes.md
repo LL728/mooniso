@@ -92,3 +92,10 @@ git -c http.curloptResolve=github.com:443:140.82.121.4 push origin master
 该故障是间歇性的，不是永久封禁：2026-12-08 复测时 `20.6.7.17:443` 与 `57.155.223.240:443`
 都变成可达、`curl -I https://github.com` 也 exit 0。所以一次 push 失败不要归因为「网络全断」
 而放弃，先按上面三步判断，能 `ls-remote` 就继续用单次绕过推送。
+
+## 发版过滤：.moonignore 只对后续发版生效
+
+仓库新增 `.moonignore` 排除 `docs/demo/`、`tools/corpus/*.iso`、`docs/ci-evidence-*.txt`。
+**已发布 0.7.14 仍含这些文件，此设置只对后续发版生效**；本轮不修改 `moon.mod` 版本号、
+不重新发布 mooncakes，因此 0.7.14 包内容保持不变。历史 CI 证据已归档到 `docs/archive/`，
+`docs/` 根只保留仍被只读申报书引用的 `docs/ci-evidence-51739621348.txt`。

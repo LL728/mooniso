@@ -156,7 +156,7 @@ ALL PASS
 新建 `THIRD_PARTY_NOTICES.md`，逐条记录 pycdlib（LGPL-2.1，测试期 oracle，不随包分发、不链接、不改源码）、Linux kernel isofs（GPL-2.0，仅 CI 挂载）、libarchive（BSD-2-Clause，仅手工观察）、Windows CDFS（专有，仅手工观察）。`README.md` 的「来源与许可」段末已加：
 
 ```text
-第三方组件清单与许可：见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+第三方组件清单与许可：见 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)。
 ```
 
 `moon.mod` 的 `license` 字段保持 `Apache-2.0` 未动；当前已发布 0.7.10 包内仍只有 `LICENSE`，本文为仓库侧新增、下次发布随包进入。
@@ -459,3 +459,38 @@ LL728/mooniso@0.7.10 (256 downloads)
 - 范围：仅 README.md / ci.yml / docs 改动；`moon.mod` 版本仍 `0.7.14`，`impl/`、`cmd/`、
   `facade.mbt` 与 tag v0.7.14 逐字节一致；mooncakes 未重新发布，`moon view LL728/mooniso`
   仍 `Latest: 0.7.14`。
+
+### 判定执行方式
+
+- 验收以 push 触发的 GitHub Actions run 为准，四作业必须全部 `success`：`代码库自身门禁`、`单元测试 / wasm-gc`、`单元测试 / js`、`独立实现对拍`；工具链下限由 `spec-gate` 的「工具链版本门禁（moonc >= 1.0.0-rc3，留证并校验）」步骤强制。
+- run [52729601759](https://github.com/LL728/mooniso/actions/runs/52729601759)（head `18cb49de`，2026-12-30）四作业结论：`代码库自身门禁` success、`单元测试 / wasm-gc` success、`单元测试 / js` success、`独立实现对拍` success。
+- 两测试作业原始日志行：`Total tests: 167, passed: 167, failed: 0.`（离线导出 `docs/archive/ci-evidence-52729601759.txt` 第 90、107 行；复核 `gh run view 52729601759`）。
+
+## 验收判据台账、run ID 与离线证据索引（2026-12-30 自 README 迁入）
+
+### 发布点与 run 台账
+
+- 当前发布点 `0.7.14` / `63739ae`；发布点之后 master 只追加文档、验收记录与测试工具，`impl/`、`cmd/`、`facade.mbt` 与 tag 逐字节一致（`git diff --stat 'v0.7.14^{}' HEAD -- impl/ cmd/ facade.mbt` 为空）。
+- 整改提交 `be44bc4` 的 [run 48992196408](https://github.com/LL728/mooniso/actions/runs/48992196408) 四个作业全部 success，`单元测试 / wasm-gc` 与 `单元测试 / js` 各有 `Total tests: 167, passed: 167, failed: 0.`；该提交之后每个文档提交各自触发新 run，历史列表见仓库 Actions 页。
+- run [52729601759](https://github.com/LL728/mooniso/actions/runs/52729601759)（head `18cb49de`，2026-12-30）四作业 success，两测试作业各 `Total tests: 167, passed: 167, failed: 0.`（见 A40 判定执行方式与离线证据）。
+- 0.7.8 发布提交 `d8f7dd9` 的 [run 47512595450](https://github.com/LL728/mooniso/actions/runs/47512595450) 三个作业全部 success，两个测试作业各为 `138/138`（历史值）。
+
+### 离线证据
+
+**拿不到 GitHub 时看离线证据**（均由仓库脚本导出，内容为当次原始输出）：
+
+- CI：[docs/ci-evidence-51739621348.txt](ci-evidence-51739621348.txt)（head `7edd551`，2026-12-25 历史绿色 run 快照（离线证据），最新 HEAD 的 CI 状态以 GitHub Actions 页为准，四作业 success、两测试作业各 `Total tests: 167, passed: 167, failed: 0.`、内核挂载 23/24/25 全 success；该提交只改文档与证据脚本，`git diff 649e799 HEAD -- impl cmd examples facade.mbt` 为空）、
+  [docs/archive/ci-evidence-52729601759.txt](archive/ci-evidence-52729601759.txt)（head `18cb49de`，2026-12-30 本轮导出，四作业 success，第 90/107 行两处 `167/167`）、
+  [docs/archive/ci-evidence-51724474835.txt](archive/ci-evidence-51724474835.txt)（head `c45a074`）、
+  [docs/archive/ci-evidence-49516990487.txt](archive/ci-evidence-49516990487.txt)（head `021f5b4`，2026-12-15 绿色 run）、
+  [docs/archive/ci-evidence-49466276592.txt](archive/ci-evidence-49466276592.txt)（head `856cc77`，上一轮）、
+  [docs/archive/ci-evidence-49323272864.txt](archive/ci-evidence-49323272864.txt)（head `9ddf65c`）、
+  [docs/archive/ci-evidence-49322099070.txt](archive/ci-evidence-49322099070.txt)（head `6b1cf08`）、
+  [docs/archive/ci-evidence-48995331362.txt](archive/ci-evidence-48995331362.txt)（head `707659b`）、
+  [docs/archive/ci-evidence-48992196408.txt](archive/ci-evidence-48992196408.txt)（head `be44bc4`）、
+  [docs/archive/ci-evidence-48988351997.txt](archive/ci-evidence-48988351997.txt)（head `9a6506a`）、
+  [docs/archive/ci-evidence-48981071890.txt](archive/ci-evidence-48981071890.txt)、
+  [docs/archive/ci-evidence-48978468788.txt](archive/ci-evidence-48978468788.txt)；每份含四作业步骤结论 + 关键日志行；重跑：`python tools/oracle/export_ci_evidence.py --run <runid>`。
+- mooncakes：包页面 `https://mooncakes.io/docs/LL728/mooniso`（200，title 为 `LL728/mooniso - mooncakes.io`；注意 `https://mooncakes.io/LL728/mooniso` 是 SPA 的 "Page not found" 壳页，不可当证据）。[docs/evidence/mooncakes-evidence.txt](evidence/mooncakes-evidence.txt) 记录页面可达性、注册表 `created_at`/`checksum`、本地 zip SHA256 与 checksum 相等、`same=117 mismatched=0`（2026-12-30 重导出）；重跑：`python tools/oracle/export_registry_evidence.py --version 0.7.14`。包页 README 为 0.7.13 时期快照，口径见 [docs/registry-snapshot.md](registry-snapshot.md)。
+- 匿名可访问性与工程记录：[docs/evidence/github-public-evidence-2026-12-25.txt](evidence/github-public-evidence-2026-12-25.txt)（2026-12-25 无凭据请求 GitHub API 的原始结果：`private=false`、最新提交 `c45a074`、提交分页末页 161、Issues 0、PRs 0、最近 5 次 run 与 tag 列表；[docs/evidence/github-public-evidence.txt](evidence/github-public-evidence.txt) 是 2026-12-17 的历史快照）；重跑：`python tools/oracle/anonymous_access_probe.py`。
+- 申报书定稿：[docs/proposal.md](proposal.md)（仓库内脱敏副本；仓库外提交版保留参赛者身份字段，两者差异仅在身份与口径字段，SHA256 与逐行核对记录在验收文档 §16.2）。申报书与 `docs/proposal.md` 中的提交数（161 / 159）均为 2026-12-25 前后的数据快照，当前提交数以 `git rev-list --count HEAD` 为准。

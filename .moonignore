@@ -1,0 +1,5 @@
+# 仅对后续发版生效：已发布 0.7.14 包内仍含这些文件。
+# 排除：演示资源、语料 ISO、根目录 CI 离线证据。
+docs/demo/
+tools/corpus/*.iso
+docs/ci-evidence-*.txt
