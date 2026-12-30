@@ -99,3 +99,21 @@ git -c http.curloptResolve=github.com:443:140.82.121.4 push origin master
 **已发布 0.7.14 仍含这些文件，此设置只对后续发版生效**；本轮不修改 `moon.mod` 版本号、
 不重新发布 mooncakes，因此 0.7.14 包内容保持不变。历史 CI 证据已归档到 `docs/archive/`，
 `docs/` 根只保留仍被只读申报书引用的 `docs/ci-evidence-51739621348.txt`。
+
+**排除带来的引用问题与处理（2026-12-30）**：`moon package --list` 实测排除生效（`docs/demo/`、
+`tools/corpus/*.iso`、根 `docs/ci-evidence-*.txt` 命中 0，打包体积 0.31 MB，含本轮新增的 133 行证据导出文件）。但这会让 README 里
+指向被排除资源的 5 处相对链接与 2 条 `tools/corpus/*.iso` 命令在包内失效。处理：README「示例」
+段的演示与运行记录改为 GitHub 绝对 URL（包内可点开）；「使用方法」段在命令块后注明语料已排除、
+可用包内 `python tools/fixtures/build_corpus.py` 重建。其余 docs 的内文引用保留相对路径——它们描述
+仓库内操作，不承担包页入口职责；包页入口只认 README。
+
+实测（2026-12-30，解压 `_build/publish/LL728-mooniso-0.7.14.zip`，0.31 MB）：包内无 `docs/demo/`、
+`tools/corpus/` 下无 `.iso`；在解压目录执行 `python tools/fixtures/build_corpus.py` 重建出
+`minimal.iso`（49,152 B）与 `files.iso`（53,248 B），随后
+`moon run --target wasm-gc cmd/main -- info tools/corpus/minimal.iso` 输出
+`volume_id=MOONISO_TEST / block_size=2048 / volume_space_size=24 / root_extent=20 / root_size=2048`，
+即包内自足、README 的新说明可照做。
+
+**行尾（2026-12-30）**：`docs/acceptance.md` 的 blob 一直是 CRLF，与其余 17 个 md（blob 为 LF）不一致，
+导致该文件任何新增行都会被 `git diff --check` 判成尾随空白。本轮把它统一为 LF；该提交里
+`docs/acceptance.md` 的整文件变化仅行尾，语义改动为 +4/-2 行（`git diff --cached --ignore-cr-at-eol` 可复核）。

@@ -463,8 +463,9 @@ LL728/mooniso@0.7.10 (256 downloads)
 ### 判定执行方式
 
 - 验收以 push 触发的 GitHub Actions run 为准，四作业必须全部 `success`：`代码库自身门禁`、`单元测试 / wasm-gc`、`单元测试 / js`、`独立实现对拍`；工具链下限由 `spec-gate` 的「工具链版本门禁（moonc >= 1.0.0-rc3，留证并校验）」步骤强制。
-- run [52729601759](https://github.com/LL728/mooniso/actions/runs/52729601759)（head `18cb49de`，2026-12-30）四作业结论：`代码库自身门禁` success、`单元测试 / wasm-gc` success、`单元测试 / js` success、`独立实现对拍` success。
-- 两测试作业原始日志行：`Total tests: 167, passed: 167, failed: 0.`（离线导出 `docs/archive/ci-evidence-52729601759.txt` 第 90、107 行；复核 `gh run view 52729601759`）。
+- 最近的证据窗口：run [52772544889](https://github.com/LL728/mooniso/actions/runs/52772544889)（head `5c71cc6`，2026-12-30）四作业 success；离线导出 [docs/archive/ci-evidence-52772544889.txt](archive/ci-evidence-52772544889.txt)（L90、L127 两处 `Total tests: 167, passed: 167, failed: 0.`）。
+- 上一个窗口：run [52729601759](https://github.com/LL728/mooniso/actions/runs/52729601759)（head `18cb49de`）同样四作业 success，离线导出 `docs/archive/ci-evidence-52729601759.txt`（第 90、107 行同为 `167/167`）。
+- 文中 run 号是导出时点的快照，不再用于代表 HEAD：文档提交会不断触发新 run，HEAD 的 CI 状态按 Actions 页面最新一次 run 判定；提交数同理以 `git rev-list --count HEAD` 现场输出为准（2026-12-30 实测 170）。
 
 ## 验收判据台账、run ID 与离线证据索引（2026-12-30 自 README 迁入）
 
@@ -480,6 +481,7 @@ LL728/mooniso@0.7.10 (256 downloads)
 **拿不到 GitHub 时看离线证据**（均由仓库脚本导出，内容为当次原始输出）：
 
 - CI：[docs/ci-evidence-51739621348.txt](ci-evidence-51739621348.txt)（head `7edd551`，2026-12-25 历史绿色 run 快照（离线证据），最新 HEAD 的 CI 状态以 GitHub Actions 页为准，四作业 success、两测试作业各 `Total tests: 167, passed: 167, failed: 0.`、内核挂载 23/24/25 全 success；该提交只改文档与证据脚本，`git diff 649e799 HEAD -- impl cmd examples facade.mbt` 为空）、
+  [docs/archive/ci-evidence-52772544889.txt](archive/ci-evidence-52772544889.txt)（head `5c71cc6`，2026-12-30 导出，四作业 success，L90/L127 两处 `167/167`）、
   [docs/archive/ci-evidence-52729601759.txt](archive/ci-evidence-52729601759.txt)（head `18cb49de`，2026-12-30 本轮导出，四作业 success，第 90/107 行两处 `167/167`）、
   [docs/archive/ci-evidence-51724474835.txt](archive/ci-evidence-51724474835.txt)（head `c45a074`）、
   [docs/archive/ci-evidence-49516990487.txt](archive/ci-evidence-49516990487.txt)（head `021f5b4`，2026-12-15 绿色 run）、

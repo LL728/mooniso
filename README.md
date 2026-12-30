@@ -99,6 +99,8 @@ moon run --target wasm-gc cmd/main -- verify tools/corpus/minimal.iso
 moon run --target wasm-gc cmd/main -- create out.iso examples/release_demo/src --boot /boot.bin --efi /efi.img --rr 112 --level 2
 ```
 
+`tools/corpus/*.iso` 已由 `.moonignore` 从发布包排除（发布包约 0.31 MB，已发布 0.7.14 仍含这些文件）；在发布包内跑前两条命令前，先执行 `python tools/fixtures/build_corpus.py` 按规范重建语料，脚本与 `tools/expected/` 均在包内。
+
 `moon run cmd/main -- --help` 打印全部子命令与参数形态；错误行末尾带规范编号（如 `[E119-TRUNCATED]`、`[PATH-NOT-FOUND]`）。`extract` 不创建父目录，整树导出用 `extract-all`。完整十命令真实输出与 `create` 发布物示例见 [docs/usage-examples.md](docs/usage-examples.md)。
 
 大映像读取走 `@mooniso.ImageSource::new(total, fn(offset, length) { ... })` + `@mooniso.UdfImage::open_with_source(source)`，只取请求区间；接口与边界见 [impl/source.mbt](impl/source.mbt)。
@@ -110,10 +112,12 @@ moon run --target js examples/roundtrip          # 造映像 → 读回 → 列�
 moon run --target wasm-gc examples/readme_demo   # README 最小示例的可编译等价版本
 ```
 
-- 演示：[正式版视频](docs/demo/mooniso-demo-official.mp4)、[终端动画版](docs/demo/mooniso-demo.mp4)、[poster](docs/demo/poster.png)
-- wasm-gc 后端 CLI 运行记录：[docs/demo/wasm-gc-cli.txt](docs/demo/wasm-gc-cli.txt)（同内容渲染图 [wasm-gc-cli.png](docs/demo/wasm-gc-cli.png)）；Web 场景指 wasm-gc 目标下的库/CLI 调用，不含浏览器 DOM 内运行。
+`docs/demo/` 与 `tools/corpus/*.iso` 已由 `.moonignore` 从发布包排除（已发布 0.7.14 仍含），因此下列演示与运行记录用 GitHub 绝对链接，包内与仓库内均可点开：
+
+- 演示：[正式版视频](https://github.com/LL728/mooniso/blob/master/docs/demo/mooniso-demo-official.mp4)、[终端动画版](https://github.com/LL728/mooniso/blob/master/docs/demo/mooniso-demo.mp4)、[poster](https://github.com/LL728/mooniso/blob/master/docs/demo/poster.png)
+- wasm-gc 后端 CLI 运行记录：[wasm-gc-cli.txt](https://github.com/LL728/mooniso/blob/master/docs/demo/wasm-gc-cli.txt)（同内容渲染图 [wasm-gc-cli.png](https://github.com/LL728/mooniso/blob/master/docs/demo/wasm-gc-cli.png)）；Web 场景指 wasm-gc 目标下的库/CLI 调用，不含浏览器 DOM 内运行。
 - `create` 发布物示例（BIOS + UEFI 双启动、真实输出、大小与 SHA256）：[docs/usage-examples.md](docs/usage-examples.md)
-- 素材、录制工具与第三方状态：[docs/demo/README.md](docs/demo/README.md)
+- 素材、录制工具与第三方状态：[docs/demo/README.md](https://github.com/LL728/mooniso/blob/master/docs/demo/README.md)
 
 ## 复现
 
@@ -140,6 +144,7 @@ python tools/oracle/pycdlib_read.py
 本项目采用直接提交 master + CHANGELOG 记账，不使用 feature 分支与 PR；Issues 与 Pull Requests 为 0 是记录方式的结果，问题单与逐项证据落在 [docs/acceptance.md](docs/acceptance.md) 与 [CHANGELOG.md](CHANGELOG.md)。
 
 - 口径说明：平台提交的申报书为 v1.0 基线（0.7.8 / 101 提交 / 138 单测）；当前验收基线为 0.7.14 / 167 单测 / 提交数以 `git rev-list --count HEAD` 为准，验收以 12-31 23:59 仓库快照为准，本轮不改申报书（仓库内只读副本见 [docs/proposal.md](docs/proposal.md)）。
+- 最近一次全绿 run：[52772544889](https://github.com/LL728/mooniso/actions/runs/52772544889)（2026-12-30，head `5c71cc6`，四作业 success）。文档提交会不断产生新 run，HEAD 的 CI 状态以 Actions 页面最新一次 run 为准，不按文中 run 号判断。
 - 提交历史：https://github.com/LL728/mooniso/commits/master
 - 可复现交付索引与范围说明：[docs/delivery-index.md](docs/delivery-index.md)、[docs/scope-this-round.md](docs/scope-this-round.md)
 - AI 辅助范围与人工复核：[docs/ai-disclosure.md](docs/ai-disclosure.md)；赛事章程：[docs/charter.md](docs/charter.md)、[docs/charter-clauses.md](docs/charter-clauses.md)

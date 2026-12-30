@@ -9,3 +9,5 @@ mooncakes 包页（https://mooncakes.io/docs/LL728/mooniso）展示的 README �
 - `.github/workflows/ci.yml`（简称 `ci.yml`）：四作业 CI 门禁与 `spec-gate` 工具链版本门禁。
 
 证据：`docs/evidence/mooncakes-evidence.txt`（2026-12-30 用 `python tools/oracle/export_registry_evidence.py --version 0.7.14` 重导出；注册表 `latest_version = 0.7.14`，本地 zip SHA256 与注册表 checksum 一致，包内 117 个条目与 tag `v0.7.14` 逐文件一致：`same=117 mismatched=0`）。
+
+包内链接口径：`docs/demo/` 与 `tools/corpus/*.iso` 已被 `.moonignore` 排除（仅对后续发版生效），因此 README 中指向演示与运行记录的五处链接改用 GitHub 绝对 URL，包内点开即达；语料 ISO 改为用包内 `python tools/fixtures/build_corpus.py` 重建。
