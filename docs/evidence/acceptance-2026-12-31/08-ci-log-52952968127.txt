@@ -1,0 +1,1081 @@
+单元测试 / js	UNKNOWN STEP	﻿2026-12-31T11:03:45.6905385Z Current runner version: '2.338.2'
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:45.6924204Z ##[group]Runner Image Provisioner
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:45.6924789Z Hosted Compute Agent
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:45.6925131Z Version: 20261207.648
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:45.6925486Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:45.6925949Z Build Date: 2026-12-07T12:11:09Z
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:45.6926349Z Worker ID: {1d104d00-d0c9-49f5-bf3a-9c1328bd62a8}
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:45.6926810Z Region: centralus
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:45.6927152Z Cloud: Azure
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:45.6927468Z ##[endgroup]
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:45.6928486Z ##[group]Operating System
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:45.6928867Z Ubuntu
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:45.6929207Z 26.04.1
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:45.6929516Z LTS
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:45.6929944Z ##[endgroup]
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:45.6930307Z ##[group]Runner Image
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:45.6930686Z Image: ubuntu-26.04
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:45.6931013Z Version: 20261214.36.1
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:45.6931810Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:45.6932943Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:45.6933513Z ##[endgroup]
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:45.6934208Z ##[group]GITHUB_TOKEN Permissions
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:45.6935541Z Contents: read
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:45.6935868Z Metadata: read
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:45.6936250Z ##[endgroup]
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:45.6937726Z Secret source: Actions
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:45.6938281Z Cache mode: write
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:45.6938738Z Prepare workflow directory
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:45.7168098Z Prepare all required actions
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:45.7214751Z Getting action download info
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.0261347Z Download action repository 'actions/checkout@v5' (SHA:fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09)
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.1740488Z Download action repository 'actions/setup-node@v5' (SHA:a0853c24544627f65ddf259abe73b1d18a591444)
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.3861509Z Complete job name: 单元测试 / js
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.4371069Z ##[group]Run actions/checkout@v5
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.4371528Z with:
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.4371776Z   repository: LL728/mooniso
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.4373863Z   token: ***
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.4374103Z   ssh-strict: true
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.4374349Z   ssh-user: git
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.4374600Z   persist-credentials: true
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.4374872Z   clean: true
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.4375123Z   sparse-checkout-cone-mode: true
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.4375418Z   fetch-depth: 1
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.4375663Z   fetch-tags: false
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.4375913Z   show-progress: true
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.4376169Z   lfs: false
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.4376403Z   submodules: false
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.4376659Z   set-safe-directory: true
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.4376943Z   allow-unsafe-pr-checkout: false
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.4377300Z ##[endgroup]
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.5082468Z Syncing repository: LL728/mooniso
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.5083776Z ##[group]Getting Git version info
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.5084215Z Working directory is '/home/runner/work/mooniso/mooniso'
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.5084772Z [command]/usr/bin/git version
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.5111857Z git version 2.56.1
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.5125257Z ##[endgroup]
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.5137136Z Temporarily overriding HOME='/home/runner/work/_temp/4fd8c826-c619-4731-832f-00633094f5f6' before making global git config changes
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.5138490Z Adding repository directory to the temporary git global config as a safe directory
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.5141778Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/mooniso/mooniso
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.5209217Z Deleting the contents of '/home/runner/work/mooniso/mooniso'
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.5212931Z ##[group]Initializing the repository
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.5216557Z [command]/usr/bin/git init /home/runner/work/mooniso/mooniso
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.5354907Z hint: Using 'master' as the name for the initial branch. This default branch name
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.5356142Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.5357245Z hint: to use in all of your new repositories, which will suppress this warning,
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.5358372Z hint: call:
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.5359326Z hint:
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.5360071Z hint: 	git config --global init.defaultBranch <name>
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.5360769Z hint:
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.5361423Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.5362371Z hint: 'development'. The just-created branch can be renamed via this command:
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.5363150Z hint:
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.5363638Z hint: 	git branch -m <name>
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.5364173Z hint:
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.5364856Z hint: Disable this message with "git config set advice.defaultBranchName false"
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.5366308Z Initialized empty Git repository in /home/runner/work/mooniso/mooniso/.git/
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.5376254Z [command]/usr/bin/git remote add origin https://github.com/LL728/mooniso
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.5431556Z ##[endgroup]
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.5432323Z ##[group]Disabling automatic garbage collection
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.5435492Z [command]/usr/bin/git config --local gc.auto 0
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.5480315Z ##[endgroup]
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.5481082Z ##[group]Setting up auth
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.5481556Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.5515781Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.5922385Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.5950771Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.6184051Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.6215810Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.6450228Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.6487175Z ##[endgroup]
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.6488072Z ##[group]Fetching the repository
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:46.6494948Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +003fbfb26f14b5bd3a356489caa1d4790116724c:refs/remotes/origin/master
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:47.1751907Z From https://github.com/LL728/mooniso
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:47.1753503Z  * [new ref]         003fbfb26f14b5bd3a356489caa1d4790116724c -> origin/master
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:47.1759429Z ##[endgroup]
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:47.1760006Z ##[group]Determining the checkout info
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:47.1760488Z ##[endgroup]
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:47.1763223Z [command]/usr/bin/git sparse-checkout disable
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:47.1813980Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:47.1844017Z ##[group]Checking out the ref
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:47.1848059Z [command]/usr/bin/git checkout --progress --force -B master refs/remotes/origin/master
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:47.2055889Z Reset branch 'master'
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:47.2058162Z branch 'master' set up to track 'origin/master'.
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:47.2065114Z ##[endgroup]
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:47.2188291Z [command]/usr/bin/git log -1 --format=%H
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:47.2189095Z 003fbfb26f14b5bd3a356489caa1d4790116724c
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:47.2384051Z ##[group]Run actions/setup-node@v5
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:47.2384408Z with:
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:47.2384674Z   node-version: 24
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:47.2384945Z   always-auth: false
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:47.2385221Z   check-latest: false
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:47.2387474Z   token: ***
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:47.2387742Z   package-manager-cache: true
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:47.2388052Z ##[endgroup]
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:47.3421685Z Found in cache @ /opt/hostedtoolcache/node/24.24.0/x64
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:47.3424875Z (node:2092) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:47.3426178Z (Use `node --trace-deprecation ...` to show where the warning was created)
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:47.3427364Z ##[group]Environment details
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:49.9861135Z node: v24.24.0
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:49.9861615Z npm: 11.21.3
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:49.9861832Z yarn: 1.22.22
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:49.9862970Z ##[endgroup]
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:50.0352212Z ##[group]Run curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:50.0352703Z ^[[36;1mcurl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash^[[0m
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:50.0352976Z ^[[36;1mecho "$HOME/.moon/bin" >> "$GITHUB_PATH"^[[0m
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:50.0393559Z shell: /usr/bin/bash -e {0}
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:50.0393775Z ##[endgroup]
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:50.6287340Z Downloading moonbit ...
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:50.7336285Z 
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:50.8339002Z                                                                            0.7%
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:50.9329667Z ########################                                                  33.5%
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:51.0008846Z ###################################################                       71.5%
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:51.0009278Z ######################################################################## 100.0%
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:52.0160523Z Downloading core ...
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:52.1210063Z 
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:52.1487938Z #############                                                             18.9%
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:52.1488586Z ######################################################################## 100.0%
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:52.2203360Z Bundling core ...
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:59.4373105Z Finished. moon: ran 781 tasks, now up to date
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:59.4686854Z moonbit was installed successfully to ~/.moon 
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:59.4687784Z To verify the downloaded binaries, check https://www.moonbitlang.com/download#verifying-binaries for instructions.
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:59.4688473Z To know how to add shell completions, run 'moon shell-completion --help'
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:59.4743132Z Added "~/.moon/bin" to $PATH in "~/.bashrc" 
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:59.4743568Z To get started, run: 
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:59.4743790Z   source ~/.bashrc 
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:59.4743982Z   moon help 
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:59.4780634Z ##[group]Run moon version --all
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:59.4780862Z ^[[36;1mmoon version --all^[[0m
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:59.4814963Z shell: /usr/bin/bash -e {0}
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:59.4815127Z ##[endgroup]
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:59.4968395Z moon 0.1.20261218 (6ec65ea 2026-12-18) ~/.moon/bin/moon
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:59.4968821Z moonc v1.0.0-rc3+59b6157b9 (2026-12-22) ~/.moon/bin/moonc
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:59.4969095Z moonrun 0.1.20261218 (6ec65ea 2026-12-18) ~/.moon/bin/moonrun
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:59.5001135Z ##[group]Run moon update
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:59.5001335Z ^[[36;1mmoon update^[[0m
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:59.5035208Z shell: /usr/bin/bash -e {0}
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:03:59.5035375Z ##[endgroup]
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:04:01.0181644Z Registry index cloned successfully
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:04:01.4937507Z Symbols updated successfully
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:04:01.4975932Z ##[group]Run moon test --target js
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:04:01.4976137Z ^[[36;1mmoon test --target js^[[0m
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:04:01.5008042Z shell: /usr/bin/bash -e {0}
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:04:01.5008197Z ##[endgroup]
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:04:01.5123495Z Downloading moonbitlang/x@0.5.7
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:04:02.9707321Z host_bytes=41046
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:04:03.0671406Z Total tests: 167, passed: 167, failed: 0.
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:04:03.0773077Z Post job cleanup.
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:04:03.1734587Z (node:3904) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:04:03.1735137Z (Use `node --trace-deprecation ...` to show where the warning was created)
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:04:03.1970156Z Post job cleanup.
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:04:03.2659470Z [command]/usr/bin/git version
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:04:03.2691511Z git version 2.56.1
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:04:03.2725602Z Temporarily overriding HOME='/home/runner/work/_temp/fea0dfdf-0e88-475c-a9f6-3adfa3f2d2a4' before making global git config changes
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:04:03.2726978Z Adding repository directory to the temporary git global config as a safe directory
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:04:03.2731263Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/mooniso/mooniso
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:04:03.2776677Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:04:03.2816429Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:04:03.3132092Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:04:03.3163339Z http.https://github.com/.extraheader
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:04:03.3176913Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:04:03.3217500Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:04:03.3512480Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:04:03.3547754Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+单元测试 / js	UNKNOWN STEP	2026-12-31T11:04:03.3945263Z Cleaning up orphan processes
+独立实现对拍	Set up job	﻿2026-12-31T11:04:02.5915856Z Current runner version: '2.338.2'
+独立实现对拍	Set up job	2026-12-31T11:04:02.5933427Z ##[group]Runner Image Provisioner
+独立实现对拍	Set up job	2026-12-31T11:04:02.5934216Z Hosted Compute Agent
+独立实现对拍	Set up job	2026-12-31T11:04:02.5934624Z Version: 20261207.648
+独立实现对拍	Set up job	2026-12-31T11:04:02.5935240Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+独立实现对拍	Set up job	2026-12-31T11:04:02.5935769Z Build Date: 2026-12-07T12:11:09Z
+独立实现对拍	Set up job	2026-12-31T11:04:02.5936541Z Worker ID: {7a6a703d-fcef-4539-b917-54527038a564}
+独立实现对拍	Set up job	2026-12-31T11:04:02.5937082Z Region: us-west-2
+独立实现对拍	Set up job	2026-12-31T11:04:02.5937471Z Cloud: AWS
+独立实现对拍	Set up job	2026-12-31T11:04:02.5937844Z ##[endgroup]
+独立实现对拍	Set up job	2026-12-31T11:04:02.5938856Z ##[group]Operating System
+独立实现对拍	Set up job	2026-12-31T11:04:02.5939288Z Ubuntu
+独立实现对拍	Set up job	2026-12-31T11:04:02.5939693Z 26.04.1
+独立实现对拍	Set up job	2026-12-31T11:04:02.5940053Z LTS
+独立实现对拍	Set up job	2026-12-31T11:04:02.5940419Z ##[endgroup]
+独立实现对拍	Set up job	2026-12-31T11:04:02.5940825Z ##[group]Runner Image
+独立实现对拍	Set up job	2026-12-31T11:04:02.5941246Z Image: ubuntu-26.04
+独立实现对拍	Set up job	2026-12-31T11:04:02.5941650Z Version: 20261214.36.1
+独立实现对拍	Set up job	2026-12-31T11:04:02.5942383Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+独立实现对拍	Set up job	2026-12-31T11:04:02.5943623Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+独立实现对拍	Set up job	2026-12-31T11:04:02.5944367Z ##[endgroup]
+独立实现对拍	Set up job	2026-12-31T11:04:02.5945198Z ##[group]GITHUB_TOKEN Permissions
+独立实现对拍	Set up job	2026-12-31T11:04:02.5947011Z Contents: read
+独立实现对拍	Set up job	2026-12-31T11:04:02.5947459Z Metadata: read
+独立实现对拍	Set up job	2026-12-31T11:04:02.5947867Z ##[endgroup]
+独立实现对拍	Set up job	2026-12-31T11:04:02.5949445Z Secret source: Actions
+独立实现对拍	Set up job	2026-12-31T11:04:02.5950129Z Cache mode: write
+独立实现对拍	Set up job	2026-12-31T11:04:02.5950595Z Prepare workflow directory
+独立实现对拍	Set up job	2026-12-31T11:04:02.6174443Z Prepare all required actions
+独立实现对拍	Set up job	2026-12-31T11:04:02.6224500Z Getting action download info
+独立实现对拍	Set up job	2026-12-31T11:04:03.0101390Z Download action repository 'actions/checkout@v5' (SHA:fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09)
+独立实现对拍	Set up job	2026-12-31T11:04:03.9532978Z Download action repository 'actions/setup-node@v5' (SHA:a0853c24544627f65ddf259abe73b1d18a591444)
+独立实现对拍	Set up job	2026-12-31T11:04:04.2551768Z Complete job name: 独立实现对拍
+独立实现对拍	Run actions/checkout@v5	﻿2026-12-31T11:04:04.3383698Z ##[group]Run actions/checkout@v5
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.3384817Z with:
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.3385594Z   repository: LL728/mooniso
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.3391976Z   token: ***
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.3392725Z   ssh-strict: true
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.3393481Z   ssh-user: git
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.3394260Z   persist-credentials: true
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.3395089Z   clean: true
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.3395830Z   sparse-checkout-cone-mode: true
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.3396870Z   fetch-depth: 1
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.3397620Z   fetch-tags: false
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.3398369Z   show-progress: true
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.3399139Z   lfs: false
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.3399838Z   submodules: false
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.3400586Z   set-safe-directory: true
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.3401436Z   allow-unsafe-pr-checkout: false
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.3402453Z ##[endgroup]
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.4209993Z Syncing repository: LL728/mooniso
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.4213280Z ##[group]Getting Git version info
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.4214769Z Working directory is '/home/runner/work/mooniso/mooniso'
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.4217538Z [command]/usr/bin/git version
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.4218746Z git version 2.56.1
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.4224741Z ##[endgroup]
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.4233638Z Temporarily overriding HOME='/home/runner/work/_temp/e9dd6eff-9d9f-4f13-a887-e522ed1024fe' before making global git config changes
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.4236825Z Adding repository directory to the temporary git global config as a safe directory
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.4239147Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/mooniso/mooniso
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.4629745Z Deleting the contents of '/home/runner/work/mooniso/mooniso'
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.4632073Z ##[group]Initializing the repository
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.4634634Z [command]/usr/bin/git init /home/runner/work/mooniso/mooniso
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.5842532Z hint: Using 'master' as the name for the initial branch. This default branch name
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.5844025Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.5845353Z hint: to use in all of your new repositories, which will suppress this warning,
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.5846856Z hint: call:
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.5847694Z hint:
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.5848524Z hint: 	git config --global init.defaultBranch <name>
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.5849511Z hint:
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.5850387Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.5851743Z hint: 'development'. The just-created branch can be renamed via this command:
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.5852784Z hint:
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.5853426Z hint: 	git branch -m <name>
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.5854162Z hint:
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.5855077Z hint: Disable this message with "git config set advice.defaultBranchName false"
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.5865515Z Initialized empty Git repository in /home/runner/work/mooniso/mooniso/.git/
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.5875434Z [command]/usr/bin/git remote add origin https://github.com/LL728/mooniso
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.5939011Z ##[endgroup]
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.5940245Z ##[group]Disabling automatic garbage collection
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.5941302Z [command]/usr/bin/git config --local gc.auto 0
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.5963027Z ##[endgroup]
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.5964166Z ##[group]Setting up auth
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.5967010Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.5988426Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.8473931Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.8499289Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.8676304Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.8698489Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.8871155Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.8895629Z ##[endgroup]
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.8896519Z ##[group]Fetching the repository
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:04.8901391Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +003fbfb26f14b5bd3a356489caa1d4790116724c:refs/remotes/origin/master
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:05.4686854Z From https://github.com/LL728/mooniso
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:05.4688439Z  * [new ref]         003fbfb26f14b5bd3a356489caa1d4790116724c -> origin/master
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:05.4701577Z ##[endgroup]
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:05.4702336Z ##[group]Determining the checkout info
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:05.4702861Z ##[endgroup]
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:05.4703255Z [command]/usr/bin/git sparse-checkout disable
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:05.4746355Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:05.4766895Z ##[group]Checking out the ref
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:05.4769305Z [command]/usr/bin/git checkout --progress --force -B master refs/remotes/origin/master
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:05.4971359Z Reset branch 'master'
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:05.4979404Z branch 'master' set up to track 'origin/master'.
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:05.4983029Z ##[endgroup]
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:05.5023099Z [command]/usr/bin/git log -1 --format=%H
+独立实现对拍	Run actions/checkout@v5	2026-12-31T11:04:05.5039099Z 003fbfb26f14b5bd3a356489caa1d4790116724c
+独立实现对拍	安装 Node（CLI 走 js 后端运行）	﻿2026-12-31T11:04:05.5233181Z ##[group]Run actions/setup-node@v5
+独立实现对拍	安装 Node（CLI 走 js 后端运行）	2026-12-31T11:04:05.5233520Z with:
+独立实现对拍	安装 Node（CLI 走 js 后端运行）	2026-12-31T11:04:05.5233771Z   node-version: 24
+独立实现对拍	安装 Node（CLI 走 js 后端运行）	2026-12-31T11:04:05.5234034Z   always-auth: false
+独立实现对拍	安装 Node（CLI 走 js 后端运行）	2026-12-31T11:04:05.5234323Z   check-latest: false
+独立实现对拍	安装 Node（CLI 走 js 后端运行）	2026-12-31T11:04:05.5236402Z   token: ***
+独立实现对拍	安装 Node（CLI 走 js 后端运行）	2026-12-31T11:04:05.5236727Z   package-manager-cache: true
+独立实现对拍	安装 Node（CLI 走 js 后端运行）	2026-12-31T11:04:05.5237007Z ##[endgroup]
+独立实现对拍	安装 Node（CLI 走 js 后端运行）	2026-12-31T11:04:05.8685512Z Found in cache @ /opt/hostedtoolcache/node/24.24.0/x64
+独立实现对拍	安装 Node（CLI 走 js 后端运行）	2026-12-31T11:04:05.8689537Z (node:2292) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+独立实现对拍	安装 Node（CLI 走 js 后端运行）	2026-12-31T11:04:05.8690713Z (Use `node --trace-deprecation ...` to show where the warning was created)
+独立实现对拍	安装 Node（CLI 走 js 后端运行）	2026-12-31T11:04:05.8691761Z ##[group]Environment details
+独立实现对拍	安装 Node（CLI 走 js 后端运行）	2026-12-31T11:04:10.0634544Z node: v24.24.0
+独立实现对拍	安装 Node（CLI 走 js 后端运行）	2026-12-31T11:04:10.0635113Z npm: 11.21.3
+独立实现对拍	安装 Node（CLI 走 js 后端运行）	2026-12-31T11:04:10.0635394Z yarn: 1.22.22
+独立实现对拍	安装 Node（CLI 走 js 后端运行）	2026-12-31T11:04:10.0636638Z ##[endgroup]
+独立实现对拍	安装 MoonBit	﻿2026-12-31T11:04:10.0733707Z ##[group]Run curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+独立实现对拍	安装 MoonBit	2026-12-31T11:04:10.0734348Z ^[[36;1mcurl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash^[[0m
+独立实现对拍	安装 MoonBit	2026-12-31T11:04:10.0734726Z ^[[36;1mecho "$HOME/.moon/bin" >> "$GITHUB_PATH"^[[0m
+独立实现对拍	安装 MoonBit	2026-12-31T11:04:10.3028302Z shell: /usr/bin/bash -e {0}
+独立实现对拍	安装 MoonBit	2026-12-31T11:04:10.3028853Z ##[endgroup]
+独立实现对拍	安装 MoonBit	2026-12-31T11:04:10.5829577Z Downloading moonbit ...
+独立实现对拍	安装 MoonBit	2026-12-31T11:04:10.6864947Z 
+独立实现对拍	安装 MoonBit	2026-12-31T11:04:10.7866447Z ##########                                                                14.8%
+独立实现对拍	安装 MoonBit	2026-12-31T11:04:10.8865160Z #######################################                                   54.3%
+独立实现对拍	安装 MoonBit	2026-12-31T11:04:10.8938551Z #####################################################################     96.6%
+独立实现对拍	安装 MoonBit	2026-12-31T11:04:10.8939118Z ######################################################################## 100.0%
+独立实现对拍	安装 MoonBit	2026-12-31T11:04:12.0178024Z Downloading core ...
+独立实现对拍	安装 MoonBit	2026-12-31T11:04:12.0943071Z 
+独立实现对拍	安装 MoonBit	2026-12-31T11:04:12.0944288Z ######################################################################## 100.0%
+独立实现对拍	安装 MoonBit	2026-12-31T11:04:12.1408075Z Bundling core ...
+独立实现对拍	安装 MoonBit	2026-12-31T11:04:18.1596882Z Finished. moon: ran 781 tasks, now up to date
+独立实现对拍	安装 MoonBit	2026-12-31T11:04:18.1880614Z moonbit was installed successfully to ~/.moon 
+独立实现对拍	安装 MoonBit	2026-12-31T11:04:18.1881394Z To verify the downloaded binaries, check https://www.moonbitlang.com/download#verifying-binaries for instructions.
+独立实现对拍	安装 MoonBit	2026-12-31T11:04:18.1882297Z To know how to add shell completions, run 'moon shell-completion --help'
+独立实现对拍	安装 MoonBit	2026-12-31T11:04:18.2241659Z Added "~/.moon/bin" to $PATH in "~/.bashrc" 
+独立实现对拍	安装 MoonBit	2026-12-31T11:04:18.2242376Z To get started, run: 
+独立实现对拍	安装 MoonBit	2026-12-31T11:04:18.2244622Z   source ~/.bashrc 
+独立实现对拍	安装 MoonBit	2026-12-31T11:04:18.2244895Z   moon help 
+独立实现对拍	工具链版本（验收要求 moonc >= 1.0.0-rc3，此步留证）	﻿2026-12-31T11:04:18.2276620Z ##[group]Run moon version --all
+独立实现对拍	工具链版本（验收要求 moonc >= 1.0.0-rc3，此步留证）	2026-12-31T11:04:18.2276957Z ^[[36;1mmoon version --all^[[0m
+独立实现对拍	工具链版本（验收要求 moonc >= 1.0.0-rc3，此步留证）	2026-12-31T11:04:18.2306427Z shell: /usr/bin/bash -e {0}
+独立实现对拍	工具链版本（验收要求 moonc >= 1.0.0-rc3，此步留证）	2026-12-31T11:04:18.2306765Z ##[endgroup]
+独立实现对拍	工具链版本（验收要求 moonc >= 1.0.0-rc3，此步留证）	2026-12-31T11:04:18.2431209Z moon 0.1.20261218 (6ec65ea 2026-12-18) ~/.moon/bin/moon
+独立实现对拍	工具链版本（验收要求 moonc >= 1.0.0-rc3，此步留证）	2026-12-31T11:04:18.2431750Z moonc v1.0.0-rc3+59b6157b9 (2026-12-22) ~/.moon/bin/moonc
+独立实现对拍	工具链版本（验收要求 moonc >= 1.0.0-rc3，此步留证）	2026-12-31T11:04:18.2432230Z moonrun 0.1.20261218 (6ec65ea 2026-12-18) ~/.moon/bin/moonrun
+独立实现对拍	更新注册表索引	﻿2026-12-31T11:04:18.2457665Z ##[group]Run moon update
+独立实现对拍	更新注册表索引	2026-12-31T11:04:18.2457967Z ^[[36;1mmoon update^[[0m
+独立实现对拍	更新注册表索引	2026-12-31T11:04:18.2480135Z shell: /usr/bin/bash -e {0}
+独立实现对拍	更新注册表索引	2026-12-31T11:04:18.2480407Z ##[endgroup]
+独立实现对拍	更新注册表索引	2026-12-31T11:04:19.2071588Z Registry index cloned successfully
+独立实现对拍	更新注册表索引	2026-12-31T11:04:19.3094648Z Symbols updated successfully
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	﻿2026-12-31T11:04:19.3134938Z ##[group]Run python3 tools/oracle/test_inventory.py --target wasm-gc
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:19.3135640Z ^[[36;1mpython3 tools/oracle/test_inventory.py --target wasm-gc^[[0m
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:19.3168296Z shell: /usr/bin/bash -e {0}
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:19.3168712Z ##[endgroup]
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:20.1769237Z impl/acceptance_boundary_wbtest.mbt            8 cases
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:20.1769997Z impl/api_coverage_wbtest.mbt                   3 cases
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:20.1770460Z impl/audit_extract_safety_wbtest.mbt           3 cases
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:20.1770988Z impl/audit_regression_wbtest.mbt               5 cases
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:20.1771428Z impl/audit_security_wbtest.mbt                 8 cases
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:20.1771946Z impl/audit_writename_wbtest.mbt                5 cases
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:20.1772479Z impl/boot_attach_domain_wbtest.mbt             1 cases
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:20.1772967Z impl/boot_domain_wbtest.mbt                    2 cases
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:20.1773466Z impl/boot_validate_wbtest.mbt                  3 cases
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:20.1774480Z impl/date_validate_wbtest.mbt                  7 cases
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:20.1774983Z impl/dir_record_bound_wbtest.mbt               1 cases
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:20.1775454Z impl/e119_byteorder_wbtest.mbt                 6 cases
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:20.1776156Z impl/e119_record_wbtest.mbt                    6 cases
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:20.1776669Z impl/e167_udf_wbtest.mbt                      14 cases
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:20.1777128Z impl/eltorito_sections_wbtest.mbt              4 cases
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:20.1777627Z impl/eltorito_wbtest.mbt                       2 cases
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:20.1778095Z impl/joliet_wbtest.mbt                         6 cases
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:20.1778561Z impl/negative_wbtest.mbt                      12 cases
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:20.1779067Z impl/p1282_susp_ce_wbtest.mbt                  2 cases
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:20.1779514Z impl/p1282_susp_wbtest.mbt                     4 cases
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:20.1779966Z impl/pathtable_complete_wbtest.mbt             3 cases
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:20.1780400Z impl/pathtable_required_wbtest.mbt             2 cases
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:20.1780872Z impl/pathtable_wbtest.mbt                      1 cases
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:20.1781407Z impl/regression_fixes_wbtest.mbt               3 cases
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:20.1781822Z impl/robustness_wbtest.mbt                     4 cases
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:20.1782286Z impl/source_bigimage_wbtest.mbt                1 cases
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:20.1782728Z impl/source_wbtest.mbt                         4 cases
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:20.1783170Z impl/tree_wbtest.mbt                          10 cases
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:20.1783711Z impl/udf_anchor_wbtest.mbt                     2 cases
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:20.1784173Z impl/udf_checksum_guard_wbtest.mbt             6 cases
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:20.1784670Z impl/udf_hole_wbtest.mbt                       2 cases
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:20.1785164Z impl/udf_validate_shape_wbtest.mbt             1 cases
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:20.1785665Z impl/verify_dir_size_wbtest.mbt                2 cases
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:20.1786662Z impl/write_dir_capacity_wbtest.mbt             7 cases
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:20.1787197Z impl/write_e119_wbtest.mbt                    15 cases
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:20.1787730Z impl/write_longname_wbtest.mbt                 2 cases
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:20.1788170Z declared_total=167
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:20.1788618Z moon_test: total=167 passed=167 failed=0 target=wasm-gc
+独立实现对拍	测试清单与通过数（逐文件统计，167 条对账）	2026-12-31T11:04:20.1789122Z ALL PASS: 167/167 cases across 36 files
+独立实现对拍	安装 pycdlib（对拍用的另一种 ISO 实现）	﻿2026-12-31T11:04:20.1843111Z ##[group]Run python3 -m pip install --quiet pycdlib
+独立实现对拍	安装 pycdlib（对拍用的另一种 ISO 实现）	2026-12-31T11:04:20.1843520Z ^[[36;1mpython3 -m pip install --quiet pycdlib^[[0m
+独立实现对拍	安装 pycdlib（对拍用的另一种 ISO 实现）	2026-12-31T11:04:20.1872591Z shell: /usr/bin/bash -e {0}
+独立实现对拍	安装 pycdlib（对拍用的另一种 ISO 实现）	2026-12-31T11:04:20.1872874Z ##[endgroup]
+独立实现对拍	重建自建映像并与仓库内版本逐字节比对	﻿2026-12-31T11:04:23.7862165Z ##[group]Run python3 tools/fixtures/build_corpus.py
+独立实现对拍	重建自建映像并与仓库内版本逐字节比对	2026-12-31T11:04:23.7862549Z ^[[36;1mpython3 tools/fixtures/build_corpus.py^[[0m
+独立实现对拍	重建自建映像并与仓库内版本逐字节比对	2026-12-31T11:04:23.7862884Z ^[[36;1mgit diff --exit-code tools/corpus tools/expected^[[0m
+独立实现对拍	重建自建映像并与仓库内版本逐字节比对	2026-12-31T11:04:23.7892412Z shell: /usr/bin/bash -e {0}
+独立实现对拍	重建自建映像并与仓库内版本逐字节比对	2026-12-31T11:04:23.7892772Z ##[endgroup]
+独立实现对拍	重建自建映像并与仓库内版本逐字节比对	2026-12-31T11:04:23.8111595Z wrote /home/runner/work/mooniso/mooniso/tools/corpus/minimal.iso (49152 bytes, 24 sectors)
+独立实现对拍	重建自建映像并与仓库内版本逐字节比对	2026-12-31T11:04:23.8112311Z wrote /home/runner/work/mooniso/mooniso/tools/corpus/files.iso (53248 bytes, 26 sectors)
+独立实现对拍	重建自建映像并与仓库内版本逐字节比对	2026-12-31T11:04:23.8112749Z wrote expected outputs under tools/expected/
+独立实现对拍	生成 pycdlib 侧映像与基准清单	﻿2026-12-31T11:04:23.8270045Z ##[group]Run python3 tools/fixtures/pycdlib_corpus.py
+独立实现对拍	生成 pycdlib 侧映像与基准清单	2026-12-31T11:04:23.8270439Z ^[[36;1mpython3 tools/fixtures/pycdlib_corpus.py^[[0m
+独立实现对拍	生成 pycdlib 侧映像与基准清单	2026-12-31T11:04:23.8270722Z ^[[36;1mpython3 tools/fixtures/udf_corpus.py^[[0m
+独立实现对拍	生成 pycdlib 侧映像与基准清单	2026-12-31T11:04:23.8294733Z shell: /usr/bin/bash -e {0}
+独立实现对拍	生成 pycdlib 侧映像与基准清单	2026-12-31T11:04:23.8295087Z ##[endgroup]
+独立实现对拍	生成 pycdlib 侧映像与基准清单	2026-12-31T11:04:23.8744653Z wrote /home/runner/work/mooniso/mooniso/tools/corpus/joliet.iso (71680 bytes)
+独立实现对拍	生成 pycdlib 侧映像与基准清单	2026-12-31T11:04:23.8745406Z joliet manifest dirs: /, /资料
+独立实现对拍	生成 pycdlib 侧映像与基准清单	2026-12-31T11:04:23.8745827Z wrote /home/runner/work/mooniso/mooniso/tools/corpus/rockridge.iso (57344 bytes)
+独立实现对拍	生成 pycdlib 侧映像与基准清单	2026-12-31T11:04:23.8746402Z rockridge manifest dirs: /, /Docs
+独立实现对拍	生成 pycdlib 侧映像与基准清单	2026-12-31T11:04:23.8746794Z wrote /home/runner/work/mooniso/mooniso/tools/corpus/boot.iso (55296 bytes)
+独立实现对拍	生成 pycdlib 侧映像与基准清单	2026-12-31T11:04:23.9224533Z wrote /home/runner/work/mooniso/mooniso/tools/corpus/udf.iso (565248 bytes)
+独立实现对拍	生成 pycdlib 侧映像与基准清单	2026-12-31T11:04:23.9225618Z udf manifest dirs: /, /Docs
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致	﻿2026-12-31T11:04:23.9338519Z ##[group]Run python3 tools/oracle/cli_expectations.py
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致	2026-12-31T11:04:23.9338904Z ^[[36;1mpython3 tools/oracle/cli_expectations.py^[[0m
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致	2026-12-31T11:04:23.9364765Z shell: /usr/bin/bash -e {0}
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致	2026-12-31T11:04:23.9365092Z ##[endgroup]
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致	2026-12-31T11:04:25.2434299Z target=js
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致	2026-12-31T11:04:25.2435026Z ok   info-minimal
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致	2026-12-31T11:04:25.2435560Z ok   ls-root
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致	2026-12-31T11:04:25.2436361Z ok   ls-sub
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致	2026-12-31T11:04:25.2436877Z ok   info-files
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致	2026-12-31T11:04:25.2437363Z ok   ls-files
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致	2026-12-31T11:04:25.2437840Z ok   tree-minimal
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致	2026-12-31T11:04:25.2438135Z ok   verify-minimal
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致	2026-12-31T11:04:25.2438508Z ok   extract BIG.BIN (5000 bytes)
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致	2026-12-31T11:04:25.2438941Z ok   extract EMPTY.TXT (0 bytes)
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致	2026-12-31T11:04:25.2439369Z ok   extract TEXT.TXT (18 bytes)
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致	2026-12-31T11:04:25.2439745Z ok   ls-missing-path
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致	2026-12-31T11:04:25.2440123Z ok   extract-directory-rejected
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致	2026-12-31T11:04:25.2440769Z ok   --level 0 被拒绝（退出码 2）
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致	2026-12-31T11:04:25.2441148Z ok   --level 9 被拒绝（退出码 2）
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致	2026-12-31T11:04:25.2441568Z ok   --level abc 被拒绝（退出码 2）
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致	2026-12-31T11:04:25.2442088Z ok   --level 缺参被拒绝（退出码 2）
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致	2026-12-31T11:04:25.2442439Z ok   boot-info-table
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致	2026-12-31T11:04:25.2442788Z ok   verify exit code (sound=0, broken=1)
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致	2026-12-31T11:04:25.2443314Z ok   ls 对损坏目录记录返回 1（不再静默空列表）
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致	2026-12-31T11:04:25.2443752Z ok   extract-all 跳过坏文件名后仍导出其余成员（2 个）
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致	2026-12-31T11:04:25.2444127Z ALL PASS
+独立实现对拍	读取侧 —— 与 pycdlib 逐目录比对（Joliet / Rock Ridge / El Torito / UDF）	﻿2026-12-31T11:04:25.2519496Z ##[group]Run python3 tools/oracle/pycdlib_read.py
+独立实现对拍	读取侧 —— 与 pycdlib 逐目录比对（Joliet / Rock Ridge / El Torito / UDF）	2026-12-31T11:04:25.2519856Z ^[[36;1mpython3 tools/oracle/pycdlib_read.py^[[0m
+独立实现对拍	读取侧 —— 与 pycdlib 逐目录比对（Joliet / Rock Ridge / El Torito / UDF）	2026-12-31T11:04:25.2549025Z shell: /usr/bin/bash -e {0}
+独立实现对拍	读取侧 —— 与 pycdlib 逐目录比对（Joliet / Rock Ridge / El Torito / UDF）	2026-12-31T11:04:25.2549321Z ##[endgroup]
+独立实现对拍	读取侧 —— 与 pycdlib 逐目录比对（Joliet / Rock Ridge / El Torito / UDF）	2026-12-31T11:04:25.6446677Z target=js
+独立实现对拍	读取侧 —— 与 pycdlib 逐目录比对（Joliet / Rock Ridge / El Torito / UDF）	2026-12-31T11:04:25.6447357Z ok   joliet.iso / (2 entries)
+独立实现对拍	读取侧 —— 与 pycdlib 逐目录比对（Joliet / Rock Ridge / El Torito / UDF）	2026-12-31T11:04:25.6448207Z ok   joliet.iso /资料 (2 entries)
+独立实现对拍	读取侧 —— 与 pycdlib 逐目录比对（Joliet / Rock Ridge / El Torito / UDF）	2026-12-31T11:04:25.6448688Z ok   rockridge.iso / (2 entries)
+独立实现对拍	读取侧 —— 与 pycdlib 逐目录比对（Joliet / Rock Ridge / El Torito / UDF）	2026-12-31T11:04:25.6449241Z ok   rockridge.iso /Docs (2 entries)
+独立实现对拍	读取侧 —— 与 pycdlib 逐目录比对（Joliet / Rock Ridge / El Torito / UDF）	2026-12-31T11:04:25.6449899Z ok   udf.iso / (2 entries)
+独立实现对拍	读取侧 —— 与 pycdlib 逐目录比对（Joliet / Rock Ridge / El Torito / UDF）	2026-12-31T11:04:25.6450676Z ok   udf.iso /Docs (2 entries)
+独立实现对拍	读取侧 —— 与 pycdlib 逐目录比对（Joliet / Rock Ridge / El Torito / UDF）	2026-12-31T11:04:25.6451499Z ok   boot.iso boot catalog matches pycdlib
+独立实现对拍	读取侧 —— 与 pycdlib 逐目录比对（Joliet / Rock Ridge / El Torito / UDF）	2026-12-31T11:04:25.6452200Z ALL PASS (6 directories)
+独立实现对拍	读取侧 —— 逐文件内容 SHA256 比对（不是“非空即过”）	﻿2026-12-31T11:04:25.6520788Z ##[group]Run python3 tools/oracle/content_hash.py --target js
+独立实现对拍	读取侧 —— 逐文件内容 SHA256 比对（不是“非空即过”）	2026-12-31T11:04:25.6521213Z ^[[36;1mpython3 tools/oracle/content_hash.py --target js^[[0m
+独立实现对拍	读取侧 —— 逐文件内容 SHA256 比对（不是“非空即过”）	2026-12-31T11:04:25.6549169Z shell: /usr/bin/bash -e {0}
+独立实现对拍	读取侧 —— 逐文件内容 SHA256 比对（不是“非空即过”）	2026-12-31T11:04:25.6549460Z ##[endgroup]
+独立实现对拍	读取侧 —— 逐文件内容 SHA256 比对（不是“非空即过”）	2026-12-31T11:04:26.2598541Z target=js
+独立实现对拍	读取侧 —— 逐文件内容 SHA256 比对（不是“非空即过”）	2026-12-31T11:04:26.2599358Z ok   minimal.iso    /HELLO.TXT                       17 B  sha256=897696d5fbac721f
+独立实现对拍	读取侧 —— 逐文件内容 SHA256 比对（不是“非空即过”）	2026-12-31T11:04:26.2600320Z ok   minimal.iso    /SUB/INNER.TXT                   11 B  sha256=12178d1258007fad
+独立实现对拍	读取侧 —— 逐文件内容 SHA256 比对（不是“非空即过”）	2026-12-31T11:04:26.2601103Z ok   files.iso      /BIG.BIN                       5000 B  sha256=34398b85297bf7d9
+独立实现对拍	读取侧 —— 逐文件内容 SHA256 比对（不是“非空即过”）	2026-12-31T11:04:26.2601965Z ok   files.iso      /EMPTY.TXT                        0 B  sha256=e3b0c44298fc1c14
+独立实现对拍	读取侧 —— 逐文件内容 SHA256 比对（不是“非空即过”）	2026-12-31T11:04:26.2602811Z ok   files.iso      /TEXT.TXT                        18 B  sha256=e9024f1a07d29d52
+独立实现对拍	读取侧 —— 逐文件内容 SHA256 比对（不是“非空即过”）	2026-12-31T11:04:26.2603724Z ok   joliet.iso     /Hello.txt                       15 B  sha256=c16dc68f0a98e5ce
+独立实现对拍	读取侧 —— 逐文件内容 SHA256 比对（不是“非空即过”）	2026-12-31T11:04:26.2606589Z ok   joliet.iso     /资料/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.txt      5 B  sha256=bbdbb75b415ee9a4
+独立实现对拍	读取侧 —— 逐文件内容 SHA256 比对（不是“非空即过”）	2026-12-31T11:04:26.2608836Z ok   joliet.iso     /资料/说明.txt                       13 B  sha256=b3cb8a4ac6ae3c63
+独立实现对拍	读取侧 —— 逐文件内容 SHA256 比对（不是“非空即过”）	2026-12-31T11:04:26.2610194Z ok   rockridge.iso  /Hello.txt                       19 B  sha256=2d033b8ff29fc3b9
+独立实现对拍	读取侧 —— 逐文件内容 SHA256 比对（不是“非空即过”）	2026-12-31T11:04:26.2611746Z ok   rockridge.iso  /Docs/Note.txt                   10 B  sha256=9094abb655b0b183
+独立实现对拍	读取侧 —— 逐文件内容 SHA256 比对（不是“非空即过”）	2026-12-31T11:04:26.2613075Z compared: images=4 dirs=7 files=10 skipped_symlinks=1 mismatches=0
+独立实现对拍	读取侧 —— 逐文件内容 SHA256 比对（不是“非空即过”）	2026-12-31T11:04:26.2613997Z ALL PASS (content SHA256)
+独立实现对拍	写入侧 —— 生成的映像由 pycdlib 读回比对	﻿2026-12-31T11:04:26.2751360Z ##[group]Run python3 tools/oracle/pycdlib_write.py --workdir /tmp/mooniso-rt
+独立实现对拍	写入侧 —— 生成的映像由 pycdlib 读回比对	2026-12-31T11:04:26.2751915Z ^[[36;1mpython3 tools/oracle/pycdlib_write.py --workdir /tmp/mooniso-rt^[[0m
+独立实现对拍	写入侧 —— 生成的映像由 pycdlib 读回比对	2026-12-31T11:04:26.2781423Z shell: /usr/bin/bash -e {0}
+独立实现对拍	写入侧 —— 生成的映像由 pycdlib 读回比对	2026-12-31T11:04:26.2781716Z ##[endgroup]
+独立实现对拍	写入侧 —— 生成的映像由 pycdlib 读回比对	2026-12-31T11:04:26.6798848Z target=js
+独立实现对拍	写入侧 —— 生成的映像由 pycdlib 读回比对	2026-12-31T11:04:26.6799233Z ok   created out.iso (77824 bytes)
+独立实现对拍	写入侧 —— 生成的映像由 pycdlib 读回比对	2026-12-31T11:04:26.6800162Z ok   pycdlib 读回的目录树一致（9 个条目）
+独立实现对拍	写入侧 —— 生成的映像由 pycdlib 读回比对	2026-12-31T11:04:26.6800606Z ok   UEFI section header（平台 0xEF）被试独立实现识别
+独立实现对拍	写入侧 —— 生成的映像由 pycdlib 读回比对	2026-12-31T11:04:26.6801010Z ok   可启动映像的 El Torito 启动项与 pycdlib 一致
+独立实现对拍	写入侧 —— 生成的映像由 pycdlib 读回比对	2026-12-31T11:04:26.6801414Z ok   Rock Ridge 符号链接被试独立实现识别
+独立实现对拍	写入侧 —— 生成的映像由 pycdlib 读回比对	2026-12-31T11:04:26.6801780Z ok   300 个文件经 pycdlib 逐文件读回，数量与内容一致
+独立实现对拍	写入侧 —— 生成的映像由 pycdlib 读回比对	2026-12-31T11:04:26.6802150Z image=/tmp/mooniso-rt/out.iso
+独立实现对拍	写入侧 —— 生成的映像由 pycdlib 读回比对	2026-12-31T11:04:26.6802487Z src=/tmp/mooniso-rt/src
+独立实现对拍	写入侧 —— 生成的映像由 pycdlib 读回比对	2026-12-31T11:04:26.6802779Z ALL PASS
+独立实现对拍	UDF 版本边界 —— 不支持的布局必须显式拒绝	﻿2026-12-31T11:04:26.6955426Z ##[group]Run python3 tools/oracle/udf_bounds.py
+独立实现对拍	UDF 版本边界 —— 不支持的布局必须显式拒绝	2026-12-31T11:04:26.6955823Z ^[[36;1mpython3 tools/oracle/udf_bounds.py^[[0m
+独立实现对拍	UDF 版本边界 —— 不支持的布局必须显式拒绝	2026-12-31T11:04:26.6984620Z shell: /usr/bin/bash -e {0}
+独立实现对拍	UDF 版本边界 —— 不支持的布局必须显式拒绝	2026-12-31T11:04:26.6984961Z ##[endgroup]
+独立实现对拍	UDF 版本边界 —— 不支持的布局必须显式拒绝	2026-12-31T11:04:27.0367960Z target=js
+独立实现对拍	UDF 版本边界 —— 不支持的布局必须显式拒绝	2026-12-31T11:04:27.0368680Z ok   udf-metadata-partition 被显式拒绝（退出码 1）
+独立实现对拍	UDF 版本边界 —— 不支持的布局必须显式拒绝	2026-12-31T11:04:27.0369083Z ok   udf-virtual-partition 被显式拒绝（退出码 1）
+独立实现对拍	UDF 版本边界 —— 不支持的布局必须显式拒绝	2026-12-31T11:04:27.0369438Z ok   udf-sparable-partition 被显式拒绝（退出码 1）
+独立实现对拍	UDF 版本边界 —— 不支持的布局必须显式拒绝	2026-12-31T11:04:27.0369732Z ALL PASS
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致（wasm-gc）	﻿2026-12-31T11:04:27.0448673Z ##[group]Run python3 tools/oracle/cli_expectations.py --target wasm-gc
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致（wasm-gc）	2026-12-31T11:04:27.0449137Z ^[[36;1mpython3 tools/oracle/cli_expectations.py --target wasm-gc^[[0m
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致（wasm-gc）	2026-12-31T11:04:27.0478028Z shell: /usr/bin/bash -e {0}
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致（wasm-gc）	2026-12-31T11:04:27.0478325Z ##[endgroup]
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致（wasm-gc）	2026-12-31T11:04:28.2609264Z target=wasm-gc
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致（wasm-gc）	2026-12-31T11:04:28.2609772Z ok   info-minimal
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致（wasm-gc）	2026-12-31T11:04:28.2609986Z ok   ls-root
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致（wasm-gc）	2026-12-31T11:04:28.2610193Z ok   ls-sub
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致（wasm-gc）	2026-12-31T11:04:28.2610397Z ok   info-files
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致（wasm-gc）	2026-12-31T11:04:28.2610610Z ok   ls-files
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致（wasm-gc）	2026-12-31T11:04:28.2610950Z ok   tree-minimal
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致（wasm-gc）	2026-12-31T11:04:28.2611203Z ok   verify-minimal
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致（wasm-gc）	2026-12-31T11:04:28.2611530Z ok   extract BIG.BIN (5000 bytes)
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致（wasm-gc）	2026-12-31T11:04:28.2611835Z ok   extract EMPTY.TXT (0 bytes)
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致（wasm-gc）	2026-12-31T11:04:28.2612119Z ok   extract TEXT.TXT (18 bytes)
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致（wasm-gc）	2026-12-31T11:04:28.2612390Z ok   ls-missing-path
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致（wasm-gc）	2026-12-31T11:04:28.2612649Z ok   extract-directory-rejected
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致（wasm-gc）	2026-12-31T11:04:28.2613215Z ok   --level 0 被拒绝（退出码 2）
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致（wasm-gc）	2026-12-31T11:04:28.2613479Z ok   --level 9 被拒绝（退出码 2）
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致（wasm-gc）	2026-12-31T11:04:28.2613875Z ok   --level abc 被拒绝（退出码 2）
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致（wasm-gc）	2026-12-31T11:04:28.2614134Z ok   --level 缺参被拒绝（退出码 2）
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致（wasm-gc）	2026-12-31T11:04:28.2614351Z ok   boot-info-table
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致（wasm-gc）	2026-12-31T11:04:28.2614625Z ok   verify exit code (sound=0, broken=1)
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致（wasm-gc）	2026-12-31T11:04:28.2614963Z ok   ls 对损坏目录记录返回 1（不再静默空列表）
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致（wasm-gc）	2026-12-31T11:04:28.2615311Z ok   extract-all 跳过坏文件名后仍导出其余成员（2 个）
+独立实现对拍	读取侧 —— CLI 输出与期望逐行一致（wasm-gc）	2026-12-31T11:04:28.2615563Z ALL PASS
+独立实现对拍	读取侧 —— 与 pycdlib 逐目录比对（wasm-gc）	﻿2026-12-31T11:04:28.2698592Z ##[group]Run python3 tools/oracle/pycdlib_read.py --target wasm-gc
+独立实现对拍	读取侧 —— 与 pycdlib 逐目录比对（wasm-gc）	2026-12-31T11:04:28.2699031Z ^[[36;1mpython3 tools/oracle/pycdlib_read.py --target wasm-gc^[[0m
+独立实现对拍	读取侧 —— 与 pycdlib 逐目录比对（wasm-gc）	2026-12-31T11:04:28.2726474Z shell: /usr/bin/bash -e {0}
+独立实现对拍	读取侧 —— 与 pycdlib 逐目录比对（wasm-gc）	2026-12-31T11:04:28.2726790Z ##[endgroup]
+独立实现对拍	读取侧 —— 与 pycdlib 逐目录比对（wasm-gc）	2026-12-31T11:04:29.0792884Z target=wasm-gc
+独立实现对拍	读取侧 —— 与 pycdlib 逐目录比对（wasm-gc）	2026-12-31T11:04:29.0793440Z ok   joliet.iso / (2 entries)
+独立实现对拍	读取侧 —— 与 pycdlib 逐目录比对（wasm-gc）	2026-12-31T11:04:29.0794274Z ok   joliet.iso /资料 (2 entries)
+独立实现对拍	读取侧 —— 与 pycdlib 逐目录比对（wasm-gc）	2026-12-31T11:04:29.0794981Z ok   rockridge.iso / (2 entries)
+独立实现对拍	读取侧 —— 与 pycdlib 逐目录比对（wasm-gc）	2026-12-31T11:04:29.0795716Z ok   rockridge.iso /Docs (2 entries)
+独立实现对拍	读取侧 —— 与 pycdlib 逐目录比对（wasm-gc）	2026-12-31T11:04:29.0796656Z ok   udf.iso / (2 entries)
+独立实现对拍	读取侧 —— 与 pycdlib 逐目录比对（wasm-gc）	2026-12-31T11:04:29.0797308Z ok   udf.iso /Docs (2 entries)
+独立实现对拍	读取侧 —— 与 pycdlib 逐目录比对（wasm-gc）	2026-12-31T11:04:29.0797873Z ok   boot.iso boot catalog matches pycdlib
+独立实现对拍	读取侧 —— 与 pycdlib 逐目录比对（wasm-gc）	2026-12-31T11:04:29.0798368Z ALL PASS (6 directories)
+独立实现对拍	读取侧 —— 逐文件内容 SHA256 比对（wasm-gc）	﻿2026-12-31T11:04:29.0874173Z ##[group]Run python3 tools/oracle/content_hash.py --target wasm-gc
+独立实现对拍	读取侧 —— 逐文件内容 SHA256 比对（wasm-gc）	2026-12-31T11:04:29.0874748Z ^[[36;1mpython3 tools/oracle/content_hash.py --target wasm-gc^[[0m
+独立实现对拍	读取侧 —— 逐文件内容 SHA256 比对（wasm-gc）	2026-12-31T11:04:29.0916545Z shell: /usr/bin/bash -e {0}
+独立实现对拍	读取侧 —— 逐文件内容 SHA256 比对（wasm-gc）	2026-12-31T11:04:29.0917081Z ##[endgroup]
+独立实现对拍	读取侧 —— 逐文件内容 SHA256 比对（wasm-gc）	2026-12-31T11:04:29.7002164Z target=wasm-gc
+独立实现对拍	读取侧 —— 逐文件内容 SHA256 比对（wasm-gc）	2026-12-31T11:04:29.7003194Z ok   minimal.iso    /HELLO.TXT                       17 B  sha256=897696d5fbac721f
+独立实现对拍	读取侧 —— 逐文件内容 SHA256 比对（wasm-gc）	2026-12-31T11:04:29.7004069Z ok   minimal.iso    /SUB/INNER.TXT                   11 B  sha256=12178d1258007fad
+独立实现对拍	读取侧 —— 逐文件内容 SHA256 比对（wasm-gc）	2026-12-31T11:04:29.7004736Z ok   files.iso      /BIG.BIN                       5000 B  sha256=34398b85297bf7d9
+独立实现对拍	读取侧 —— 逐文件内容 SHA256 比对（wasm-gc）	2026-12-31T11:04:29.7005316Z ok   files.iso      /EMPTY.TXT                        0 B  sha256=e3b0c44298fc1c14
+独立实现对拍	读取侧 —— 逐文件内容 SHA256 比对（wasm-gc）	2026-12-31T11:04:29.7006088Z ok   files.iso      /TEXT.TXT                        18 B  sha256=e9024f1a07d29d52
+独立实现对拍	读取侧 —— 逐文件内容 SHA256 比对（wasm-gc）	2026-12-31T11:04:29.7006717Z ok   joliet.iso     /Hello.txt                       15 B  sha256=c16dc68f0a98e5ce
+独立实现对拍	读取侧 —— 逐文件内容 SHA256 比对（wasm-gc）	2026-12-31T11:04:29.7007864Z ok   joliet.iso     /资料/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.txt      5 B  sha256=bbdbb75b415ee9a4
+独立实现对拍	读取侧 —— 逐文件内容 SHA256 比对（wasm-gc）	2026-12-31T11:04:29.7008746Z ok   joliet.iso     /资料/说明.txt                       13 B  sha256=b3cb8a4ac6ae3c63
+独立实现对拍	读取侧 —— 逐文件内容 SHA256 比对（wasm-gc）	2026-12-31T11:04:29.7009354Z ok   rockridge.iso  /Hello.txt                       19 B  sha256=2d033b8ff29fc3b9
+独立实现对拍	读取侧 —— 逐文件内容 SHA256 比对（wasm-gc）	2026-12-31T11:04:29.7010010Z ok   rockridge.iso  /Docs/Note.txt                   10 B  sha256=9094abb655b0b183
+独立实现对拍	读取侧 —— 逐文件内容 SHA256 比对（wasm-gc）	2026-12-31T11:04:29.7010622Z compared: images=4 dirs=7 files=10 skipped_symlinks=1 mismatches=0
+独立实现对拍	读取侧 —— 逐文件内容 SHA256 比对（wasm-gc）	2026-12-31T11:04:29.7011310Z ALL PASS (content SHA256)
+独立实现对拍	写入侧 —— pycdlib 读回比对（wasm-gc）	﻿2026-12-31T11:04:29.7147767Z ##[group]Run python3 tools/oracle/pycdlib_write.py --target wasm-gc --workdir /tmp/mooniso-wg
+独立实现对拍	写入侧 —— pycdlib 读回比对（wasm-gc）	2026-12-31T11:04:29.7148344Z ^[[36;1mpython3 tools/oracle/pycdlib_write.py --target wasm-gc --workdir /tmp/mooniso-wg^[[0m
+独立实现对拍	写入侧 —— pycdlib 读回比对（wasm-gc）	2026-12-31T11:04:29.7177560Z shell: /usr/bin/bash -e {0}
+独立实现对拍	写入侧 —— pycdlib 读回比对（wasm-gc）	2026-12-31T11:04:29.7177839Z ##[endgroup]
+独立实现对拍	写入侧 —— pycdlib 读回比对（wasm-gc）	2026-12-31T11:04:30.2387129Z target=wasm-gc
+独立实现对拍	写入侧 —— pycdlib 读回比对（wasm-gc）	2026-12-31T11:04:30.2388185Z ok   created out.iso (77824 bytes)
+独立实现对拍	写入侧 —— pycdlib 读回比对（wasm-gc）	2026-12-31T11:04:30.2389266Z ok   pycdlib 读回的目录树一致（9 个条目）
+独立实现对拍	写入侧 —— pycdlib 读回比对（wasm-gc）	2026-12-31T11:04:30.2390162Z ok   UEFI section header（平台 0xEF）被试独立实现识别
+独立实现对拍	写入侧 —— pycdlib 读回比对（wasm-gc）	2026-12-31T11:04:30.2391139Z ok   可启动映像的 El Torito 启动项与 pycdlib 一致
+独立实现对拍	写入侧 —— pycdlib 读回比对（wasm-gc）	2026-12-31T11:04:30.2391927Z ok   Rock Ridge 符号链接被试独立实现识别
+独立实现对拍	写入侧 —— pycdlib 读回比对（wasm-gc）	2026-12-31T11:04:30.2392762Z ok   300 个文件经 pycdlib 逐文件读回，数量与内容一致
+独立实现对拍	写入侧 —— pycdlib 读回比对（wasm-gc）	2026-12-31T11:04:30.2393427Z image=/tmp/mooniso-wg/out.iso
+独立实现对拍	写入侧 —— pycdlib 读回比对（wasm-gc）	2026-12-31T11:04:30.2394134Z src=/tmp/mooniso-wg/src
+独立实现对拍	写入侧 —— pycdlib 读回比对（wasm-gc）	2026-12-31T11:04:30.2394720Z ALL PASS
+独立实现对拍	UDF 版本边界（wasm-gc）	﻿2026-12-31T11:04:30.2532884Z ##[group]Run python3 tools/oracle/udf_bounds.py --target wasm-gc
+独立实现对拍	UDF 版本边界（wasm-gc）	2026-12-31T11:04:30.2533337Z ^[[36;1mpython3 tools/oracle/udf_bounds.py --target wasm-gc^[[0m
+独立实现对拍	UDF 版本边界（wasm-gc）	2026-12-31T11:04:30.2562548Z shell: /usr/bin/bash -e {0}
+独立实现对拍	UDF 版本边界（wasm-gc）	2026-12-31T11:04:30.2562852Z ##[endgroup]
+独立实现对拍	UDF 版本边界（wasm-gc）	2026-12-31T11:04:32.3366700Z target=wasm-gc
+独立实现对拍	UDF 版本边界（wasm-gc）	2026-12-31T11:04:32.3367581Z ok   udf-metadata-partition 被显式拒绝（退出码 1）
+独立实现对拍	UDF 版本边界（wasm-gc）	2026-12-31T11:04:32.3367975Z ok   udf-virtual-partition 被显式拒绝（退出码 1）
+独立实现对拍	UDF 版本边界（wasm-gc）	2026-12-31T11:04:32.3368325Z ok   udf-sparable-partition 被显式拒绝（退出码 1）
+独立实现对拍	UDF 版本边界（wasm-gc）	2026-12-31T11:04:32.3368661Z ALL PASS
+独立实现对拍	真实发行版 ISO —— Alpine virt 3.20.3 下载、SHA256 校验、全流程对拍	﻿2026-12-31T11:04:32.3448098Z ##[group]Run ISO=/tmp/alpine-virt-3.20.3-x86_64.iso
+独立实现对拍	真实发行版 ISO —— Alpine virt 3.20.3 下载、SHA256 校验、全流程对拍	2026-12-31T11:04:32.3448475Z ^[[36;1mISO=/tmp/alpine-virt-3.20.3-x86_64.iso^[[0m
+独立实现对拍	真实发行版 ISO —— Alpine virt 3.20.3 下载、SHA256 校验、全流程对拍	2026-12-31T11:04:32.3448845Z ^[[36;1mcurl -fL --retry 3 --retry-delay 2 -o "$ISO" \^[[0m
+独立实现对拍	真实发行版 ISO —— Alpine virt 3.20.3 下载、SHA256 校验、全流程对拍	2026-12-31T11:04:32.3449284Z ^[[36;1m  https://dl-cdn.alpinelinux.org/alpine/v3.20/releases/x86_64/alpine-virt-3.20.3-x86_64.iso^[[0m
+独立实现对拍	真实发行版 ISO —— Alpine virt 3.20.3 下载、SHA256 校验、全流程对拍	2026-12-31T11:04:32.3449900Z ^[[36;1mecho "81df854fbd7327d293c726b1eeeb82061d3bc8f5a86a6f77eea720f6be372261  $ISO" | sha256sum -c -^[[0m
+独立实现对拍	真实发行版 ISO —— Alpine virt 3.20.3 下载、SHA256 校验、全流程对拍	2026-12-31T11:04:32.3450370Z ^[[36;1mpython3 tools/oracle/real_iso.py "$ISO" --target wasm-gc^[[0m
+独立实现对拍	真实发行版 ISO —— Alpine virt 3.20.3 下载、SHA256 校验、全流程对拍	2026-12-31T11:04:32.3479569Z shell: /usr/bin/bash -e {0}
+独立实现对拍	真实发行版 ISO —— Alpine virt 3.20.3 下载、SHA256 校验、全流程对拍	2026-12-31T11:04:32.3479856Z ##[endgroup]
+独立实现对拍	真实发行版 ISO —— Alpine virt 3.20.3 下载、SHA256 校验、全流程对拍	2026-12-31T11:04:32.3563210Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+独立实现对拍	真实发行版 ISO —— Alpine virt 3.20.3 下载、SHA256 校验、全流程对拍	2026-12-31T11:04:32.3563817Z                                  Dload  Upload  Total   Spent   Left   Speed
+独立实现对拍	真实发行版 ISO —— Alpine virt 3.20.3 下载、SHA256 校验、全流程对拍	2026-12-31T11:04:32.3586545Z 
+独立实现对拍	真实发行版 ISO —— Alpine virt 3.20.3 下载、SHA256 校验、全流程对拍	2026-12-31T11:04:33.3554725Z   0      0   0      0   0      0      0      0                              0
+独立实现对拍	真实发行版 ISO —— Alpine virt 3.20.3 下载、SHA256 校验、全流程对拍	2026-12-31T11:04:34.0404698Z  53 61.00M  53 32.35M   0      0 32.38M      0   00:01           00:01 32.35M
+独立实现对拍	真实发行版 ISO —— Alpine virt 3.20.3 下载、SHA256 校验、全流程对拍	2026-12-31T11:04:34.0405365Z 100 61.00M 100 61.00M   0      0 36.22M      0   00:01   00:01         32.35M
+独立实现对拍	真实发行版 ISO —— Alpine virt 3.20.3 下载、SHA256 校验、全流程对拍	2026-12-31T11:04:34.0406332Z 100 61.00M 100 61.00M   0      0 36.21M      0   00:01   00:01         32.35M
+独立实现对拍	真实发行版 ISO —— Alpine virt 3.20.3 下载、SHA256 校验、全流程对拍	2026-12-31T11:04:34.0407106Z 100 61.00M 100 61.00M   0      0 36.21M      0   00:01   00:01         32.35M
+独立实现对拍	真实发行版 ISO —— Alpine virt 3.20.3 下载、SHA256 校验、全流程对拍	2026-12-31T11:04:34.0900084Z /tmp/alpine-virt-3.20.3-x86_64.iso: OK
+独立实现对拍	真实发行版 ISO —— Alpine virt 3.20.3 下载、SHA256 校验、全流程对拍	2026-12-31T11:07:11.5520871Z target=wasm-gc
+独立实现对拍	真实发行版 ISO —— Alpine virt 3.20.3 下载、SHA256 校验、全流程对拍	2026-12-31T11:07:11.5522468Z ok   ISO SHA256=81df854fbd7327d293c726b1eeeb82061d3bc8f5a86a6f77eea720f6be372261 size=63963136
+独立实现对拍	真实发行版 ISO —— Alpine virt 3.20.3 下载、SHA256 校验、全流程对拍	2026-12-31T11:07:11.5524238Z      source=https://dl-cdn.alpinelinux.org/alpine/v3.20/releases/x86_64/alpine-virt-3.20.3-x86_64.iso
+独立实现对拍	真实发行版 ISO —— Alpine virt 3.20.3 下载、SHA256 校验、全流程对拍	2026-12-31T11:07:11.5526927Z      note=本地可用镜像 https://mirrors.tuna.tsinghua.edu.cn/alpine/v3.20/releases/x86_64/alpine-virt-3.20.3-x86_64.iso 同哈希
+独立实现对拍	真实发行版 ISO —— Alpine virt 3.20.3 下载、SHA256 校验、全流程对拍	2026-12-31T11:07:11.5528484Z ok   info volume_id=alpine-virt 3.20.3 x86_64 bootable=true
+独立实现对拍	真实发行版 ISO —— Alpine virt 3.20.3 下载、SHA256 校验、全流程对拍	2026-12-31T11:07:11.5529675Z ok   ls / 4 项: .alpine-release, apks, boot, efi
+独立实现对拍	真实发行版 ISO —— Alpine virt 3.20.3 下载、SHA256 校验、全流程对拍	2026-12-31T11:07:11.5530477Z ok   tree files=119 dirs=8
+独立实现对拍	真实发行版 ISO —— Alpine virt 3.20.3 下载、SHA256 校验、全流程对拍	2026-12-31T11:07:11.5531288Z ok   cat /.alpine-release = 'alpine-virt-3.20.3 240618'
+独立实现对拍	真实发行版 ISO —— Alpine virt 3.20.3 下载、SHA256 校验、全流程对拍	2026-12-31T11:07:11.5532346Z ok   verify files=119 directories=9 OK
+独立实现对拍	真实发行版 ISO —— Alpine virt 3.20.3 下载、SHA256 校验、全流程对拍	2026-12-31T11:07:11.5532933Z ok   extract-all 119 files, 0 failed
+独立实现对拍	真实发行版 ISO —— Alpine virt 3.20.3 下载、SHA256 校验、全流程对拍	2026-12-31T11:07:11.5533658Z ok   pycdlib 逐文件 SHA256: compared=119 mismatched=0 symlinks_skipped=0
+独立实现对拍	真实发行版 ISO —— Alpine virt 3.20.3 下载、SHA256 校验、全流程对拍	2026-12-31T11:07:11.5534105Z ALL PASS
+独立实现对拍	最小示例可运行（examples/roundtrip）	﻿2026-12-31T11:07:11.5686678Z ##[group]Run moon run --target js examples/roundtrip
+独立实现对拍	最小示例可运行（examples/roundtrip）	2026-12-31T11:07:11.5687058Z ^[[36;1mmoon run --target js examples/roundtrip^[[0m
+独立实现对拍	最小示例可运行（examples/roundtrip）	2026-12-31T11:07:11.5716467Z shell: /usr/bin/bash -e {0}
+独立实现对拍	最小示例可运行（examples/roundtrip）	2026-12-31T11:07:11.5716803Z ##[endgroup]
+独立实现对拍	最小示例可运行（examples/roundtrip）	2026-12-31T11:07:11.7042273Z built image: 59392 bytes
+独立实现对拍	最小示例可运行（examples/roundtrip）	2026-12-31T11:07:11.7057743Z volume_id=MOONISO_DEMO
+独立实现对拍	最小示例可运行（examples/roundtrip）	2026-12-31T11:07:11.7058216Z joliet=true  rock_ridge=true
+独立实现对拍	最小示例可运行（examples/roundtrip）	2026-12-31T11:07:11.7070689Z /Docs	dir	2048
+独立实现对拍	最小示例可运行（examples/roundtrip）	2026-12-31T11:07:11.7071257Z /Docs/说明.txt	file	13
+独立实现对拍	最小示例可运行（examples/roundtrip）	2026-12-31T11:07:11.7071651Z /hello.txt	file	19
+独立实现对拍	最小示例可运行（examples/roundtrip）	2026-12-31T11:07:11.7073895Z content=hello from mooniso
+独立实现对拍	最小示例可运行（examples/roundtrip）	2026-12-31T11:07:11.7074179Z 
+独立实现对拍	最小示例可运行（examples/roundtrip）	2026-12-31T11:07:11.7098995Z validate: directories=2 files=2 problems=0
+独立实现对拍	内核挂载 —— 读取侧	﻿2026-12-31T11:07:11.7259116Z ##[group]Run sudo mkdir -p /mnt/mooniso
+独立实现对拍	内核挂载 —— 读取侧	2026-12-31T11:07:11.7259386Z ^[[36;1msudo mkdir -p /mnt/mooniso^[[0m
+独立实现对拍	内核挂载 —— 读取侧	2026-12-31T11:07:11.7259700Z ^[[36;1msudo mount -o loop,ro,map=off -t iso9660 tools/corpus/minimal.iso /mnt/mooniso^[[0m
+独立实现对拍	内核挂载 —— 读取侧	2026-12-31T11:07:11.7260063Z ^[[36;1mpython3 tools/oracle/cli_expectations.py --mount-point /mnt/mooniso^[[0m
+独立实现对拍	内核挂载 —— 读取侧	2026-12-31T11:07:11.7260337Z ^[[36;1msudo umount /mnt/mooniso^[[0m
+独立实现对拍	内核挂载 —— 读取侧	2026-12-31T11:07:11.7289343Z shell: /usr/bin/bash -e {0}
+独立实现对拍	内核挂载 —— 读取侧	2026-12-31T11:07:11.7289548Z ##[endgroup]
+独立实现对拍	内核挂载 —— 读取侧	2026-12-31T11:07:12.9298236Z target=js
+独立实现对拍	内核挂载 —— 读取侧	2026-12-31T11:07:12.9299375Z ok   info-minimal
+独立实现对拍	内核挂载 —— 读取侧	2026-12-31T11:07:12.9299976Z ok   ls-root
+独立实现对拍	内核挂载 —— 读取侧	2026-12-31T11:07:12.9300495Z ok   ls-sub
+独立实现对拍	内核挂载 —— 读取侧	2026-12-31T11:07:12.9300994Z ok   info-files
+独立实现对拍	内核挂载 —— 读取侧	2026-12-31T11:07:12.9301625Z ok   ls-files
+独立实现对拍	内核挂载 —— 读取侧	2026-12-31T11:07:12.9302162Z ok   tree-minimal
+独立实现对拍	内核挂载 —— 读取侧	2026-12-31T11:07:12.9302727Z ok   verify-minimal
+独立实现对拍	内核挂载 —— 读取侧	2026-12-31T11:07:12.9303397Z ok   extract BIG.BIN (5000 bytes)
+独立实现对拍	内核挂载 —— 读取侧	2026-12-31T11:07:12.9303888Z ok   extract EMPTY.TXT (0 bytes)
+独立实现对拍	内核挂载 —— 读取侧	2026-12-31T11:07:12.9304581Z ok   extract TEXT.TXT (18 bytes)
+独立实现对拍	内核挂载 —— 读取侧	2026-12-31T11:07:12.9304950Z ok   ls-missing-path
+独立实现对拍	内核挂载 —— 读取侧	2026-12-31T11:07:12.9305163Z ok   extract-directory-rejected
+独立实现对拍	内核挂载 —— 读取侧	2026-12-31T11:07:12.9305647Z ok   --level 0 被拒绝（退出码 2）
+独立实现对拍	内核挂载 —— 读取侧	2026-12-31T11:07:12.9305863Z ok   --level 9 被拒绝（退出码 2）
+独立实现对拍	内核挂载 —— 读取侧	2026-12-31T11:07:12.9306325Z ok   --level abc 被拒绝（退出码 2）
+独立实现对拍	内核挂载 —— 读取侧	2026-12-31T11:07:12.9306615Z ok   --level 缺参被拒绝（退出码 2）
+独立实现对拍	内核挂载 —— 读取侧	2026-12-31T11:07:12.9306800Z ok   boot-info-table
+独立实现对拍	内核挂载 —— 读取侧	2026-12-31T11:07:12.9307013Z ok   verify exit code (sound=0, broken=1)
+独立实现对拍	内核挂载 —— 读取侧	2026-12-31T11:07:12.9307286Z ok   ls 对损坏目录记录返回 1（不再静默空列表）
+独立实现对拍	内核挂载 —— 读取侧	2026-12-31T11:07:12.9307552Z ok   extract-all 跳过坏文件名后仍导出其余成员（2 个）
+独立实现对拍	内核挂载 —— 读取侧	2026-12-31T11:07:12.9307747Z ALL PASS
+独立实现对拍	内核挂载 —— 写入侧（生成物挂载后按内容逐字节比对）	﻿2026-12-31T11:07:12.9452674Z ##[group]Run sudo mkdir -p /mnt/mooniso-rt
+独立实现对拍	内核挂载 —— 写入侧（生成物挂载后按内容逐字节比对）	2026-12-31T11:07:12.9453018Z ^[[36;1msudo mkdir -p /mnt/mooniso-rt^[[0m
+独立实现对拍	内核挂载 —— 写入侧（生成物挂载后按内容逐字节比对）	2026-12-31T11:07:12.9453369Z ^[[36;1msudo mount -o loop,ro,map=off /tmp/mooniso-rt/out.iso /mnt/mooniso-rt^[[0m
+独立实现对拍	内核挂载 —— 写入侧（生成物挂载后按内容逐字节比对）	2026-12-31T11:07:12.9453950Z ^[[36;1mpython3 tools/oracle/pycdlib_write.py --verify-mount /mnt/mooniso-rt /tmp/mooniso-rt/src^[[0m
+独立实现对拍	内核挂载 —— 写入侧（生成物挂载后按内容逐字节比对）	2026-12-31T11:07:12.9454420Z ^[[36;1msudo umount /mnt/mooniso-rt^[[0m
+独立实现对拍	内核挂载 —— 写入侧（生成物挂载后按内容逐字节比对）	2026-12-31T11:07:12.9484918Z shell: /usr/bin/bash -e {0}
+独立实现对拍	内核挂载 —— 写入侧（生成物挂载后按内容逐字节比对）	2026-12-31T11:07:12.9485310Z ##[endgroup]
+独立实现对拍	内核挂载 —— 写入侧（生成物挂载后按内容逐字节比对）	2026-12-31T11:07:13.0088940Z target=js
+独立实现对拍	内核挂载 —— 写入侧（生成物挂载后按内容逐字节比对）	2026-12-31T11:07:13.0090041Z ok   内核挂载后 7 个文件内容逐字节一致（名字映射由 pycdlib 验证）
+独立实现对拍	内核挂载 —— 写入侧（生成物挂载后按内容逐字节比对）	2026-12-31T11:07:13.0090510Z ALL PASS
+独立实现对拍	内核挂载 —— 单目录 300 文件（Rock Ridge 开启）	﻿2026-12-31T11:07:13.0267034Z ##[group]Run # 源目录必须由当前用户创建：sudo mkdir 会把目录建成 root 所有，
+独立实现对拍	内核挂载 —— 单目录 300 文件（Rock Ridge 开启）	2026-12-31T11:07:13.0267334Z ^[[36;1m# 源目录必须由当前用户创建：sudo mkdir 会把目录建成 root 所有，^[[0m
+独立实现对拍	内核挂载 —— 单目录 300 文件（Rock Ridge 开启）	2026-12-31T11:07:13.0267624Z ^[[36;1m# 随后非 sudo 的 printf 写入会 Permission denied（run 48337779243 已撞到）。^[[0m
+独立实现对拍	内核挂载 —— 单目录 300 文件（Rock Ridge 开启）	2026-12-31T11:07:13.0267896Z ^[[36;1mmkdir -p /tmp/mooniso-many-src^[[0m
+独立实现对拍	内核挂载 —— 单目录 300 文件（Rock Ridge 开启）	2026-12-31T11:07:13.0268109Z ^[[36;1msudo mkdir -p /mnt/mooniso-many^[[0m
+独立实现对拍	内核挂载 —— 单目录 300 文件（Rock Ridge 开启）	2026-12-31T11:07:13.0268307Z ^[[36;1mfor i in $(seq -w 0 299); do^[[0m
+独立实现对拍	内核挂载 —— 单目录 300 文件（Rock Ridge 开启）	2026-12-31T11:07:13.0268560Z ^[[36;1m  printf 'payload-%s' "$i" > "/tmp/mooniso-many-src/f$i.txt"^[[0m
+独立实现对拍	内核挂载 —— 单目录 300 文件（Rock Ridge 开启）	2026-12-31T11:07:13.0268878Z ^[[36;1mdone^[[0m
+独立实现对拍	内核挂载 —— 单目录 300 文件（Rock Ridge 开启）	2026-12-31T11:07:13.0269260Z ^[[36;1mmoon run --target wasm-gc cmd/main -- create /tmp/mooniso-many.iso /tmp/mooniso-many-src^[[0m
+独立实现对拍	内核挂载 —— 单目录 300 文件（Rock Ridge 开启）	2026-12-31T11:07:13.0269712Z ^[[36;1msudo mount -o loop,ro,map=off -t iso9660 /tmp/mooniso-many.iso /mnt/mooniso-many^[[0m
+独立实现对拍	内核挂载 —— 单目录 300 文件（Rock Ridge 开启）	2026-12-31T11:07:13.0270258Z ^[[36;1mtest "$(find /mnt/mooniso-many -maxdepth 1 -type f | wc -l)" -eq 300^[[0m
+独立实现对拍	内核挂载 —— 单目录 300 文件（Rock Ridge 开启）	2026-12-31T11:07:13.0270565Z ^[[36;1m# 挂载后的文件名由内核 iso9660 驱动决定，不假定大小写：先打印真实名字，^[[0m
+独立实现对拍	内核挂载 —— 单目录 300 文件（Rock Ridge 开启）	2026-12-31T11:07:13.0271347Z ^[[36;1m# 再用 find 按名字取路径逐字节比对。名字规则变化时这一步仍成立。^[[0m
+独立实现对拍	内核挂载 —— 单目录 300 文件（Rock Ridge 开启）	2026-12-31T11:07:13.0271606Z ^[[36;1mls /mnt/mooniso-many | head -3^[[0m
+独立实现对拍	内核挂载 —— 单目录 300 文件（Rock Ridge 开启）	2026-12-31T11:07:13.0271848Z ^[[36;1m# 注意：printf 'f%s' "$i" 会把 "000" 当八进制解析成 f0，必须用 %03d 保留宽度。^[[0m
+独立实现对拍	内核挂载 —— 单目录 300 文件（Rock Ridge 开启）	2026-12-31T11:07:13.0272097Z ^[[36;1m# 挂载后名字带 ISO 版本号后缀（ls 实测为 F000.TXT;1），^[[0m
+独立实现对拍	内核挂载 —— 单目录 300 文件（Rock Ridge 开启）	2026-12-31T11:07:13.0272308Z ^[[36;1m# 所以按 "fNNN.TXT*" 前缀匹配，不写死 ;1 或大小写。^[[0m
+独立实现对拍	内核挂载 —— 单目录 300 文件（Rock Ridge 开启）	2026-12-31T11:07:13.0272506Z ^[[36;1mfor i in $(seq -w 0 299); do^[[0m
+独立实现对拍	内核挂载 —— 单目录 300 文件（Rock Ridge 开启）	2026-12-31T11:07:13.0272707Z ^[[36;1m  N=$(printf 'f%03d' "$((10#$i))")^[[0m
+独立实现对拍	内核挂载 —— 单目录 300 文件（Rock Ridge 开启）	2026-12-31T11:07:13.0272992Z ^[[36;1m  P=$(find /mnt/mooniso-many -maxdepth 1 -type f -iname "$N.txt*" | head -1)^[[0m
+独立实现对拍	内核挂载 —— 单目录 300 文件（Rock Ridge 开启）	2026-12-31T11:07:13.0273290Z ^[[36;1m  if [ -z "$P" ]; then^[[0m
+独立实现对拍	内核挂载 —— 单目录 300 文件（Rock Ridge 开启）	2026-12-31T11:07:13.0273490Z ^[[36;1m    echo "missing file for $N"^[[0m
+独立实现对拍	内核挂载 —— 单目录 300 文件（Rock Ridge 开启）	2026-12-31T11:07:13.0273762Z ^[[36;1m    exit 1^[[0m
+独立实现对拍	内核挂载 —— 单目录 300 文件（Rock Ridge 开启）	2026-12-31T11:07:13.0273964Z ^[[36;1m  fi^[[0m
+独立实现对拍	内核挂载 —— 单目录 300 文件（Rock Ridge 开启）	2026-12-31T11:07:13.0274142Z ^[[36;1m  printf 'payload-%s' "$i" | cmp - "$P"^[[0m
+独立实现对拍	内核挂载 —— 单目录 300 文件（Rock Ridge 开启）	2026-12-31T11:07:13.0274396Z ^[[36;1mdone^[[0m
+独立实现对拍	内核挂载 —— 单目录 300 文件（Rock Ridge 开启）	2026-12-31T11:07:13.0274567Z ^[[36;1msudo umount /mnt/mooniso-many^[[0m
+独立实现对拍	内核挂载 —— 单目录 300 文件（Rock Ridge 开启）	2026-12-31T11:07:13.0300522Z shell: /usr/bin/bash -e {0}
+独立实现对拍	内核挂载 —— 单目录 300 文件（Rock Ridge 开启）	2026-12-31T11:07:13.0300742Z ##[endgroup]
+独立实现对拍	内核挂载 —— 单目录 300 文件（Rock Ridge 开启）	2026-12-31T11:07:13.2603604Z created /tmp/mooniso-many.iso from /tmp/mooniso-many-src
+独立实现对拍	内核挂载 —— 单目录 300 文件（Rock Ridge 开启）	2026-12-31T11:07:13.2789004Z F000.TXT;1
+独立实现对拍	内核挂载 —— 单目录 300 文件（Rock Ridge 开启）	2026-12-31T11:07:13.2789446Z F001.TXT;1
+独立实现对拍	内核挂载 —— 单目录 300 文件（Rock Ridge 开启）	2026-12-31T11:07:13.2790971Z F002.TXT;1
+独立实现对拍	Post 安装 Node（CLI 走 js 后端运行）	﻿2026-12-31T11:07:14.2610439Z Post job cleanup.
+独立实现对拍	Post 安装 Node（CLI 走 js 后端运行）	2026-12-31T11:07:14.3541995Z (node:7743) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+独立实现对拍	Post 安装 Node（CLI 走 js 后端运行）	2026-12-31T11:07:14.3542850Z (Use `node --trace-deprecation ...` to show where the warning was created)
+独立实现对拍	Post Run actions/checkout@v5	﻿2026-12-31T11:07:14.3706993Z Post job cleanup.
+独立实现对拍	Post Run actions/checkout@v5	2026-12-31T11:07:14.4339898Z [command]/usr/bin/git version
+独立实现对拍	Post Run actions/checkout@v5	2026-12-31T11:07:14.4372541Z git version 2.56.1
+独立实现对拍	Post Run actions/checkout@v5	2026-12-31T11:07:14.4401332Z Temporarily overriding HOME='/home/runner/work/_temp/d33c38c2-46f3-4f81-adc3-1bbdb4bf7d49' before making global git config changes
+独立实现对拍	Post Run actions/checkout@v5	2026-12-31T11:07:14.4401956Z Adding repository directory to the temporary git global config as a safe directory
+独立实现对拍	Post Run actions/checkout@v5	2026-12-31T11:07:14.4407173Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/mooniso/mooniso
+独立实现对拍	Post Run actions/checkout@v5	2026-12-31T11:07:14.4437241Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+独立实现对拍	Post Run actions/checkout@v5	2026-12-31T11:07:14.4461563Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+独立实现对拍	Post Run actions/checkout@v5	2026-12-31T11:07:14.4654336Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+独立实现对拍	Post Run actions/checkout@v5	2026-12-31T11:07:14.4674101Z http.https://github.com/.extraheader
+独立实现对拍	Post Run actions/checkout@v5	2026-12-31T11:07:14.4683111Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+独立实现对拍	Post Run actions/checkout@v5	2026-12-31T11:07:14.4703122Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+独立实现对拍	Post Run actions/checkout@v5	2026-12-31T11:07:14.4909258Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+独立实现对拍	Post Run actions/checkout@v5	2026-12-31T11:07:14.4931643Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+独立实现对拍	Complete job	﻿2026-12-31T11:07:14.5211842Z Cleaning up orphan processes
+代码库自身门禁	Set up job	﻿2026-12-31T11:03:46.0167400Z Current runner version: '2.338.2'
+代码库自身门禁	Set up job	2026-12-31T11:03:46.0195912Z ##[group]Runner Image Provisioner
+代码库自身门禁	Set up job	2026-12-31T11:03:46.0196868Z Hosted Compute Agent
+代码库自身门禁	Set up job	2026-12-31T11:03:46.0197558Z Version: 20261207.648
+代码库自身门禁	Set up job	2026-12-31T11:03:46.0198444Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+代码库自身门禁	Set up job	2026-12-31T11:03:46.0199389Z Build Date: 2026-12-07T12:11:09Z
+代码库自身门禁	Set up job	2026-12-31T11:03:46.0200455Z Worker ID: {12799049-2d0e-4614-9cc4-7d3374134f7a}
+代码库自身门禁	Set up job	2026-12-31T11:03:46.0201346Z Region: eastus2
+代码库自身门禁	Set up job	2026-12-31T11:03:46.0202073Z Cloud: Azure
+代码库自身门禁	Set up job	2026-12-31T11:03:46.0202752Z ##[endgroup]
+代码库自身门禁	Set up job	2026-12-31T11:03:46.0204334Z ##[group]Operating System
+代码库自身门禁	Set up job	2026-12-31T11:03:46.0205178Z Ubuntu
+代码库自身门禁	Set up job	2026-12-31T11:03:46.0205987Z 26.04.1
+代码库自身门禁	Set up job	2026-12-31T11:03:46.0206593Z LTS
+代码库自身门禁	Set up job	2026-12-31T11:03:46.0207323Z ##[endgroup]
+代码库自身门禁	Set up job	2026-12-31T11:03:46.0207995Z ##[group]Runner Image
+代码库自身门禁	Set up job	2026-12-31T11:03:46.0208916Z Image: ubuntu-26.04
+代码库自身门禁	Set up job	2026-12-31T11:03:46.0209645Z Version: 20261214.36.1
+代码库自身门禁	Set up job	2026-12-31T11:03:46.0210921Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+代码库自身门禁	Set up job	2026-12-31T11:03:46.0213178Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+代码库自身门禁	Set up job	2026-12-31T11:03:46.0214525Z ##[endgroup]
+代码库自身门禁	Set up job	2026-12-31T11:03:46.0216045Z ##[group]GITHUB_TOKEN Permissions
+代码库自身门禁	Set up job	2026-12-31T11:03:46.0218398Z Contents: read
+代码库自身门禁	Set up job	2026-12-31T11:03:46.0219134Z Metadata: read
+代码库自身门禁	Set up job	2026-12-31T11:03:46.0219826Z ##[endgroup]
+代码库自身门禁	Set up job	2026-12-31T11:03:46.0222623Z Secret source: Actions
+代码库自身门禁	Set up job	2026-12-31T11:03:46.0223732Z Cache mode: write
+代码库自身门禁	Set up job	2026-12-31T11:03:46.0225075Z Prepare workflow directory
+代码库自身门禁	Set up job	2026-12-31T11:03:46.0552979Z Prepare all required actions
+代码库自身门禁	Set up job	2026-12-31T11:03:46.0632571Z Getting action download info
+代码库自身门禁	Set up job	2026-12-31T11:03:46.2823843Z Download action repository 'actions/checkout@v5' (SHA:fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09)
+代码库自身门禁	Set up job	2026-12-31T11:03:46.5335878Z Complete job name: 代码库自身门禁
+代码库自身门禁	Run actions/checkout@v5	﻿2026-12-31T11:03:46.6108296Z ##[group]Run actions/checkout@v5
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.6109047Z with:
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.6109410Z   repository: LL728/mooniso
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.6112309Z   token: ***
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.6112693Z   ssh-strict: true
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.6113051Z   ssh-user: git
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.6113412Z   persist-credentials: true
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.6113803Z   clean: true
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.6114173Z   sparse-checkout-cone-mode: true
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.6114591Z   fetch-depth: 1
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.6114944Z   fetch-tags: false
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.6115302Z   show-progress: true
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.6115808Z   lfs: false
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.6116154Z   submodules: false
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.6116517Z   set-safe-directory: true
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.6116929Z   allow-unsafe-pr-checkout: false
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.6117510Z ##[endgroup]
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.6931050Z Syncing repository: LL728/mooniso
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.6933033Z ##[group]Getting Git version info
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.6933937Z Working directory is '/home/runner/work/mooniso/mooniso'
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.7708062Z [command]/usr/bin/git version
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.7745836Z git version 2.56.1
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.7762168Z ##[endgroup]
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.7775058Z Temporarily overriding HOME='/home/runner/work/_temp/9cc505e9-caed-46ec-85aa-0110099b795f' before making global git config changes
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.7777131Z Adding repository directory to the temporary git global config as a safe directory
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.7779781Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/mooniso/mooniso
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.7827625Z Deleting the contents of '/home/runner/work/mooniso/mooniso'
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.7830852Z ##[group]Initializing the repository
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.7834663Z [command]/usr/bin/git init /home/runner/work/mooniso/mooniso
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.7906651Z hint: Using 'master' as the name for the initial branch. This default branch name
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.7907816Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.7908878Z hint: to use in all of your new repositories, which will suppress this warning,
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.7909530Z hint: call:
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.7910255Z hint:
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.7910730Z hint: 	git config --global init.defaultBranch <name>
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.7911335Z hint:
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.7911876Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.7912879Z hint: 'development'. The just-created branch can be renamed via this command:
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.7913850Z hint:
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.7914429Z hint: 	git branch -m <name>
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.7915128Z hint:
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.7916121Z hint: Disable this message with "git config set advice.defaultBranchName false"
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.7917018Z Initialized empty Git repository in /home/runner/work/mooniso/mooniso/.git/
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.7923188Z [command]/usr/bin/git remote add origin https://github.com/LL728/mooniso
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.7964288Z ##[endgroup]
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.7964950Z ##[group]Disabling automatic garbage collection
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.7967332Z [command]/usr/bin/git config --local gc.auto 0
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.7993148Z ##[endgroup]
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.7993773Z ##[group]Setting up auth
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.7998482Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.8025182Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.8346890Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.8378327Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.8619044Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.8651973Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.8887361Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.8922676Z ##[endgroup]
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.8923678Z ##[group]Fetching the repository
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:46.8931510Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +003fbfb26f14b5bd3a356489caa1d4790116724c:refs/remotes/origin/master
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:47.4102014Z From https://github.com/LL728/mooniso
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:47.4104421Z  * [new ref]         003fbfb26f14b5bd3a356489caa1d4790116724c -> origin/master
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:47.4108451Z ##[endgroup]
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:47.4110012Z ##[group]Determining the checkout info
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:47.4114624Z ##[endgroup]
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:47.4115935Z [command]/usr/bin/git sparse-checkout disable
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:47.4860975Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:47.4915041Z ##[group]Checking out the ref
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:47.4918828Z [command]/usr/bin/git checkout --progress --force -B master refs/remotes/origin/master
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:47.5397537Z Reset branch 'master'
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:47.5409158Z branch 'master' set up to track 'origin/master'.
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:47.5417816Z ##[endgroup]
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:47.5474405Z [command]/usr/bin/git log -1 --format=%H
+代码库自身门禁	Run actions/checkout@v5	2026-12-31T11:03:47.5496085Z 003fbfb26f14b5bd3a356489caa1d4790116724c
+代码库自身门禁	安装 MoonBit	﻿2026-12-31T11:03:47.6045096Z ##[group]Run curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+代码库自身门禁	安装 MoonBit	2026-12-31T11:03:47.6047470Z ^[[36;1mcurl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash^[[0m
+代码库自身门禁	安装 MoonBit	2026-12-31T11:03:47.6048961Z ^[[36;1mecho "$HOME/.moon/bin" >> "$GITHUB_PATH"^[[0m
+代码库自身门禁	安装 MoonBit	2026-12-31T11:03:47.6087290Z shell: /usr/bin/bash -e {0}
+代码库自身门禁	安装 MoonBit	2026-12-31T11:03:47.6088315Z ##[endgroup]
+代码库自身门禁	安装 MoonBit	2026-12-31T11:03:48.0763478Z Downloading moonbit ...
+代码库自身门禁	安装 MoonBit	2026-12-31T11:03:48.1811512Z 
+代码库自身门禁	安装 MoonBit	2026-12-31T11:03:48.2826272Z ###############                                                           21.0%
+代码库自身门禁	安装 MoonBit	2026-12-31T11:03:48.3682467Z ###########################################                               59.8%
+代码库自身门禁	安装 MoonBit	2026-12-31T11:03:48.3684546Z ######################################################################## 100.0%
+代码库自身门禁	安装 MoonBit	2026-12-31T11:03:49.5041781Z Downloading core ...
+代码库自身门禁	安装 MoonBit	2026-12-31T11:03:49.5717889Z 
+代码库自身门禁	安装 MoonBit	2026-12-31T11:03:49.5718534Z ######################################################################## 100.0%
+代码库自身门禁	安装 MoonBit	2026-12-31T11:03:49.6547019Z Bundling core ...
+代码库自身门禁	安装 MoonBit	2026-12-31T11:03:57.0040820Z Finished. moon: ran 781 tasks, now up to date
+代码库自身门禁	安装 MoonBit	2026-12-31T11:03:57.0366995Z moonbit was installed successfully to ~/.moon 
+代码库自身门禁	安装 MoonBit	2026-12-31T11:03:57.0372197Z To verify the downloaded binaries, check https://www.moonbitlang.com/download#verifying-binaries for instructions.
+代码库自身门禁	安装 MoonBit	2026-12-31T11:03:57.0373147Z To know how to add shell completions, run 'moon shell-completion --help'
+代码库自身门禁	安装 MoonBit	2026-12-31T11:03:57.0421151Z Added "~/.moon/bin" to $PATH in "~/.bashrc" 
+代码库自身门禁	安装 MoonBit	2026-12-31T11:03:57.0421570Z To get started, run: 
+代码库自身门禁	安装 MoonBit	2026-12-31T11:03:57.0424170Z   source ~/.bashrc 
+代码库自身门禁	安装 MoonBit	2026-12-31T11:03:57.0424448Z   moon help 
+代码库自身门禁	工具链版本门禁（moonc >= 1.0.0-rc3，留证并校验）	﻿2026-12-31T11:03:57.0464256Z ##[group]Run moon version --all
+代码库自身门禁	工具链版本门禁（moonc >= 1.0.0-rc3，留证并校验）	2026-12-31T11:03:57.0464571Z ^[[36;1mmoon version --all^[[0m
+代码库自身门禁	工具链版本门禁（moonc >= 1.0.0-rc3，留证并校验）	2026-12-31T11:03:57.0464772Z ^[[36;1mpython3 -c '^[[0m
+代码库自身门禁	工具链版本门禁（moonc >= 1.0.0-rc3，留证并校验）	2026-12-31T11:03:57.0464968Z ^[[36;1mimport re, subprocess, sys^[[0m
+代码库自身门禁	工具链版本门禁（moonc >= 1.0.0-rc3，留证并校验）	2026-12-31T11:03:57.0465357Z ^[[36;1mout = subprocess.run(["moon", "version", "--all"], capture_output=True, text=True, check=True).stdout^[[0m
+代码库自身门禁	工具链版本门禁（moonc >= 1.0.0-rc3，留证并校验）	2026-12-31T11:03:57.0465971Z ^[[36;1mprint(out, end="")^[[0m
+代码库自身门禁	工具链版本门禁（moonc >= 1.0.0-rc3，留证并校验）	2026-12-31T11:03:57.0466285Z ^[[36;1mm = re.search(r"^moonc\s+v?(\d+\.\d+\.\d+)(?:-([0-9A-Za-z.-]+))?", out, re.M)^[[0m
+代码库自身门禁	工具链版本门禁（moonc >= 1.0.0-rc3，留证并校验）	2026-12-31T11:03:57.0466590Z ^[[36;1mif not m:^[[0m
+代码库自身门禁	工具链版本门禁（moonc >= 1.0.0-rc3，留证并校验）	2026-12-31T11:03:57.0466797Z ^[[36;1m    print("未解析到 moonc 版本行"); sys.exit(1)^[[0m
+代码库自身门禁	工具链版本门禁（moonc >= 1.0.0-rc3，留证并校验）	2026-12-31T11:03:57.0467059Z ^[[36;1mcore, pre = m.group(1), m.group(2)^[[0m
+代码库自身门禁	工具链版本门禁（moonc >= 1.0.0-rc3，留证并校验）	2026-12-31T11:03:57.0467350Z ^[[36;1mdef core_key(s): return tuple(int(x) for x in s.split("."))^[[0m
+代码库自身门禁	工具链版本门禁（moonc >= 1.0.0-rc3，留证并校验）	2026-12-31T11:03:57.0467633Z ^[[36;1mdef pre_key(p):^[[0m
+代码库自身门禁	工具链版本门禁（moonc >= 1.0.0-rc3，留证并校验）	2026-12-31T11:03:57.0467834Z ^[[36;1m    if not p: return (1,)^[[0m
+代码库自身门禁	工具链版本门禁（moonc >= 1.0.0-rc3，留证并校验）	2026-12-31T11:03:57.0468064Z ^[[36;1m    mm = re.match(r"^([A-Za-z]+)(\d+)", p)^[[0m
+代码库自身门禁	工具链版本门禁（moonc >= 1.0.0-rc3，留证并校验）	2026-12-31T11:03:57.0468417Z ^[[36;1m    return (0, mm.group(1), int(mm.group(2))) if mm else (0, p)^[[0m
+代码库自身门禁	工具链版本门禁（moonc >= 1.0.0-rc3，留证并校验）	2026-12-31T11:03:57.0468710Z ^[[36;1mif core_key(core) > (1, 0, 0): ok = True^[[0m
+代码库自身门禁	工具链版本门禁（moonc >= 1.0.0-rc3，留证并校验）	2026-12-31T11:03:57.0468968Z ^[[36;1melif core_key(core) < (1, 0, 0): ok = False^[[0m
+代码库自身门禁	工具链版本门禁（moonc >= 1.0.0-rc3，留证并校验）	2026-12-31T11:03:57.0469219Z ^[[36;1melse: ok = pre_key(pre) >= (0, "rc", 3)^[[0m
+代码库自身门禁	工具链版本门禁（moonc >= 1.0.0-rc3，留证并校验）	2026-12-31T11:03:57.0469479Z ^[[36;1mlabel = core + ("-" + pre if pre else "")^[[0m
+代码库自身门禁	工具链版本门禁（moonc >= 1.0.0-rc3，留证并校验）	2026-12-31T11:03:57.0469734Z ^[[36;1mmsg = "满足" if ok else "不满足"^[[0m
+代码库自身门禁	工具链版本门禁（moonc >= 1.0.0-rc3，留证并校验）	2026-12-31T11:03:57.0469992Z ^[[36;1mprint("moonc %s 验收下限 1.0.0-rc3 -> %s" % (label, msg))^[[0m
+代码库自身门禁	工具链版本门禁（moonc >= 1.0.0-rc3，留证并校验）	2026-12-31T11:03:57.0470261Z ^[[36;1msys.exit(0 if ok else 1)^[[0m
+代码库自身门禁	工具链版本门禁（moonc >= 1.0.0-rc3，留证并校验）	2026-12-31T11:03:57.0470459Z ^[[36;1m'^[[0m
+代码库自身门禁	工具链版本门禁（moonc >= 1.0.0-rc3，留证并校验）	2026-12-31T11:03:57.0506685Z shell: /usr/bin/bash -e {0}
+代码库自身门禁	工具链版本门禁（moonc >= 1.0.0-rc3，留证并校验）	2026-12-31T11:03:57.0506930Z ##[endgroup]
+代码库自身门禁	工具链版本门禁（moonc >= 1.0.0-rc3，留证并校验）	2026-12-31T11:03:57.0642520Z moon 0.1.20261218 (6ec65ea 2026-12-18) ~/.moon/bin/moon
+代码库自身门禁	工具链版本门禁（moonc >= 1.0.0-rc3，留证并校验）	2026-12-31T11:03:57.0642975Z moonc v1.0.0-rc3+59b6157b9 (2026-12-22) ~/.moon/bin/moonc
+代码库自身门禁	工具链版本门禁（moonc >= 1.0.0-rc3，留证并校验）	2026-12-31T11:03:57.0643340Z moonrun 0.1.20261218 (6ec65ea 2026-12-18) ~/.moon/bin/moonrun
+代码库自身门禁	工具链版本门禁（moonc >= 1.0.0-rc3，留证并校验）	2026-12-31T11:03:57.0906859Z moon 0.1.20261218 (6ec65ea 2026-12-18) ~/.moon/bin/moon
+代码库自身门禁	工具链版本门禁（moonc >= 1.0.0-rc3，留证并校验）	2026-12-31T11:03:57.0907405Z moonc v1.0.0-rc3+59b6157b9 (2026-12-22) ~/.moon/bin/moonc
+代码库自身门禁	工具链版本门禁（moonc >= 1.0.0-rc3，留证并校验）	2026-12-31T11:03:57.0907748Z moonrun 0.1.20261218 (6ec65ea 2026-12-18) ~/.moon/bin/moonrun
+代码库自身门禁	工具链版本门禁（moonc >= 1.0.0-rc3，留证并校验）	2026-12-31T11:03:57.0908289Z moonc 1.0.0-rc3 验收下限 1.0.0-rc3 -> 满足
+代码库自身门禁	更新注册表索引	﻿2026-12-31T11:03:57.0974860Z ##[group]Run moon update
+代码库自身门禁	更新注册表索引	2026-12-31T11:03:57.0975100Z ^[[36;1mmoon update^[[0m
+代码库自身门禁	更新注册表索引	2026-12-31T11:03:57.1009200Z shell: /usr/bin/bash -e {0}
+代码库自身门禁	更新注册表索引	2026-12-31T11:03:57.1009419Z ##[endgroup]
+代码库自身门禁	更新注册表索引	2026-12-31T11:03:58.8381023Z Registry index cloned successfully
+代码库自身门禁	更新注册表索引	2026-12-31T11:03:59.3345397Z Symbols updated successfully
+代码库自身门禁	风格（moon fmt --check）	﻿2026-12-31T11:03:59.3384693Z ##[group]Run moon fmt --check
+代码库自身门禁	风格（moon fmt --check）	2026-12-31T11:03:59.3384948Z ^[[36;1mmoon fmt --check^[[0m
+代码库自身门禁	风格（moon fmt --check）	2026-12-31T11:03:59.3417826Z shell: /usr/bin/bash -e {0}
+代码库自身门禁	风格（moon fmt --check）	2026-12-31T11:03:59.3418049Z ##[endgroup]
+代码库自身门禁	风格（moon fmt --check）	2026-12-31T11:03:59.5023329Z Finished. moon: ran 58 tasks, now up to date
+代码库自身门禁	静态检查 —— 任何警告按错误处理	﻿2026-12-31T11:03:59.5057097Z ##[group]Run moon check --target wasm-gc --deny-warn
+代码库自身门禁	静态检查 —— 任何警告按错误处理	2026-12-31T11:03:59.5057422Z ^[[36;1mmoon check --target wasm-gc --deny-warn^[[0m
+代码库自身门禁	静态检查 —— 任何警告按错误处理	2026-12-31T11:03:59.5090152Z shell: /usr/bin/bash -e {0}
+代码库自身门禁	静态检查 —— 任何警告按错误处理	2026-12-31T11:03:59.5090371Z ##[endgroup]
+代码库自身门禁	静态检查 —— 任何警告按错误处理	2026-12-31T11:03:59.5212972Z Downloading moonbitlang/x@0.5.7
+代码库自身门禁	静态检查 —— 任何警告按错误处理	2026-12-31T11:04:00.1489417Z Finished. moon: ran 19 tasks, now up to date
+代码库自身门禁	构建 wasm-gc 产物	﻿2026-12-31T11:04:00.1536005Z ##[group]Run moon build --target wasm-gc
+代码库自身门禁	构建 wasm-gc 产物	2026-12-31T11:04:00.1536306Z ^[[36;1mmoon build --target wasm-gc^[[0m
+代码库自身门禁	构建 wasm-gc 产物	2026-12-31T11:04:00.1568255Z shell: /usr/bin/bash -e {0}
+代码库自身门禁	构建 wasm-gc 产物	2026-12-31T11:04:00.1568458Z ##[endgroup]
+代码库自身门禁	构建 wasm-gc 产物	2026-12-31T11:04:00.4185447Z Finished. moon: ran 11 tasks, now up to date
+代码库自身门禁	构建 wasm-gc 产物	2026-12-31T11:04:00.4185997Z Artifacts:
+代码库自身门禁	构建 wasm-gc 产物	2026-12-31T11:04:00.4186558Z   LL728/mooniso/cmd/main              wasm-gc  /home/runner/work/mooniso/mooniso/_build/wasm-gc/debug/build/cmd/main/main.wasm
+代码库自身门禁	构建 wasm-gc 产物	2026-12-31T11:04:00.4187744Z   LL728/mooniso/examples/readme_demo  wasm-gc  /home/runner/work/mooniso/mooniso/_build/wasm-gc/debug/build/examples/readme_demo/readme_demo.wasm
+代码库自身门禁	构建 wasm-gc 产物	2026-12-31T11:04:00.4188957Z   LL728/mooniso/examples/roundtrip    wasm-gc  /home/runner/work/mooniso/mooniso/_build/wasm-gc/debug/build/examples/roundtrip/roundtrip.wasm
+代码库自身门禁	Post Run actions/checkout@v5	﻿2026-12-31T11:04:00.4304008Z Post job cleanup.
+代码库自身门禁	Post Run actions/checkout@v5	2026-12-31T11:04:00.4990358Z [command]/usr/bin/git version
+代码库自身门禁	Post Run actions/checkout@v5	2026-12-31T11:04:00.5030428Z git version 2.56.1
+代码库自身门禁	Post Run actions/checkout@v5	2026-12-31T11:04:00.5063704Z Temporarily overriding HOME='/home/runner/work/_temp/627bd453-964a-4475-86bb-0285de718ee6' before making global git config changes
+代码库自身门禁	Post Run actions/checkout@v5	2026-12-31T11:04:00.5064761Z Adding repository directory to the temporary git global config as a safe directory
+代码库自身门禁	Post Run actions/checkout@v5	2026-12-31T11:04:00.5068120Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/mooniso/mooniso
+代码库自身门禁	Post Run actions/checkout@v5	2026-12-31T11:04:00.5108492Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+代码库自身门禁	Post Run actions/checkout@v5	2026-12-31T11:04:00.5142096Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+代码库自身门禁	Post Run actions/checkout@v5	2026-12-31T11:04:00.5428868Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+代码库自身门禁	Post Run actions/checkout@v5	2026-12-31T11:04:00.5466329Z http.https://github.com/.extraheader
+代码库自身门禁	Post Run actions/checkout@v5	2026-12-31T11:04:00.5474907Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+代码库自身门禁	Post Run actions/checkout@v5	2026-12-31T11:04:00.5511739Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+代码库自身门禁	Post Run actions/checkout@v5	2026-12-31T11:04:00.5777433Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+代码库自身门禁	Post Run actions/checkout@v5	2026-12-31T11:04:00.5818093Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+代码库自身门禁	Complete job	﻿2026-12-31T11:04:00.6192549Z Cleaning up orphan processes
+单元测试 / wasm-gc	UNKNOWN STEP	﻿2026-12-31T11:03:45.9611025Z Current runner version: '2.338.2'
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:45.9638478Z ##[group]Runner Image Provisioner
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:45.9639530Z Hosted Compute Agent
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:45.9640242Z Version: 20261207.648
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:45.9641031Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:45.9641911Z Build Date: 2026-12-07T12:11:09Z
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:45.9642712Z Worker ID: {be4e6d9e-3781-49d9-b19a-e27b06bc1e3b}
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:45.9643671Z Region: eastus2
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:45.9644341Z Cloud: Azure
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:45.9644994Z ##[endgroup]
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:45.9646902Z ##[group]Operating System
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:45.9647655Z Ubuntu
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:45.9648382Z 26.04.1
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:45.9649055Z LTS
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:45.9649678Z ##[endgroup]
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:45.9650401Z ##[group]Runner Image
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:45.9651138Z Image: ubuntu-26.04
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:45.9651930Z Version: 20261214.36.1
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:45.9653608Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:45.9656095Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:45.9657559Z ##[endgroup]
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:45.9659028Z ##[group]GITHUB_TOKEN Permissions
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:45.9661372Z Contents: read
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:45.9662186Z Metadata: read
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:45.9662852Z ##[endgroup]
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:45.9665564Z Secret source: Actions
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:45.9666897Z Cache mode: write
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:45.9668155Z Prepare workflow directory
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:46.0041135Z Prepare all required actions
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:46.0120646Z Getting action download info
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:46.2673783Z Download action repository 'actions/checkout@v5' (SHA:fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09)
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:46.5367147Z Download action repository 'actions/setup-node@v5' (SHA:a0853c24544627f65ddf259abe73b1d18a591444)
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:46.8241595Z Complete job name: 单元测试 / wasm-gc
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:46.8901128Z ##[group]Run actions/checkout@v5
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:46.8901919Z with:
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:46.8902329Z   repository: LL728/mooniso
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:46.8905889Z   token: ***
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:46.8906435Z   ssh-strict: true
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:46.8906828Z   ssh-user: git
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:46.8907232Z   persist-credentials: true
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:46.8907674Z   clean: true
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:46.8908074Z   sparse-checkout-cone-mode: true
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:46.8908552Z   fetch-depth: 1
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:46.8908931Z   fetch-tags: false
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:46.8909329Z   show-progress: true
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:46.8909729Z   lfs: false
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:46.8910104Z   submodules: false
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:46.8910504Z   set-safe-directory: true
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:46.8910957Z   allow-unsafe-pr-checkout: false
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:46.8911580Z ##[endgroup]
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:46.9780533Z Syncing repository: LL728/mooniso
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:46.9782983Z ##[group]Getting Git version info
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:46.9784213Z Working directory is '/home/runner/work/mooniso/mooniso'
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:47.0115505Z [command]/usr/bin/git version
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:47.0163449Z git version 2.56.1
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:47.0185368Z ##[endgroup]
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:47.0194784Z Temporarily overriding HOME='/home/runner/work/_temp/26d589d8-f5ee-4e4e-a2d8-6e1d2bc56e2a' before making global git config changes
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:47.0196896Z Adding repository directory to the temporary git global config as a safe directory
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:47.0198720Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/mooniso/mooniso
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:47.0752556Z Deleting the contents of '/home/runner/work/mooniso/mooniso'
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:47.0755139Z ##[group]Initializing the repository
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:47.0759877Z [command]/usr/bin/git init /home/runner/work/mooniso/mooniso
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:47.1261540Z hint: Using 'master' as the name for the initial branch. This default branch name
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:47.1262688Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:47.1263586Z hint: to use in all of your new repositories, which will suppress this warning,
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:47.1264582Z hint: call:
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:47.1265027Z hint:
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:47.1265610Z hint: 	git config --global init.defaultBranch <name>
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:47.1266428Z hint:
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:47.1267008Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:47.1267869Z hint: 'development'. The just-created branch can be renamed via this command:
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:47.1268583Z hint:
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:47.1269111Z hint: 	git branch -m <name>
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:47.1269830Z hint:
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:47.1270749Z hint: Disable this message with "git config set advice.defaultBranchName false"
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:47.1271805Z Initialized empty Git repository in /home/runner/work/mooniso/mooniso/.git/
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:47.1281025Z [command]/usr/bin/git remote add origin https://github.com/LL728/mooniso
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:47.1325886Z ##[endgroup]
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:47.1326821Z ##[group]Disabling automatic garbage collection
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:47.1328938Z [command]/usr/bin/git config --local gc.auto 0
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:47.1362393Z ##[endgroup]
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:47.1363066Z ##[group]Setting up auth
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:47.1363786Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:47.1390182Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:47.1990126Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:47.2019764Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:47.2259388Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:47.2289248Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:47.2524708Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:47.2560453Z ##[endgroup]
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:47.2568252Z ##[group]Fetching the repository
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:47.2570499Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +003fbfb26f14b5bd3a356489caa1d4790116724c:refs/remotes/origin/master
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:48.1954678Z From https://github.com/LL728/mooniso
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:48.1957714Z  * [new ref]         003fbfb26f14b5bd3a356489caa1d4790116724c -> origin/master
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:48.1969593Z ##[endgroup]
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:48.1970914Z ##[group]Determining the checkout info
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:48.1972267Z ##[endgroup]
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:48.1973181Z [command]/usr/bin/git sparse-checkout disable
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:48.2019043Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:48.2051334Z ##[group]Checking out the ref
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:48.2055391Z [command]/usr/bin/git checkout --progress --force -B master refs/remotes/origin/master
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:48.2289677Z Reset branch 'master'
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:48.2293235Z branch 'master' set up to track 'origin/master'.
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:48.2301972Z ##[endgroup]
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:48.2347181Z [command]/usr/bin/git log -1 --format=%H
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:48.2369928Z 003fbfb26f14b5bd3a356489caa1d4790116724c
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:48.2777065Z ##[group]Run actions/setup-node@v5
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:48.2778065Z with:
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:48.2778772Z   node-version: 24
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:48.2779562Z   always-auth: false
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:48.2780362Z   check-latest: false
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:48.2788796Z   token: ***
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:48.2789569Z   package-manager-cache: true
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:48.2790445Z ##[endgroup]
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:48.4046029Z Found in cache @ /opt/hostedtoolcache/node/24.24.0/x64
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:48.4049228Z (node:2122) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:48.4051674Z (Use `node --trace-deprecation ...` to show where the warning was created)
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:48.4053826Z ##[group]Environment details
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:49.0713177Z node: v24.24.0
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:49.0713706Z npm: 11.21.3
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:49.0713973Z yarn: 1.22.22
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:49.0714840Z ##[endgroup]
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:49.1052008Z ##[group]Run curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:49.1052549Z ^[[36;1mcurl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash^[[0m
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:49.1052898Z ^[[36;1mecho "$HOME/.moon/bin" >> "$GITHUB_PATH"^[[0m
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:49.1097744Z shell: /usr/bin/bash -e {0}
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:49.1097973Z ##[endgroup]
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:49.8365243Z Downloading moonbit ...
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:49.9406466Z 
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:50.0417861Z #############                                                             18.7%
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:50.1043544Z #################################################                         68.9%
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:50.1044203Z ######################################################################## 100.0%
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:51.2270283Z Downloading core ...
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:51.2961207Z 
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:51.2962014Z ######################################################################## 100.0%
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:51.3675597Z Bundling core ...
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:58.7753185Z Finished. moon: ran 781 tasks, now up to date
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:58.8068233Z moonbit was installed successfully to ~/.moon 
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:58.8069244Z To verify the downloaded binaries, check https://www.moonbitlang.com/download#verifying-binaries for instructions.
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:58.8070283Z To know how to add shell completions, run 'moon shell-completion --help'
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:58.8122241Z Added "~/.moon/bin" to $PATH in "~/.bashrc" 
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:58.8122685Z To get started, run: 
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:58.8123357Z   source ~/.bashrc 
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:58.8123681Z   moon help 
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:58.8157837Z ##[group]Run moon version --all
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:58.8158089Z ^[[36;1mmoon version --all^[[0m
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:58.8191278Z shell: /usr/bin/bash -e {0}
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:58.8191484Z ##[endgroup]
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:58.8325893Z moon 0.1.20261218 (6ec65ea 2026-12-18) ~/.moon/bin/moon
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:58.8326586Z moonc v1.0.0-rc3+59b6157b9 (2026-12-22) ~/.moon/bin/moonc
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:58.8326956Z moonrun 0.1.20261218 (6ec65ea 2026-12-18) ~/.moon/bin/moonrun
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:58.8355130Z ##[group]Run moon update
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:58.8355360Z ^[[36;1mmoon update^[[0m
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:58.8385591Z shell: /usr/bin/bash -e {0}
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:03:58.8385805Z ##[endgroup]
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:04:00.5640780Z Registry index cloned successfully
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:04:01.1295213Z Symbols updated successfully
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:04:01.1334571Z ##[group]Run moon test --target wasm-gc
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:04:01.1334859Z ^[[36;1mmoon test --target wasm-gc^[[0m
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:04:01.1368259Z shell: /usr/bin/bash -e {0}
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:04:01.1368466Z ##[endgroup]
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:04:01.1492021Z Downloading moonbitlang/x@0.5.7
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:04:02.3877277Z host_bytes=41046
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:04:02.4323767Z Total tests: 167, passed: 167, failed: 0.
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:04:02.4424190Z Post job cleanup.
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:04:02.5425226Z (node:3920) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:04:02.5425971Z (Use `node --trace-deprecation ...` to show where the warning was created)
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:04:02.5620995Z Post job cleanup.
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:04:02.6341948Z [command]/usr/bin/git version
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:04:02.6379375Z git version 2.56.1
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:04:02.6412176Z Temporarily overriding HOME='/home/runner/work/_temp/9edd667d-2feb-4e90-bfbe-9f5ce8a176f8' before making global git config changes
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:04:02.6412995Z Adding repository directory to the temporary git global config as a safe directory
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:04:02.6416483Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/mooniso/mooniso
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:04:02.6452988Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:04:02.6484024Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:04:02.6748773Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:04:02.6776023Z http.https://github.com/.extraheader
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:04:02.6785575Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:04:02.6816626Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:04:02.7085803Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:04:02.7120720Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+单元测试 / wasm-gc	UNKNOWN STEP	2026-12-31T11:04:02.7480613Z Cleaning up orphan processes
