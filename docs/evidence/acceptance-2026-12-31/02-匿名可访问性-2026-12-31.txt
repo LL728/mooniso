@@ -1,0 +1,21 @@
+# 无凭据（未登录、无 token、无 gh 认证）访问 GitHub 的原始响应
+# 采集时间：2026-12-31 18:48:03 +08:00；主机 DESKTOP-R5U7HMK；工具 curl.exe（Windows 自带）
+
+$ curl -sS -D repo.hdr -H "User-Agent: curl/8" https://api.github.com/repos/LL728/mooniso
+HTTP/1.1 200 OK
+OAuth scope header: 
+raw JSON (selected):
+  full_name=LL728/mooniso  private=False  default_branch=master  license=Apache-2.0  pushed_at=2026/12/30 15:15:57  size=7019KB
+  html_url=https://github.com/LL728/mooniso
+  open_issues_count=0  has_issues=True  has_wiki=True
+
+$ curl -sS -H "User-Agent: curl/8" https://api.github.com/repos/LL728/mooniso/commits/master
+  master head sha = 03e3cf6d5101ae97643d578b6ca2d7a33c0d20c9
+  commit date    = 12/30/2026 15:16:38
+  commit message = docs: 证据指向最新 run，修正包内排除资源的引用
+
+$ curl -sS -H "User-Agent: curl/8" https://github.com/LL728/mooniso
+  HTTP 200, html bytes=286739, 页面出现 "Sign in"=True（未登录页面自身特征，不代表私有）
+  页面出现仓库名 "LL728/mooniso"=True; 出现 "Apache-2.0"=True
+
+判定：未登录即可读取仓库元数据、提交与页面 HTML（private=false / HTTP 200），满足“GitHub 公开”。

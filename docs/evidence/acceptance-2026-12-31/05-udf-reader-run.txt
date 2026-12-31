@@ -1,0 +1,38 @@
+# 外部 UDF 1.02 映像用 mooniso CLI 读取的原始输出：2026-12-31
+# image: D:\Temp\mooniso-udf\udf102.img
+# host: DESKTOP-R5U7HMK
+
+$ sha256 / size
+sha256=5559f279ae1b225c589a2e7fccab3d1bf12f33f503173ad39af90bbe1cdc17b3
+bytes=16777216
+exit=0
+
+$ moon run --target wasm-gc cmd/main -- udf-ls img /
+ERROR	truncated image	[E119-TRUNCATED]
+exit=1
+
+$ moon run --target js cmd/main -- udf-ls img /
+ERROR	truncated image	[E119-TRUNCATED]
+exit=1
+
+$ moon run --target wasm-gc cmd/main -- udf-cat img /hello.txt
+ERROR	truncated image	[E119-TRUNCATED]
+exit=1
+
+$ moon run --target js cmd/main -- udf-cat img /hello.txt
+ERROR	truncated image	[E119-TRUNCATED]
+exit=1
+
+$ moon run --target wasm-gc cmd/main -- verify img
+ERROR	not an ISO 9660 image (missing CD001)	[E119-SIGNATURE]
+exit=1
+
+$ moon run --target js cmd/main -- verify img
+ERROR	not an ISO 9660 image (missing CD001)	[E119-SIGNATURE]
+exit=1
+
+$ CONTROL: moon run --target wasm-gc cmd/main -- udf-ls tools/corpus/udf.iso /
+Docs	dir	140
+hello.txt	file	10
+exit=0
+

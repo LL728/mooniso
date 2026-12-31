@@ -1,0 +1,131 @@
+# 基线记录 raw（生成命令见每段前的 $ 行）
+# machine: DESKTOP-R5U7HMK / repo: D:\moonbit项目\mooniso
+# generated: 2026-12-31 18:44:20 +08:00
+
+$ git rev-parse HEAD
+03e3cf6d5101ae97643d578b6ca2d7a33c0d20c9
+
+$ git log -1 --format="%H %ci %s"
+03e3cf6d5101ae97643d578b6ca2d7a33c0d20c9 2026-12-30 23:16:38 +0800 docs: 证据指向最新 run，修正包内排除资源的引用
+
+$ git rev-list --count HEAD
+171
+
+$ git rev-list --count v0.7.14 / v0.7.11 / v0.7.8
+148
+132
+101
+
+$ git rev-parse v0.7.14 (commit) / tag object
+63739aef2cd7665fdd0a76d3f63475da40c8fded
+eaf980f09e9c57931c2f8a13cfa74b42bf3af4c9
+
+$ git status --porcelain
+
+
+$ git diff --stat v0.7.14 HEAD -- impl cmd examples facade.mbt moon.mod
+
+
+$ git diff --name-status v0.7.14 HEAD (全部，只有 docs/tools/README/CHANGELOG)
+A	.gitattributes
+M	.github/workflows/ci.yml
+M	.gitignore
+A	.moonignore
+M	CHANGELOG.md
+M	README.md
+M	THIRD_PARTY_NOTICES.md
+M	docs/acceptance-2026-12-12.md
+M	docs/acceptance.md
+M	docs/ai-disclosure.md
+A	docs/archive/ci-evidence-48978468788.txt
+A	docs/archive/ci-evidence-48981071890.txt
+A	docs/archive/ci-evidence-48988351997.txt
+A	docs/archive/ci-evidence-48992196408.txt
+A	docs/archive/ci-evidence-48995331362.txt
+A	docs/archive/ci-evidence-49322099070.txt
+A	docs/archive/ci-evidence-49323272864.txt
+A	docs/archive/ci-evidence-49466276592.txt
+A	docs/archive/ci-evidence-49516990487.txt
+A	docs/archive/ci-evidence-51724474835.txt
+A	docs/archive/ci-evidence-52729601759.txt
+A	docs/archive/ci-evidence-52772544889.txt
+A	docs/charter-clauses.md
+A	docs/charter.md
+A	docs/ci-evidence-51739621348.txt
+A	docs/delivery-index.md
+M	docs/demo/README.md
+M	docs/demo/mooniso-demo-official.mp4
+M	docs/demo/mooniso-demo.mp4
+M	docs/demo/narration/manifest.json
+M	docs/demo/release-demo.iso
+A	docs/evidence/commit-distribution-2026-12-25.txt
+A	docs/evidence/github-public-evidence-2026-12-25.txt
+A	docs/evidence/github-public-evidence.txt
+A	docs/evidence/local-gate-2026-12-17.txt
+A	docs/evidence/local-gate-2026-12-25.txt
+A	docs/evidence/local-oracle-2026-12-25.txt
+A	docs/evidence/mooncakes-evidence.txt
+A	docs/evidence/package-verify-2026-12-25.txt
+M	docs/format-notes.md
+A	docs/official-site-snapshot.md
+A	docs/proposal.md
+A	docs/registry-snapshot.md
+M	docs/scope-this-round.md
+M	docs/usage-examples.md
+M	tools/demo/narrate.ps1
+M	tools/demo/official.py
+M	tools/demo/terminal_cast.py
+A	tools/oracle/anonymous_access_probe.py
+A	tools/oracle/code_stats.py
+A	tools/oracle/commit_stats.py
+A	tools/oracle/export_ci_evidence.py
+A	tools/oracle/export_public_evidence.py
+A	tools/oracle/export_registry_evidence.py
+M	tools/oracle/package_manifest.py
+
+$ git ls-remote origin HEAD refs/heads/master
+03e3cf6d5101ae97643d578b6ca2d7a33c0d20c9	HEAD
+03e3cf6d5101ae97643d578b6ca2d7a33c0d20c9	refs/heads/master
+
+$ moon version --all
+moon 0.1.20261218 (6ec65ea 2026-12-18) ~\.moon\bin\moon.exe
+moonc v1.0.0-rc3+59b6157b9 (2026-12-22) ~\.moon\bin\moonc.exe
+moonrun 0.1.20261218 (6ec65ea 2026-12-18) ~\.moon\bin\moonrun.exe
+
+$ python tools/oracle/code_stats.py --ref HEAD --ref v0.7.14 --ref v0.7.8
+ref	group	files	lines	nonblank	tests
+HEAD	impl_non_test	11	4609	4433	0
+HEAD	impl_test	37	3483	3269	167
+HEAD	cmd_main	1	691	665	0
+HEAD	facade	1	22	21	0
+HEAD	library_total	13	5322	5119	-
+v0.7.14	impl_non_test	11	4609	4433	0
+v0.7.14	impl_test	37	3483	3269	167
+v0.7.14	cmd_main	1	691	665	0
+v0.7.14	facade	1	22	21	0
+v0.7.14	library_total	13	5322	5119	-
+v0.7.8	impl_non_test	11	4380	4208	0
+v0.7.8	impl_test	33	2912	2733	138
+v0.7.8	cmd_main	1	684	658	0
+v0.7.8	facade	1	22	21	0
+v0.7.8	library_total	13	5086	4887	-
+
+$ python tools/oracle/commit_stats.py
+commits_total=171
+commits_by_date (>=10):
+  2026-11-07  27
+  2026-11-30  26
+  2026-12-12  22
+  2026-12-07  14
+  2026-11-12  11
+  2026-12-09  10
+distinct_dates=29
+empty_commits=0 
+commits_touching_mbt=54
+format_only_commits=0 
+docs_only_commits=55
+first_commit=9366e51 2026-11-07 项目初始化：moon.mod、LICENSE、CI 与 README
+
+$ gh run view 52778643060 (head 03e3cf6)
+{"conclusion":"success","head":"03e3cf6d5101ae97643d578b6ca2d7a33c0d20c9","jobs":[{"conclusion":"success","name":"单元测试 / js"},{"conclusion":"success","name":"代码库自身门禁"},{"conclusion":"success","name":"单元测试 / wasm-gc"},{"conclusion":"success","name":"独立实现对拍"}],"status":"completed"}
+

@@ -1,0 +1,17 @@
+image = D:\Temp\mooniso-boot\three.iso
+bytes = 69632  sectors = 34
+PVD ok：volume_id='MOONISO_BOOT3'  volume_space=34  root_lba=24 root_len=2048
+根目录条目：BOOT.BIN@LBA26(2048B, 扇区数 1), EFI1.IMG@LBA27(4096B, 扇区数 2), EFI2.IMG@LBA29(6144B, 扇区数 3), README.TXT@LBA32(32B, 扇区数 1)
+BRVD 在块 17，启动目录 LBA = 33
+validation entry：header_id=1 platform=0x00 checksum16=0(ok) 0x55AA=55aa
+默认入口：boot_indicator=0x88 media=0x00 load_seg=0x0000 system=0x00 sector_count=4 load_lba=26
+section 数量 = 2
+  section 1：flag=0x90 platform=0xEF catalog_entries=1 boot_indicator=0x88 load_lba=27 sector_count=4
+  section 2：flag=0x91 platform=0xEF catalog_entries=1 boot_indicator=0x88 load_lba=29 sector_count=6
+默认平台 = 0x00；section 平台序列 = ['0xEF', '0xEF']
+  BOOT.BIN：目录 extent LBA=26 长度=2048B；启动目录 load_lba=26 一致，sector_count=4 ≥ 1
+  EFI1.IMG：目录 extent LBA=27 长度=4096B；启动目录 load_lba=27 一致，sector_count=4 ≥ 2
+  EFI2.IMG：目录 extent LBA=29 长度=6144B；启动目录 load_lba=29 一致，sector_count=6 ≥ 3
+boot info table（偏移 8，56 字节）：bi_pvd=16 bi_file=26 bi_length=2048 bi_csum=0xFFFFF7D6
+校验：32 位小端字求和(bi_csum 参与) = 0x00000000 (ok)；16 位字求和 = 0xFFFF
+ALL PASS：3 个启动入口（1 BIOS + 2 UEFI section）、校验和、boot info table 均与独立解析一致

@@ -1,0 +1,287 @@
+
+# 本地门禁与示例：2026-12-31 复跑原始输出
+# start: 2026-12-31 19:00:16 +08:00  host: DESKTOP-R5U7HMK
+# repo: D:\moonbit项目\mooniso
+
+$ moon version --all
+moon 0.1.20261218 (6ec65ea 2026-12-18) ~\.moon\bin\moon.exe
+moonc v1.0.0-rc3+59b6157b9 (2026-12-22) ~\.moon\bin\moonc.exe
+moonrun 0.1.20261218 (6ec65ea 2026-12-18) ~\.moon\bin\moonrun.exe
+exit=0
+
+$ git rev-parse HEAD
+03e3cf6d5101ae97643d578b6ca2d7a33c0d20c9
+exit=0
+
+$ git status --porcelain
+?? docs/evidence/acceptance-2026-12-31/
+exit=0
+
+$ moon clean
+
+exit=0
+
+$ moon fmt --check
+Finished. moon: ran 58 tasks, now up to date
+exit=0
+
+$ moon check --target wasm-gc --deny-warn
+Finished. moon: ran 19 tasks, now up to date
+exit=0
+
+$ moon build --target wasm-gc
+Artifacts:
+Finished. moon: ran 11 tasks, now up to date
+  LL728/mooniso/cmd/main              wasm-gc  D:\moonbit项目\mooniso\_build\wasm-gc\debug\build\cmd\main\main.wasm
+  LL728/mooniso/examples/readme_demo  wasm-gc  D:\moonbit项目\mooniso\_build\wasm-gc\debug\build\examples\readme_demo\readme_demo.wasm
+  LL728/mooniso/examples/roundtrip    wasm-gc  D:\moonbit项目\mooniso\_build\wasm-gc\debug\build\examples\roundtrip\roundtrip.wasm
+exit=0
+
+$ moon test --target wasm-gc
+host_bytes=41046
+Total tests: 167, passed: 167, failed: 0.
+exit=0
+
+$ moon test --target js
+host_bytes=41046
+Total tests: 167, passed: 167, failed: 0.
+exit=0
+
+$ moon run --target js examples/roundtrip
+built image: 59392 bytes
+volume_id=MOONISO_DEMO
+joliet=true  rock_ridge=true
+/Docs	dir	2048
+/Docs/说明.txt	file	13
+/hello.txt	file	19
+content=hello from mooniso
+
+validate: directories=2 files=2 problems=0
+exit=0
+
+$ moon run --target wasm-gc examples/readme_demo
+built=59392 bytes
+MOONISO_DEMO
+/Docs	2048
+/Docs/note.md	7
+/link.txt	0
+read_file=7 bytes
+read_range=4 bytes
+validate: problems=0
+exit=0
+
+$ python tools/oracle/cli_expectations.py
+target=js
+ok   info-minimal
+ok   ls-root
+ok   ls-sub
+ok   info-files
+ok   ls-files
+ok   tree-minimal
+ok   verify-minimal
+ok   extract BIG.BIN (5000 bytes)
+ok   extract EMPTY.TXT (0 bytes)
+ok   extract TEXT.TXT (18 bytes)
+ok   ls-missing-path
+ok   extract-directory-rejected
+ok   --level 0 被拒绝（退出码 2）
+ok   --level 9 被拒绝（退出码 2）
+ok   --level abc 被拒绝（退出码 2）
+ok   --level 缺参被拒绝（退出码 2）
+ok   boot-info-table
+ok   verify exit code (sound=0, broken=1)
+ok   ls 对损坏目录记录返回 1（不再静默空列表）
+ok   extract-all 跳过坏文件名后仍导出其余成员（1 个）
+ALL PASS
+exit=0
+
+$ python tools/oracle/cli_expectations.py --target wasm-gc
+target=wasm-gc
+ok   info-minimal
+ok   ls-root
+ok   ls-sub
+ok   info-files
+ok   ls-files
+ok   tree-minimal
+ok   verify-minimal
+ok   extract BIG.BIN (5000 bytes)
+ok   extract EMPTY.TXT (0 bytes)
+ok   extract TEXT.TXT (18 bytes)
+ok   ls-missing-path
+ok   extract-directory-rejected
+ok   --level 0 被拒绝（退出码 2）
+ok   --level 9 被拒绝（退出码 2）
+ok   --level abc 被拒绝（退出码 2）
+ok   --level 缺参被拒绝（退出码 2）
+ok   boot-info-table
+ok   verify exit code (sound=0, broken=1)
+ok   ls 对损坏目录记录返回 1（不再静默空列表）
+ok   extract-all 跳过坏文件名后仍导出其余成员（1 个）
+ALL PASS
+exit=0
+
+$ python tools/oracle/pycdlib_read.py
+target=js
+ok   joliet.iso / (2 entries)
+ok   joliet.iso /资料 (2 entries)
+ok   rockridge.iso / (2 entries)
+ok   rockridge.iso /Docs (2 entries)
+ok   udf.iso / (2 entries)
+ok   udf.iso /Docs (2 entries)
+ok   boot.iso boot catalog matches pycdlib
+ALL PASS (6 directories)
+exit=0
+
+$ python tools/oracle/pycdlib_read.py --target wasm-gc
+target=wasm-gc
+ok   joliet.iso / (2 entries)
+ok   joliet.iso /资料 (2 entries)
+ok   rockridge.iso / (2 entries)
+ok   rockridge.iso /Docs (2 entries)
+ok   udf.iso / (2 entries)
+ok   udf.iso /Docs (2 entries)
+ok   boot.iso boot catalog matches pycdlib
+ALL PASS (6 directories)
+exit=0
+
+$ python tools/oracle/content_hash.py --target js
+target=js
+ok   minimal.iso    /HELLO.TXT                       17 B  sha256=897696d5fbac721f
+ok   minimal.iso    /SUB/INNER.TXT                   11 B  sha256=12178d1258007fad
+ok   files.iso      /BIG.BIN                       5000 B  sha256=34398b85297bf7d9
+ok   files.iso      /EMPTY.TXT                        0 B  sha256=e3b0c44298fc1c14
+ok   files.iso      /TEXT.TXT                        18 B  sha256=e9024f1a07d29d52
+ok   joliet.iso     /Hello.txt                       15 B  sha256=c16dc68f0a98e5ce
+ok   joliet.iso     /资料/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.txt      5 B  sha256=bbdbb75b415ee9a4
+ok   joliet.iso     /资料/说明.txt                       13 B  sha256=b3cb8a4ac6ae3c63
+ok   rockridge.iso  /Hello.txt                       19 B  sha256=2d033b8ff29fc3b9
+ok   rockridge.iso  /Docs/Note.txt                   10 B  sha256=9094abb655b0b183
+compared: images=4 dirs=7 files=10 skipped_symlinks=1 mismatches=0
+ALL PASS (content SHA256)
+exit=0
+
+$ python tools/oracle/content_hash.py --target wasm-gc
+target=wasm-gc
+ok   minimal.iso    /HELLO.TXT                       17 B  sha256=897696d5fbac721f
+ok   minimal.iso    /SUB/INNER.TXT                   11 B  sha256=12178d1258007fad
+ok   files.iso      /BIG.BIN                       5000 B  sha256=34398b85297bf7d9
+ok   files.iso      /EMPTY.TXT                        0 B  sha256=e3b0c44298fc1c14
+ok   files.iso      /TEXT.TXT                        18 B  sha256=e9024f1a07d29d52
+ok   joliet.iso     /Hello.txt                       15 B  sha256=c16dc68f0a98e5ce
+ok   joliet.iso     /资料/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.txt      5 B  sha256=bbdbb75b415ee9a4
+ok   joliet.iso     /资料/说明.txt                       13 B  sha256=b3cb8a4ac6ae3c63
+ok   rockridge.iso  /Hello.txt                       19 B  sha256=2d033b8ff29fc3b9
+ok   rockridge.iso  /Docs/Note.txt                   10 B  sha256=9094abb655b0b183
+compared: images=4 dirs=7 files=10 skipped_symlinks=1 mismatches=0
+ALL PASS (content SHA256)
+exit=0
+
+$ python tools/oracle/pycdlib_write.py --workdir <tmp>
+target=js
+ok   created out.iso (77824 bytes)
+ok   pycdlib 读回的目录树一致（9 个条目）
+ok   UEFI section header（平台 0xEF）被试独立实现识别
+ok   可启动映像的 El Torito 启动项与 pycdlib 一致
+ok   Rock Ridge 符号链接被试独立实现识别
+ok   300 个文件经 pycdlib 逐文件读回，数量与内容一致
+image=D:\Temp\mooniso-gate-rt\out.iso
+src=D:\Temp\mooniso-gate-rt\src
+ALL PASS
+exit=0
+
+$ python tools/oracle/pycdlib_write.py --target wasm-gc --workdir <tmp>
+target=wasm-gc
+ok   created out.iso (77824 bytes)
+ok   pycdlib 读回的目录树一致（9 个条目）
+ok   UEFI section header（平台 0xEF）被试独立实现识别
+ok   可启动映像的 El Torito 启动项与 pycdlib 一致
+ok   Rock Ridge 符号链接被试独立实现识别
+ok   300 个文件经 pycdlib 逐文件读回，数量与内容一致
+image=D:\Temp\mooniso-gate-rt\out.iso
+src=D:\Temp\mooniso-gate-rt\src
+ALL PASS
+exit=0
+
+$ python tools/oracle/udf_bounds.py
+target=js
+ok   udf-metadata-partition 被显式拒绝（退出码 1）
+ok   udf-virtual-partition 被显式拒绝（退出码 1）
+ok   udf-sparable-partition 被显式拒绝（退出码 1）
+ALL PASS
+exit=0
+
+$ python tools/oracle/udf_bounds.py --target wasm-gc
+target=wasm-gc
+ok   udf-metadata-partition 被显式拒绝（退出码 1）
+ok   udf-virtual-partition 被显式拒绝（退出码 1）
+ok   udf-sparable-partition 被显式拒绝（退出码 1）
+ALL PASS
+exit=0
+
+$ python tools/oracle/package_manifest.py --zip C:\Users\1510\.moon\registry\cache\LL728\mooniso\0.7.14.zip --tag v0.7.14
+zip=~\.moon\registry\cache\LL728\mooniso\0.7.14.zip
+tag=v0.7.14
+zip_sha256=D7F700B9C86E0491D2D993011CD048C2CE561F01E8FE868DF5A397B766466DD9
+zip_entries=117
+zip_version = "0.7.14"
+same=117 mismatched=0 extra_in_zip=0
+expected_not_shipped=['.github/workflows/ci.yml', '.gitignore']
+ALL PASS: zip 内容与 tag 逐文件一致
+exit=0
+
+$ python tools/oracle/test_inventory.py --target wasm-gc
+impl/acceptance_boundary_wbtest.mbt            8 cases
+impl/api_coverage_wbtest.mbt                   3 cases
+impl/audit_extract_safety_wbtest.mbt           3 cases
+impl/audit_regression_wbtest.mbt               5 cases
+impl/audit_security_wbtest.mbt                 8 cases
+impl/audit_writename_wbtest.mbt                5 cases
+impl/boot_attach_domain_wbtest.mbt             1 cases
+impl/boot_domain_wbtest.mbt                    2 cases
+impl/boot_validate_wbtest.mbt                  3 cases
+impl/date_validate_wbtest.mbt                  7 cases
+impl/dir_record_bound_wbtest.mbt               1 cases
+impl/e119_byteorder_wbtest.mbt                 6 cases
+impl/e119_record_wbtest.mbt                    6 cases
+impl/e167_udf_wbtest.mbt                      14 cases
+impl/eltorito_sections_wbtest.mbt              4 cases
+impl/eltorito_wbtest.mbt                       2 cases
+impl/joliet_wbtest.mbt                         6 cases
+impl/negative_wbtest.mbt                      12 cases
+impl/p1282_susp_ce_wbtest.mbt                  2 cases
+impl/p1282_susp_wbtest.mbt                     4 cases
+impl/pathtable_complete_wbtest.mbt             3 cases
+impl/pathtable_required_wbtest.mbt             2 cases
+impl/pathtable_wbtest.mbt                      1 cases
+impl/regression_fixes_wbtest.mbt               3 cases
+impl/robustness_wbtest.mbt                     4 cases
+impl/source_bigimage_wbtest.mbt                1 cases
+impl/source_wbtest.mbt                         4 cases
+impl/tree_wbtest.mbt                          10 cases
+impl/udf_anchor_wbtest.mbt                     2 cases
+impl/udf_checksum_guard_wbtest.mbt             6 cases
+impl/udf_hole_wbtest.mbt                       2 cases
+impl/udf_validate_shape_wbtest.mbt             1 cases
+impl/verify_dir_size_wbtest.mbt                2 cases
+impl/write_dir_capacity_wbtest.mbt             7 cases
+impl/write_e119_wbtest.mbt                    15 cases
+impl/write_longname_wbtest.mbt                 2 cases
+declared_total=167
+moon_test: total=167 passed=167 failed=0 target=wasm-gc
+ALL PASS: 167/167 cases across 36 files
+exit=0
+
+$ python tools/oracle/code_stats.py --ref HEAD
+ref	group	files	lines	nonblank	tests
+HEAD	impl_non_test	11	4609	4433	0
+HEAD	impl_test	37	3483	3269	167
+HEAD	cmd_main	1	691	665	0
+HEAD	facade	1	22	21	0
+HEAD	library_total	13	5322	5119	-
+exit=0
+
+$ git status --porcelain（门禁后，应为空）
+?? docs/evidence/acceptance-2026-12-31/
+exit=0
+
+# end: 2026-12-31 19:01:48 +08:00

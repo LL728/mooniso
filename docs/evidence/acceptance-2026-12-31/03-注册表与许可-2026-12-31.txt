@@ -1,0 +1,27 @@
+# 注册表（mooncakes）与许可证实测
+# 采集时间：2026-12-31 18:48:48 +08:00
+
+$ curl -sS https://mooncakes.io/api/v0/modules/LL728/mooniso   （下表为原始 JSON 的字段摘取）
+  module=LL728/mooniso  version=0.7.14  latest_version=0.7.14  yanked=False  build_status=success
+  license=Apache-2.0  preferred-target=wasm-gc  deps=moonbitlang/x@0.5.7
+  checksum=d7f700b9c86e0491d2d993011cd048c2ce561f01e8fe868df5a397b766466dd9
+  created_at=12/12/2026 22:53:01
+  published_versions=0.7.14 0.7.13 0.7.12 0.7.11 0.7.10 0.7.9 0.7.8 0.7.7 0.7.6 0.7.5 0.7.4 0.7.3 0.7.2 0.7.1 0.7.0 0.6.1 0.6.0 0.5.1 0.5.0 0.4.0 0.3.3 0.3.2 0.3.1 0.3.0 0.2.0 0.1.0
+
+$ grep -E "name|version|license|repository|preferred_target" moon.mod
+  name = "LL728/mooniso"
+  version = "0.7.14"
+  repository = "https://github.com/LL728/mooniso"
+  license = "Apache-2.0"
+  preferred_target = "wasm-gc"
+
+$ sha256sum LICENSE / 字节数
+  LICENSE sha256=3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5  bytes=11560
+  LICENSE 第 1-2 行：/                                  Apache License
+
+$ git ls-files THIRD_PARTY_NOTICES.md LICENSE
+  LICENSE
+  THIRD_PARTY_NOTICES.md
+  THIRD_PARTY_NOTICES.md bytes=8353
+
+判定：mooncakes 已发布 0.7.14（latest_version 与 moon.mod 一致、build_status=success、未被 yank）；许可证 Apache-2.0（OSI 认可），LICENSE 全文在仓库根，moon.mod / 注册表 metadata / GitHub API 三处一致。

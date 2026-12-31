@@ -1,0 +1,88 @@
+# VM 侧原始操作记录（云主机 Linux，容器内无 loop 设备）
+# date: 2026-12-31T18:52:29+08:00   host: 6.6.95.bck.4-rc6-amd64   user: user
+
+$ sudo -n true && echo SUDO_OK
+SUDO_OK
+
+$ ls /dev/loop*
+ls: cannot access '/dev/loop*': No such file or directory
+
+$ sudo losetup -f
+losetup: cannot find an unused loop device: No such device
+
+$ sudo mkdir -p /mnt/udfext && sudo mount -o loop,rw -t udf udf102.img /mnt/udfext
+mount: /mnt/udfext: mount failed: Operation not permitted.
+
+$ dpkg-deb -I /tmp/udftools_2.3-2_amd64.deb | head -20   （从 deb.debian.org 取得的 udftools 2.3-2）
+ size 152324 bytes: control archive=1796 bytes.
+     904 bytes,    22 lines      control              
+    1385 bytes,    22 lines      md5sums              
+     539 bytes,    18 lines   *  postinst             #!/bin/sh
+     263 bytes,     6 lines   *  postrm               #!/bin/sh
+     263 bytes,     6 lines   *  preinst              #!/bin/sh
+     263 bytes,     6 lines   *  prerm                #!/bin/sh
+ Package: udftools
+ Version: 2.3-2
+ Architecture: amd64
+ Maintainer: Pali Rohár <pali.rohar@gmail.com>
+ Installed-Size: 473
+ Depends: libc6 (>= 2.34), libreadline8t64 (>= 6.0)
+ Recommends: udev
+ Suggests: dvd+rw-tools, udfclient
+ Section: otherosfs
+ Priority: optional
+ Homepage: https://github.com/pali/udftools
+ Description: tools for UDF filesystems and DVD/CD-R(W) drives
+
+$ echo "lsc / quit" | wrudf udf102.img
+No PD found
+wrudf from udftools 2.3
+setpriority(): Permission denied
+No UDF VRS
+Partition with overwritable accesstype is not supported
+
+$ ./root/usr/bin/udfinfo udf102.img
+filename=udf102.img
+label=MOONISO_EXTERNAL
+uuid=6b36333061f9c0d1
+lvid=MOONISO_EXTERNAL
+vid=MOONISOUDF
+vsid=LinuxUDF
+fsid=LinuxUDF
+fullvsid=6b36333061f9c0d1LinuxUDF
+owner=
+organization=
+contact=
+appid=*Linux mkudffs 2.3
+impid=*Linux UDFFS
+winserialnum=0xc49334af
+blocksize=2048
+blocks=8192
+usedblocks=3
+freeblocks=7669
+behindblocks=0
+numfiles=0
+numdirs=1
+udfrev=1.02
+udfwriterev=1.02
+integrity=closed
+accesstype=overwritable
+softwriteprotect=no
+hardwriteprotect=no
+start=16, blocks=3, type=VRS
+start=96, blocks=16, type=MVDS
+start=128, blocks=1, type=LVID
+start=256, blocks=1, type=ANCHOR
+start=257, blocks=7672, type=PSPACE
+start=7935, blocks=1, type=ANCHOR
+start=8032, blocks=16, type=RVDS
+start=8191, blocks=1, type=ANCHOR
+
+$ sha256sum udf102.img
+5559f279ae1b225c589a2e7fccab3d1bf12f33f503173ad39af90bbe1cdc17b3  udf102.img
+
+$ python3 -c "打印 UDF VRS 三个描述符标识"
+BEA01 NSR02 TEA01
+
+$ genisoimage_1.1.11-5（Debian bookworm 版）在本机 glibc 2.35 上无法运行
+./genroot/usr/bin/genisoimage: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.38' not found (required by ./genroot/usr/bin/genisoimage)
