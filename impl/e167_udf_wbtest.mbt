@@ -211,6 +211,36 @@ test "udf reads a small file by size, whole file and range" {
 }
 
 ///|
+/// ICB Flags=0x0003 表示数据直接嵌在分配描述符区（ECMA-167 4/14.6.8）。
+/// mkudffs 生成的纯 UDF 1.02 卷会用这种形式存放小目录；不能把它当作 long_ad。
+test "udf reads embedded directory and embedded file data" {
+  let buf = udf_fixture()
+  // 根目录改为嵌入数据：把块 321 的 44 字节 FID 移到根 FE 的 AD 区。
+  put_le16(buf, 320 * 2048 + 34, 3)
+  put_le64(buf, 320 * 2048 + 56, 44L)
+  put_le32(buf, 320 * 2048 + 172, 44)
+  for i = 0; i < 44; i = i + 1 {
+    buf[320 * 2048 + 176 + i] = buf[321 * 2048 + i]
+  }
+  // 文件 FE 也改为嵌入数据：8 字节内容直接放在 AD 区。
+  put_le16(buf, 330 * 2048 + 34, 3)
+  put_ascii(buf, 330 * 2048 + 176, "ABCDEFGH")
+  let image = UdfImage::open(Bytes::from_array(buf[:]))
+  let entries = image.list_dir("/")
+  assert_eq(entries.length(), 1)
+  assert_eq(entries[0].name, "F.BIN")
+  assert_eq(entries[0].size, 8L)
+  let data = image.read_file("/F.BIN")
+  assert_eq(data.length(), 8)
+  assert_eq(data[0], b'A')
+  assert_eq(data[7], b'H')
+  let slice = image.read_range("/F.BIN", 2L, 3)
+  assert_eq(slice.length(), 3)
+  assert_eq(slice[0], b'C')
+  assert_eq(slice[2], b'E')
+}
+
+///|
 /// UDF 1.02 的信息长度是 64 位：大于 4 GiB 的文件是合法输入，
 /// 读取侧必须原样给出长度，只在「整文件物化」这一步按平台上限拒绝。
 test "udf reports a file over 4 GiB with full 64 bit length" {

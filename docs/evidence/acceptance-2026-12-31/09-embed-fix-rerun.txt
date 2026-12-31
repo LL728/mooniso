@@ -1,0 +1,119 @@
+# embed-data fix rerun 2026-12-31T22:59:46.2330154+08:00
+impl/acceptance_boundary_wbtest.mbt            8 cases
+impl/api_coverage_wbtest.mbt                   3 cases
+impl/audit_extract_safety_wbtest.mbt           3 cases
+impl/audit_regression_wbtest.mbt               5 cases
+impl/audit_security_wbtest.mbt                 8 cases
+impl/audit_writename_wbtest.mbt                5 cases
+impl/boot_attach_domain_wbtest.mbt             1 cases
+impl/boot_domain_wbtest.mbt                    2 cases
+impl/boot_validate_wbtest.mbt                  3 cases
+impl/date_validate_wbtest.mbt                  7 cases
+impl/dir_record_bound_wbtest.mbt               1 cases
+impl/e119_byteorder_wbtest.mbt                 6 cases
+impl/e119_record_wbtest.mbt                    6 cases
+impl/e167_udf_wbtest.mbt                      15 cases
+impl/eltorito_sections_wbtest.mbt              4 cases
+impl/eltorito_wbtest.mbt                       2 cases
+impl/joliet_wbtest.mbt                         6 cases
+impl/negative_wbtest.mbt                      12 cases
+impl/p1282_susp_ce_wbtest.mbt                  2 cases
+impl/p1282_susp_wbtest.mbt                     4 cases
+impl/pathtable_complete_wbtest.mbt             3 cases
+impl/pathtable_required_wbtest.mbt             2 cases
+impl/pathtable_wbtest.mbt                      1 cases
+impl/regression_fixes_wbtest.mbt               3 cases
+impl/robustness_wbtest.mbt                     4 cases
+impl/source_bigimage_wbtest.mbt                1 cases
+impl/source_wbtest.mbt                         4 cases
+impl/tree_wbtest.mbt                          10 cases
+impl/udf_anchor_wbtest.mbt                     2 cases
+impl/udf_checksum_guard_wbtest.mbt             6 cases
+impl/udf_hole_wbtest.mbt                       2 cases
+impl/udf_validate_shape_wbtest.mbt             1 cases
+impl/verify_dir_size_wbtest.mbt                2 cases
+impl/write_dir_capacity_wbtest.mbt             7 cases
+impl/write_e119_wbtest.mbt                    15 cases
+impl/write_longname_wbtest.mbt                 2 cases
+declared_total=168
+moon_test: total=168 passed=168 failed=0 target=wasm-gc
+ALL PASS: 168/168 cases across 36 files
+inventory_exit=0
+target=wasm-gc
+ok   joliet.iso / (2 entries)
+ok   joliet.iso /资料 (2 entries)
+ok   rockridge.iso / (2 entries)
+ok   rockridge.iso /Docs (2 entries)
+ok   udf.iso / (2 entries)
+ok   udf.iso /Docs (2 entries)
+ok   boot.iso boot catalog matches pycdlib
+ALL PASS (6 directories)
+read_wg=0
+target=wasm-gc
+ok   minimal.iso    /HELLO.TXT                       17 B  sha256=897696d5fbac721f
+ok   minimal.iso    /SUB/INNER.TXT                   11 B  sha256=12178d1258007fad
+ok   files.iso      /BIG.BIN                       5000 B  sha256=34398b85297bf7d9
+ok   files.iso      /EMPTY.TXT                        0 B  sha256=e3b0c44298fc1c14
+ok   files.iso      /TEXT.TXT                        18 B  sha256=e9024f1a07d29d52
+ok   joliet.iso     /Hello.txt                       15 B  sha256=c16dc68f0a98e5ce
+ok   joliet.iso     /资料/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.txt      5 B  sha256=bbdbb75b415ee9a4
+ok   joliet.iso     /资料/说明.txt                       13 B  sha256=b3cb8a4ac6ae3c63
+ok   rockridge.iso  /Hello.txt                       19 B  sha256=2d033b8ff29fc3b9
+ok   rockridge.iso  /Docs/Note.txt                   10 B  sha256=9094abb655b0b183
+compared: images=4 dirs=7 files=10 skipped_symlinks=1 mismatches=0
+ALL PASS (content SHA256)
+hash_wg=0
+target=wasm-gc
+ok   created out.iso (77824 bytes)
+ok   pycdlib 读回的目录树一致（9 个条目）
+ok   UEFI section header（平台 0xEF）被试独立实现识别
+ok   可启动映像的 El Torito 启动项与 pycdlib 一致
+ok   Rock Ridge 符号链接被试独立实现识别
+ok   300 个文件经 pycdlib 逐文件读回，数量与内容一致
+ALL PASS
+write_wg=0
+target=wasm-gc
+ok   udf-metadata-partition 被显式拒绝（退出码 1）
+ok   udf-virtual-partition 被显式拒绝（退出码 1）
+ok   udf-sparable-partition 被显式拒绝（退出码 1）
+ALL PASS
+bounds_wg=0
+target=js
+ok   joliet.iso / (2 entries)
+ok   joliet.iso /资料 (2 entries)
+ok   rockridge.iso / (2 entries)
+ok   rockridge.iso /Docs (2 entries)
+ok   udf.iso / (2 entries)
+ok   udf.iso /Docs (2 entries)
+ok   boot.iso boot catalog matches pycdlib
+ALL PASS (6 directories)
+read_js=0
+target=js
+ok   minimal.iso    /HELLO.TXT                       17 B  sha256=897696d5fbac721f
+ok   minimal.iso    /SUB/INNER.TXT                   11 B  sha256=12178d1258007fad
+ok   files.iso      /BIG.BIN                       5000 B  sha256=34398b85297bf7d9
+ok   files.iso      /EMPTY.TXT                        0 B  sha256=e3b0c44298fc1c14
+ok   files.iso      /TEXT.TXT                        18 B  sha256=e9024f1a07d29d52
+ok   joliet.iso     /Hello.txt                       15 B  sha256=c16dc68f0a98e5ce
+ok   joliet.iso     /资料/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.txt      5 B  sha256=bbdbb75b415ee9a4
+ok   joliet.iso     /资料/说明.txt                       13 B  sha256=b3cb8a4ac6ae3c63
+ok   rockridge.iso  /Hello.txt                       19 B  sha256=2d033b8ff29fc3b9
+ok   rockridge.iso  /Docs/Note.txt                   10 B  sha256=9094abb655b0b183
+compared: images=4 dirs=7 files=10 skipped_symlinks=1 mismatches=0
+ALL PASS (content SHA256)
+hash_js=0
+target=js
+ok   created out.iso (77824 bytes)
+ok   pycdlib 读回的目录树一致（9 个条目）
+ok   UEFI section header（平台 0xEF）被试独立实现识别
+ok   可启动映像的 El Torito 启动项与 pycdlib 一致
+ok   Rock Ridge 符号链接被试独立实现识别
+ok   300 个文件经 pycdlib 逐文件读回，数量与内容一致
+ALL PASS
+write_js=0
+target=js
+ok   udf-metadata-partition 被显式拒绝（退出码 1）
+ok   udf-virtual-partition 被显式拒绝（退出码 1）
+ok   udf-sparable-partition 被显式拒绝（退出码 1）
+ALL PASS
+bounds_js=0

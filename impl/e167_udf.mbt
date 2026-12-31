@@ -156,6 +156,7 @@ priv struct UdfNode {
   is_dir : Bool
   size : Int64
   extents : Array[UdfExtent]
+  embedded : Bytes?
 }
 
 ///|
@@ -321,7 +322,7 @@ fn UdfImage::read_entry(
   }
   if tag.id == 260 {
     // 终止条目：空节点
-    return UdfNode::{ is_dir: false, size: 0L, extents: [], }
+    return UdfNode::{ is_dir: false, size: 0L, extents: [], embedded: None, }
   }
   if tag.id == 266 {
     // 扩展文件条目属 UDF 2.00+，不在 1.02 范围内
@@ -337,9 +338,6 @@ fn UdfImage::read_entry(
   if l_ea < 0 || l_ad < 0 || l_ea > 2147483000 || l_ad > 2147483000 {
     raise Truncated
   }
-  let flags = read_le16(first, 34)
-  let long_ad = (flags & 1) != 0
-  let step = if long_ad { 16 } else { 8 }
   let needed = 176 + l_ea + l_ad
   // 分配描述符跨出首块时按需再取，仍只取这一段，不取整张映像
   let buffer = if needed > first.length() {
@@ -347,6 +345,33 @@ fn UdfImage::read_entry(
   } else {
     first
   }
+  let flags = read_le16(first, 34)
+  // ECMA-167 4/14.6.8：Flags 低 3 位是分配描述符类型，
+  // 0=short_ad、1=long_ad、2=extended_ad、3=数据直接嵌在 AD 区。
+  let ad_type = flags & 0x7
+  if ad_type == 2 {
+    raise UnsupportedLayout("udf-extended-ad")
+  }
+  if ad_type == 3 {
+    if info_length < 0L ||
+      info_length > 2147483647L ||
+      info_length > l_ad.to_int64() {
+      raise Truncated
+    }
+    let start = 176 + l_ea
+    let end = start + info_length.to_int()
+    if end > 176 + l_ea + l_ad {
+      raise Truncated
+    }
+    return UdfNode::{
+      is_dir: file_type == 4,
+      size: info_length,
+      extents: [],
+      embedded: Some(sub_bytes(buffer, start, end)),
+    }
+  }
+  let long_ad = ad_type == 1
+  let step = if long_ad { 16 } else { 8 }
   let extents : Array[UdfExtent] = []
   self.collect_extents(
     buffer,
@@ -357,7 +382,12 @@ fn UdfImage::read_entry(
     long_ad,
     extents,
   )
-  UdfNode::{ is_dir: file_type == 4, size: info_length, extents, }
+  UdfNode::{
+    is_dir: file_type == 4,
+    size: info_length,
+    extents,
+    embedded: None,
+  }
 }
 
 ///|
@@ -450,6 +480,10 @@ fn UdfImage::collect_extents_at(
 ///|
 /// 把节点内容拼成单个 Bytes（目录数据用）。超过 Bytes 上限时拒绝而不是截断。
 fn UdfImage::node_data(self : UdfImage, node : UdfNode) -> Bytes raise IsoError {
+  match node.embedded {
+    Some(data) => return data
+    None => ()
+  }
   let mut total : Int64 = 0L
   for extent in node.extents {
     total = total + extent.length.to_int64()
@@ -651,6 +685,13 @@ pub fn UdfImage::read_range(
     raise Truncated
   }
   let want = want64.to_int()
+  match node.embedded {
+    Some(data) => {
+      let start = offset.to_int()
+      return sub_bytes(data, start, start + want)
+    }
+    None => ()
+  }
   let out = FixedArray::make(want, (0).to_byte())
   let mut written = 0
   let mut seg_start : Int64 = 0L

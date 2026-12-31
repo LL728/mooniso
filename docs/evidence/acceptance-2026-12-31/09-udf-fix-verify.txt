@@ -1,0 +1,27 @@
+# UDF embedded-data fix verification 2026-12-31T23:01:31.0282798+08:00
+## sample sha256
+5559f279ae1b225c589a2e7fccab3d1bf12f33f503173ad39af90bbe1cdc17b3
+## embedded regression wasm-gc
+Total tests: 1, passed: 1, failed: 0.
+exit=0
+## embedded regression js
+Total tests: 1, passed: 1, failed: 0.
+exit=0
+## full tests wasm-gc
+host_bytes=41046
+Total tests: 168, passed: 168, failed: 0.
+exit=0
+## full tests js
+host_bytes=41046
+Total tests: 168, passed: 168, failed: 0.
+exit=0
+## udf-ls external empty volume wasm-gc
+exit=0
+## udf-ls external empty volume js
+exit=0
+## udf-cat missing path wasm-gc
+ERROR	no such path: /hello.txt	[PATH-NOT-FOUND]
+exit=1
+## udf-cat missing path js
+ERROR	no such path: /hello.txt	[PATH-NOT-FOUND]
+exit=1

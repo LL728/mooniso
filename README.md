@@ -11,7 +11,7 @@
 
 ## 构建工具链
 - 验收下限 `moonc >= v1.0.0-rc3`；本机实测 `moon 0.1.20261218` / `moonc v1.0.0-rc3+59b6157b9`；CI 由 `spec-gate` 版本门禁强制。
-- 自证：`moon version --all && moon test --target wasm-gc` → `moon 0.1.20261218 (6ec65ea 2026-12-18)`、`moonc v1.0.0-rc3+59b6157b9 (2026-12-22)`、`Total tests: 167, passed: 167, failed: 0.`。
+- 自证：`moon version --all && moon test --target wasm-gc` → `moon 0.1.20261218 (6ec65ea 2026-12-18)`、`moonc v1.0.0-rc3+59b6157b9 (2026-12-22)`、`Total tests: 168, passed: 168, failed: 0.`。
 
 ## 快速入口
 
@@ -31,7 +31,7 @@
 | Joliet | 补充卷描述符、UCS-2 名字（含代理对） | 完整目录树 + UCS-2 路径表 | pycdlib、Windows 挂载 |
 | IEEE P1282（SUSP / Rock Ridge） | SP / ER / RR / NM / PX / SL / CE | NM / PX / SL / TF，1.09 与 1.12 两版 | pycdlib |
 | El Torito | 启动目录、默认启动项、UEFI section header | 启动记录卷描述符 + 启动目录（BIOS/UEFI 双启动，多 section），可选 boot info table | pycdlib、mkisofs 约定 |
-| ECMA-167（UDF） | UDF 1.02 单分区只读：Anchor → 描述符序列 → File Set → File Entry / 间接条目 / 分配扩展 → FID；64 位长度，经 `ImageSource` 按 2048 B 块读取 | —（只读） | pycdlib 的 UDF 视角 |
+| ECMA-167（UDF） | UDF 1.02 单分区只读：Anchor → 描述符序列 → File Set → File Entry / 间接条目 / 分配扩展 → FID；支持 short_ad、long_ad 与 ICB Flags=0x0003 嵌入式数据；64 位长度，经 `ImageSource` 按 2048 B 块读取 | —（只读） | pycdlib 的 UDF 视角；udftools/mkudffs 纯 UDF 1.02 空卷 |
 
 **读写边界**：读取支持 ISO 9660 / Joliet / Rock Ridge / El Torito / UDF 1.02（只读）；写入支持 ISO 9660 level 1/2/3 + Joliet + Rock Ridge 1.09/1.12 + El Torito（BIOS/UEFI 双启动）。UDF 只读，不提供写入；UDF 1.50 / 2.00 不声明完整兼容。
 
@@ -123,7 +123,7 @@ moon run --target wasm-gc examples/readme_demo   # README 最小示例的可编�
 
 五类互不相同的判据，任何一类失败都会让 CI 变红：
 
-1. **单元测试 167 个**：wasm-gc 与 js 双后端各 167/167，负例覆盖截断、魔数破坏、both-endian 不一致、非法记录长度、越界 extent、32 位回绕、目录环、分配覆盖不足、超 4 GiB 长度、数据源越界与短读。
+1. **单元测试 168 个**：wasm-gc 与 js 双后端各 168/168，负例覆盖截断、魔数破坏、both-endian 不一致、非法记录长度、越界 extent、32 位回绕、目录环、分配覆盖不足、超 4 GiB 长度、数据源越界与短读；另含 `mkudffs` 纯 UDF 1.02 卷暴露的 ICB Flags=0x0003 嵌入目录/文件回归。
 2. **与 pycdlib 对拍**：读取侧对 Joliet / Rock Ridge / El Torito / UDF 共 6 个目录逐条比对名字、类型、大小，写入侧把生成的映像交回 pycdlib 读并比对目录树、启动项、UEFI 分节、符号链接目标，双后端各跑一遍。
 3. **内核挂载**：CI 用 Linux iso9660 驱动挂载自建映像并按内容逐字节比对，驱动只认规范不认我们的代码。
 4. **可复现性**：仓库内测试映像由 `tools/fixtures/build_corpus.py` 按规范构造，CI 每次重建并 `git diff --exit-code`。
@@ -137,13 +137,13 @@ moon test --target wasm-gc
 python tools/oracle/pycdlib_read.py
 ```
 
-预期输出：`Using cached LL728/mooniso@0.7.14`、`Total tests: 167, passed: 167, failed: 0.`、`ALL PASS (6 directories)`。完整 A01–A40、run 台账、离线证据清单与判定执行方式见 [docs/acceptance.md](docs/acceptance.md)；工具链版本门禁见 [.github/workflows/ci.yml](.github/workflows/ci.yml)。
+预期输出：`Using cached LL728/mooniso@0.7.14`、`Total tests: 168, passed: 168, failed: 0.`、`ALL PASS (6 directories)`。完整 A01–A40、run 台账、离线证据清单与判定执行方式见 [docs/acceptance.md](docs/acceptance.md)；工具链版本门禁见 [.github/workflows/ci.yml](.github/workflows/ci.yml)。
 
 ## 工程记录
 
 本项目采用直接提交 master + CHANGELOG 记账，不使用 feature 分支与 PR；Issues 与 Pull Requests 为 0 是记录方式的结果，问题单与逐项证据落在 [docs/acceptance.md](docs/acceptance.md) 与 [CHANGELOG.md](CHANGELOG.md)。
 
-- 口径说明：平台提交的申报书为 v1.0 基线（0.7.8 / 101 提交 / 138 单测）；当前验收基线为 0.7.14 / 167 单测 / 提交数以 `git rev-list --count HEAD` 为准，验收以 12-31 23:59 仓库快照为准，本轮不改申报书（仓库内只读副本见 [docs/proposal.md](docs/proposal.md)）。
+- 口径说明：平台提交的申报书为 v1.0 基线（0.7.8 / 101 提交 / 138 单测）；当前验收基线为 0.7.14 / 168 单测（含 2026-12-31 嵌入数据回归）/ 提交数以 `git rev-list --count HEAD` 为准，验收以 12-31 23:59 仓库快照为准，本轮不改申报书（仓库内只读副本见 [docs/proposal.md](docs/proposal.md)）。
 - 最近一次全绿 run：[52772544889](https://github.com/LL728/mooniso/actions/runs/52772544889)（2026-12-30，head `5c71cc6`，四作业 success）。文档提交会不断产生新 run，HEAD 的 CI 状态以 Actions 页面最新一次 run 为准，不按文中 run 号判断。
 - 提交历史：https://github.com/LL728/mooniso/commits/master
 - 可复现交付索引与范围说明：[docs/delivery-index.md](docs/delivery-index.md)、[docs/scope-this-round.md](docs/scope-this-round.md)
@@ -155,4 +155,4 @@ python tools/oracle/pycdlib_read.py
 
 ## 版本
 
-当前仓库与已发布包均为 `0.7.14`（2026-12-12 发布，单测 167/167 双后端全绿）；完整版本演进与每项修复提交号见 [CHANGELOG.md](CHANGELOG.md)。
+当前仓库为 `0.7.14` 代码加 2026-12-31 嵌入数据回归（单测 168/168 双后端全绿）；已发布包为 `0.7.14`（2026-12-12 发布，单测 167/167）。完整版本演进与每项修复提交号见 [CHANGELOG.md](CHANGELOG.md)。
